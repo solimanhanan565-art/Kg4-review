@@ -1,703 +1,390 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة حنان التعليمية — مراجعات الفرقة الرابعة</title>
-  <style>
-    :root {
-      --bg: #eef3fa;
-      --surface: #ffffff;
-      --surface-2: #f6f9fe;
-      --text: #132038;
-      --muted: #5a6a85;
-      --primary: #1b56cf;
-      --primary-2: #0f3b96;
-      --accent: #0d946e;
-      --accent-bg: #e7f7f1;
-      --danger: #cf2e45;
-      --danger-bg: #fdecef;
-      --border: #dce5f2;
-      --radius: 16px;
-      --shadow: 0 10px 28px rgba(19, 32, 56, 0.08);
-    }
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#a56d8d"><meta name="description" content="منصة حنان التعليمية - شرح وملخصات وأسئلة تدريبية لمقررات كلية التربية للطفولة المبكرة."><title>منصة حنان</title>
+<style>
+:root{--navy:#173f4b;--teal:#236477;--mint:#dff2eb;--gold:#f4b33d;--paper:#f5f8f7;--ink:#18343a;--muted:#65777a;--white:#fff;--line:#dce7e3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:12px 16px;background:var(--navy);color:white;font-weight:700}button.alt{background:var(--mint);color:var(--navy)}button.gold{background:var(--gold);color:#33240a}.hidden{display:none!important}
+header{background:linear-gradient(120deg,#173f4b,#286d79);color:white;padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header h1{margin:0;font-size:25px}header p{margin:6px 0 0;color:#d8ece9}.wrap{max-width:1100px;margin:auto;padding:22px}.panel,.card{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 5px 18px #173f4b0c}.login{max-width:500px;margin:7vh auto}.tabs,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tabs button{flex:1}.field{display:grid;gap:7px;margin:12px 0}.field input{padding:13px;border:1px solid var(--line);border-radius:12px;width:100%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.course{border-top:5px solid var(--gold)}.course h3{margin-top:3px}.muted{color:var(--muted);font-size:13px}.stat{font-size:27px;font-weight:800;color:var(--teal)}.bar{height:10px;background:#e7efec;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:#2d9b79}.section{margin:18px 0}.section h2{font-size:21px}.item{padding:14px;border:1px solid var(--line);border-radius:14px;margin:9px 0;background:#fff}.item h4{margin:0 0 8px}.item li{margin:7px 0;line-height:1.7}.option{display:block;width:100%;text-align:right;margin:8px 0;background:#eef5f2;color:var(--ink);border:1px solid #d8e6e0}.option.selected{outline:2px solid var(--teal)}.option.correct{background:#d9f3e5}.option.wrong{background:#ffe4df}.pill{display:inline-block;background:var(--mint);color:var(--navy);border-radius:99px;padding:5px 10px;font-size:12px}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.notice{background:#fff7df;border:1px solid #f1dfaa;padding:13px;border-radius:14px;line-height:1.7}.leader{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid var(--line)}.big{font-size:34px;font-weight:bold;color:var(--teal)}footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+@media(max-width:600px){.wrap{padding:13px}header{padding:18px}.panel,.card{padding:15px}}
 
-    * { box-sizing: border-box; }
+.brand-kicker{font-size:11px;letter-spacing:.4px;color:#c6e7df;margin-bottom:5px}
+header{position:relative;overflow:hidden}header:after{content:"";position:absolute;left:-35px;bottom:-78px;width:210px;height:210px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff06}
+.login{border-top:5px solid var(--gold)}.course{transition:transform .18s ease,box-shadow .18s ease}.course:hover{transform:translateY(-3px);box-shadow:0 9px 22px #173f4b12}
+.course h3{line-height:1.55}.item{line-height:1.8}.item li{padding-right:2px}.item details{margin-top:9px;background:#f7faf9;padding:10px 13px;border-radius:11px}.item summary{cursor:pointer;font-weight:700;color:var(--teal)}
+.progress-track{height:8px;border-radius:30px;background:#e8efec;overflow:hidden;margin:10px 0 14px}.progress-track span{display:block;height:100%;background:linear-gradient(90deg,#2d9b79,#75b69c);width:0;transition:width .2s}
+.quiz-option{padding:14px;border-radius:13px;margin:8px 0;background:#f1f6f3;color:var(--ink);border:1px solid #dce9e3;text-align:right;width:100%;font-weight:600}.quiz-option:disabled{cursor:default;opacity:1}.quiz-option.correct{background:#e2f4e9;border-color:#6cb58b;color:#175a3b}.quiz-option.wrong{background:#fff0ed;border-color:#e5a49a;color:#873b31}.answer-note{background:#fff9e9;border:1px solid #f0e0b2;padding:12px;border-radius:12px;margin-top:12px;line-height:1.8}.chapter-title{color:var(--navy);border-right:4px solid var(--gold);padding-right:10px}.course-meta{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.hero-note{background:linear-gradient(120deg,#f1f8f5,#fff9e9);border:1px solid var(--line);border-radius:17px;padding:16px;line-height:1.8;margin-bottom:16px}.game-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.leader:first-child{background:#fff8df;border-radius:9px}.leader:nth-child(2){background:#f4f7f8;border-radius:9px}.leader:nth-child(3){background:#fdf2ea;border-radius:9px}.wheel-wrap{display:grid;place-items:center;padding:15px}.wheel{width:min(270px,72vw);aspect-ratio:1;border-radius:50%;border:10px solid #fff;outline:5px solid #e6c36d;background:conic-gradient(#f4b33d 0 60deg,#2d9b79 60deg 120deg,#8bc7bb 120deg 180deg,#e58d72 180deg 240deg,#6998ad 240deg 300deg,#b5a1cc 300deg 360deg);display:grid;place-items:center;box-shadow:0 8px 25px #173f4b25;position:relative;transition:transform 2.1s cubic-bezier(.12,.75,.18,1)}.wheel:after{content:'🎓';background:white;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:34px;box-shadow:0 2px 9px #173f4b30}.wheel-pointer{font-size:30px;color:#a35c23;text-align:center;margin-bottom:-12px}.wheel-labels{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.scorebox{border:1px solid var(--line);border-radius:13px;padding:12px;background:#f7faf9}.scorebox.active{border:2px solid var(--gold);background:#fff9e9}.scorebox b{display:block}.result-wrong{background:#fff5f2;border:1px solid #f0d5cf;border-radius:12px;padding:12px;margin:9px 0;text-align:right}.result-wrong p{margin:5px 0}.game-intro{line-height:1.9;background:#f3f8f5;border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}footer{line-height:1.9}footer span{font-size:11px}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}.admin-grid .item{min-width:0}.admin-form{background:#f5faf7;border:1px solid var(--line);padding:14px;border-radius:14px;margin-top:12px}.admin-list{display:grid;gap:8px;margin:10px 0}.admin-entry{border:1px solid var(--line);padding:10px;border-radius:12px;background:#fbfdfc}.admin-entry .game-actions{margin-top:8px}.field textarea,.field select,.field input{font:inherit;padding:11px;border:1px solid var(--line);border-radius:11px;width:100%;background:white;color:var(--ink)}.field textarea{resize:vertical;line-height:1.7}.admin-form h4{margin:4px 0 10px}
 
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top right, #e3ecfc, var(--bg) 55%);
-      color: var(--text);
-      line-height: 1.75;
-    }
+@media print{header,#login,.section:not(#study),#stats,.topline button,footer{display:none!important}.wrap{max-width:none;padding:0}.panel{box-shadow:none;border:0}}
 
-    .hero {
-      background: linear-gradient(135deg, var(--primary-2), var(--primary) 60%, #2a74e8);
-      color: #fff;
-      padding: 30px 18px 46px;
-      text-align: center;
-    }
-    .hero h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3vw, 2.1rem); font-weight: 800; }
-    .hero p { margin: 0 auto 18px; max-width: 680px; opacity: 0.94; font-size: 0.98rem; }
+:root{--navy:#714764;--teal:#9b6385;--mint:#f4e5ee;--gold:#d8a2b7;--paper:#fff8fb;--ink:#493744;--muted:#8a7785;--white:#fff;--line:#f0dce7}
+body{background:radial-gradient(circle at 8% 4%,#fbe8f1 0,transparent 26%),radial-gradient(circle at 96% 30%,#f4e8f5 0,transparent 22%),var(--paper);color:var(--ink)}
+header{background:linear-gradient(120deg,#68445f,#a56d8d 58%,#c58ba7);box-shadow:0 7px 22px #68445f1a}
+header p{color:#fff0f7}.brand-kicker{color:#ffe0ec}
+button{background:linear-gradient(135deg,#835673,#a66f90);box-shadow:0 4px 11px #895a751c;transition:transform .16s ease,filter .16s ease}
+button:hover{filter:brightness(1.04);transform:translateY(-1px)}button:disabled{opacity:.62;cursor:not-allowed;transform:none}
+button.alt,button.soft{background:#f7eaf1;color:#764f68;box-shadow:none;border:1px solid #efd9e5}button.gold,.primary-action{background:linear-gradient(135deg,#ce8da8,#e7b6c9);color:#542f45}
+.panel,.card{border-color:#f0dce7;box-shadow:0 8px 25px #85546e0b}
+.login{border-top:5px solid #d89db5;background:linear-gradient(180deg,#fff 0%,#fff9fc 100%)}
+.pill{background:#f8e8f0;color:#80556f}
+.course{border-top:5px solid #d79ab5}
+.course:hover,.game-card:hover{box-shadow:0 12px 26px #85546e17}
+.item{border-color:#f0dce7}.item details{background:#fff6fa}.item summary{color:#9b6385}
+.quiz-option{background:#fff4f8;border-color:#f0dce7;color:#493744}
+.quiz-option.correct{background:#e9f7ef;border-color:#8cc4a0;color:#286345}.quiz-option.wrong{background:#fff0f0;border-color:#e5a49a;color:#873b4b}
+.answer-note{background:#fff8ee;border-color:#f3dfc2}.chapter-title{color:#79516b;border-right-color:#d99bb4}
+.hero-note,.game-intro{background:linear-gradient(120deg,#fff2f7,#fff9fb);border-color:#f0dce7}
+.progress-track{background:#f5e7ee}.progress-track span{background:linear-gradient(90deg,#c47d9b,#e3a9c0)}
+.scorebox{background:#fff6fa;border-color:#f0dce7}.scorebox.active{border-color:#d9a0b7;background:#fff1f7}
+.notice{background:#fff6ee;border-color:#f0d8c2}
+.leader:first-child{background:#fff4d9}.leader:nth-child(2){background:#fff6fa}.leader:nth-child(3){background:#fff0f2}
+.admin-form{background:#fff6fa;border-color:#f0dce7}.admin-entry{background:#fffafd;border-color:#f0dce7}
+.wheel{outline-color:#e4b7c8}
+.page{display:none;animation:fadein .2s ease}.page.active{display:block}
+@keyframes fadein{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.app-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 0 14px}.app-topline h2{margin:0;color:#714764}.app-topline p{margin:5px 0}
+.app-nav{display:flex;gap:8px;flex-wrap:wrap;padding:10px;margin:8px 0 22px;background:#fff;border:1px solid #f0dce7;border-radius:18px;box-shadow:0 4px 17px #85546e0a;position:sticky;top:8px;z-index:10}
+.app-nav .nav-btn{background:transparent;color:#815d75;box-shadow:none;border:1px solid transparent;flex:1;min-width:110px;padding:11px 12px}
+.app-nav .nav-btn.active{background:linear-gradient(135deg,#f8e7ef,#f4e8f5);border-color:#ebd2e0;color:#714764}
+.page-heading{padding:8px 2px 12px}.page-heading h2{margin:7px 0;color:#704963}.eyebrow{font-size:12px;font-weight:700;color:#bd7896;letter-spacing:.3px}
+.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.home-grid .card{position:relative;overflow:hidden;min-height:218px}.home-daily{background:linear-gradient(145deg,#fff,#fff0f6)}.home-study{background:linear-gradient(145deg,#fff,#f8f0fa)}.home-games{background:linear-gradient(145deg,#fff,#fff5ef)}
+.decor-icon{font-size:30px;margin-bottom:10px}.home-grid h3,.game-card h3{margin:7px 0;color:#744d67}.home-grid p,.game-card p{line-height:1.8}.games-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.game-card{min-height:245px;display:flex;flex-direction:column;align-items:flex-start}.game-card p{flex:1}.game-card button{margin-top:10px}.game-page-bar{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:3px 0 12px}
+#courses{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.course-open-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.home-note{margin-top:4px}.stat{color:#9b6385}
+@media(max-width:800px){.home-grid,.games-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.home-grid,.games-grid{grid-template-columns:1fr}.app-nav{position:static}.app-nav .nav-btn{flex:1 1 42%}.game-page-bar button{flex:1}.wrap{padding:12px}}
 
-    .stats {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(6px);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
+.memory-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.memory-card{min-height:78px;text-align:center;margin:0;padding:10px 6px}@media(max-width:650px){.memory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.source-audit ul{line-height:1.9}.source-audit li{margin:4px 0}
 
-    .wrap {
-      max-width: 1020px;
-      margin: -26px auto 48px;
-      padding: 0 14px;
-    }
+/* لمسات الهوية البصرية الخاصة بمنصة حنان */
+:root{--pink-50:#fff8fc;--pink-100:#fbeaf2;--pink-200:#f4d6e5;--plum:#754d68;--rose:#c985a5;--lav:#f2ecf8}
+body{background:linear-gradient(155deg,#fff8fc 0%,#f8f0fa 48%,#fff9f8 100%)}
+header{background:linear-gradient(115deg,#754d68 0%,#a86e8d 62%,#d09ab4 100%)}
+header h1{letter-spacing:.2px;text-shadow:0 2px 9px #4f2d4328}
+.page-heading h2,.app-topline h2{color:var(--plum)}
+.app-nav{backdrop-filter:blur(8px);background:#ffffffed}
+.app-nav .nav-btn{border-radius:13px}
+.app-nav .nav-btn.active{background:linear-gradient(135deg,#fceaf3,#f1eafa);color:#754d68;border-color:#ebd2e0}
+.course,.game-card{border:1px solid #f0dce7;border-top:4px solid #d79ab5;background:linear-gradient(160deg,#fff 0%,#fff9fc 100%)}
+.game-card:nth-child(3n+2){background:linear-gradient(160deg,#fff 0%,#faf5ff 100%)}
+.game-card:nth-child(3n){background:linear-gradient(160deg,#fff 0%,#fff6f2 100%)}
+.game-screen{border-top:4px solid #d99bb4}
+.game-page-bar{position:sticky;top:4px;z-index:8;padding:7px;background:#fff9fceF;border:1px solid #f0dce7;border-radius:16px;backdrop-filter:blur(8px)}
+.game-page-bar button{flex:1}
+.item details[open]{background:#fff0f6}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #dba4be;outline-offset:2px}
+@media(max-width:560px){.app-topline{align-items:flex-start}.app-nav .nav-btn{min-width:0}.game-screen .topline{align-items:flex-start}.scoreboard{grid-template-columns:1fr 1fr}}
 
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 16px;
-    }
+</style></head><body>
+<header><div><div class="brand-kicker">مساحة مذاكرتك ومراجعتك</div><h1>🌿 منصة حنان</h1><p>ملخصات واضحة • أسئلة متنوعة • منافسات ممتعة</p></div><div id="userBadge" class="pill hidden"></div></header>
+<div id="login" class="wrap login panel">
+<h2 style="margin-top:0">أهلًا بيكي في منصة حنان</h2><p class="muted">مكان مرتب للمذاكرة والفهم والتدريب قبل الامتحان</p>
+<div class="tabs"><button id="adminTab" onclick="setMode('admin')">دخول الأدمن</button><button class="alt" id="studentTab" onclick="setMode('student')">دخول الطالب</button></div>
+<div id="adminForm"><div class="field"><label>اسم المستخدم</label><input id="adminName" placeholder="اسم المستخدم"></div><div class="field"><label>كلمة المرور</label><input id="adminPass" type="password" placeholder="كلمة المرور"></div><button onclick="adminLogin()" style="width:100%">دخول لوحة الأدمن</button></div>
+<div id="studentForm" class="hidden"><div class="field"><label>اسم الطالب</label><input id="studentName" placeholder="اكتبي اسمك"></div><div class="field"><label>كلمة المرور</label><input id="studentPass" type="password" placeholder="كلمة المرور"></div><button onclick="studentLogin()" style="width:100%">دخول الطالب</button><p class="muted">للتجربة المحلية: اكتبي اسمك وكلمة مرور من اختيارك.</p></div>
+<p id="loginMsg" class="muted"></p><div class="notice">تنبيه: هذه نسخة معاينة محلية. تسجيل الدخول والنقاط محفوظة على نفس الجهاز فقط، ولا تمثل نظام حسابات آمنًا على الإنترنت. قبل نشر رابط للطلاب نحتاج ربط خادم وقاعدة بيانات لحماية صلاحيات الأدمن والطلاب.</div>
+</div>
+<main id="app" class="hidden wrap">
+<div class="app-topline">
+ <div><h2 id="welcome">أهلًا بيكي في منصة حنان</h2><p class="muted">مساحتك الخاصة للفهم والمراجعة والتحدي 🌷</p></div>
+ <button class="soft" onclick="logout()">تسجيل الخروج</button>
+</div>
+<nav class="app-nav" aria-label="التنقل الرئيسي">
+ <button class="nav-btn active" data-page="home" onclick="showPage('home')">🏡 الرئيسية</button>
+ <button class="nav-btn" data-page="courses" onclick="showPage('courses')">📚 المقررات</button>
+ <button class="nav-btn" data-page="games" onclick="showPage('games')">🎀 الألعاب</button>
+ <button class="nav-btn" data-page="leaders" onclick="showPage('leaders')">🏆 المتصدرات</button>
+ <button class="nav-btn hidden" id="adminNavButton" data-page="admin" onclick="showPage('admin')">👑 إدارة المنصة</button>
+</nav>
+<section id="page-home" class="page active">
+ <div class="section"><div class="page-heading"><span class="eyebrow">أهلًا بيكي في مكانك</span><h2>يلا نذاكر وننجح سوا 💗</h2><p class="muted">اختاري المادة أو ابدئي تحدي النهارده. كل خطوة صغيرة بتفرق.</p></div><div class="grid" id="stats"></div></div>
+ <div class="home-grid section">
+  <div class="card home-daily"><div class="decor-icon">🎯</div><span class="pill">تحدي اليوم</span><h3>اختبري نفسك كل يوم</h3><p id="dailyMessage">جاوبي على أسئلة سريعة من المقررات واجمعي نقاطك.</p><p class="muted" id="dailyStatus">تحدي جديد كل يوم — ابدئي واجمعي نقاطك.</p><button class="primary-action" id="dailyStartBtn" onclick="startDaily()">ابدئي التحدي</button></div>
+  <div class="card home-study"><div class="decor-icon">📖</div><span class="pill">مكتبة المقررات</span><h3>شرح وملخصات وأسئلة</h3><p>كل مقرر في صفحة مستقلة، مع شرح وملخص وأسئلة اختيار ومقالي.</p><button class="soft" onclick="showPage('courses')">افتحي المقررات</button></div>
+  <div class="card home-games"><div class="decor-icon">🎮</div><span class="pill">ساحة المنافسات</span><h3>اتعلمي باللعب</h3><p>عجلة الأسئلة والسباق والذاكرة والامتحان والمواجهة.</p><button class="soft" onclick="showPage('games')">ادخلي الألعاب</button></div>
+ </div>
+ <div class="notice home-note">🌸 <b>فكرتنا:</b> نفهم الأول، نراجع ثانيًا، وبعدها نختبر نفسنا. مش لازم تحفظي من غير ما تفهمي.</div>
+</section>
+<section id="page-courses" class="page">
+ <div id="courseListing"><div class="page-heading"><span class="eyebrow">المكتبة التعليمية</span><h2>📚 مقرراتك الدراسية</h2><p class="muted">اختاري أي مقرر علشان يفتح في صفحة مذاكرته الخاصة.</p></div><div class="grid" id="courses"></div></div>
+ <div id="study" class="section"></div>
+</section>
+<section id="page-games" class="page">
+ <div class="page-heading"><span class="eyebrow">وقت التحدي</span><h2>🎀 ساحة الألعاب والمنافسات</h2><p class="muted">كل لعبة هتفتح في شاشة مستقلة، وبعدها تقدري ترجعي للساحة.</p></div>
+ <div class="games-grid">
+  <div class="card game-card"><div class="decor-icon">🎡</div><span class="pill">حظ ومعرفة</span><h3>عجلة الحظ</h3><p>لفّي العجلة لتختار مقررًا وسؤالًا مفاجئًا، وبعدها جاوبي وشوفي التفسير.</p><button onclick="startGame('wheel')">افتحي العجلة</button></div>
+  <div class="card game-card"><div class="decor-icon">⚡</div><span class="pill">سرعة وتركيز</span><h3>سباق 60 ثانية</h3><p>جاوبي عن أكبر عدد من الأسئلة قبل انتهاء الوقت، وشوفي نتيجتك وأخطاءك.</p><button onclick="startGame('speed')">ابدئي السباق</button></div>
+  <div class="card game-card"><div class="decor-icon">🧠</div><span class="pill">ذاكرة وتركيز</span><h3>تحدي الذاكرة</h3><p>وصّلي كل مصطلح بالتعريف الصحيح من المقررات المختلفة.</p><button onclick="startMemory()">ابدئي الذاكرة</button></div>
+  <div class="card game-card"><div class="decor-icon">🔥</div><span class="pill">مراجعة سريعة</span><h3>صح ولا غلط</h3><p>اختاري صح أو غلط، وبعد كل إجابة هتشوفي التصحيح والتفسير.</p><button onclick="startGame('truefalse')">ابدئي الجولة</button></div>
+  <div class="card game-card"><div class="decor-icon">📝</div><span class="pill">تقييم شامل</span><h3>الامتحان الشامل</h3><p>30 سؤالًا من المواد، مع النتيجة النهائية ومراجعة الإجابات الغلط.</p><button onclick="startFullExam()">ابدئي الامتحان</button></div>
+  <div class="card game-card"><div class="decor-icon">👭</div><span class="pill">منافسة صديقات</span><h3>المواجهة الثنائية</h3><p>متسابقتان تتبادلان 10 أسئلة، وفي النهاية نعلن النتيجة والفائزة.</p><button onclick="startDuel()">ابدئي المواجهة</button></div>
+ </div>
+</section>
+<section id="page-game" class="page">
+ <div class="game-page-bar"><button class="soft" onclick="showPage('games')">← الرجوع إلى الألعاب</button><button class="soft" onclick="showPage('home')">الرئيسية</button></div>
+ <div id="game" class="section"></div>
+</section>
+<section id="page-leaders" class="page">
+ <div class="page-heading"><span class="eyebrow">النقاط والإنجاز</span><h2>🏆 لوحة المتصدرات</h2><p class="muted">الترتيب والنقاط المسجلة على هذا الجهاز.</p></div>
+ <div class="card"><div id="leaderboard"></div></div>
+</section>
+<section id="page-admin" class="page">
+ <div class="page-heading"><span class="eyebrow">مساحتك الخاصة</span><h2>👑 إدارة منصة حنان</h2><p class="muted">عدّلي الشرح والأسئلة والتحدي بنفسك.</p></div>
+ <div id="adminTools" class="panel section hidden">
+<div class="topline"><h3>👑 لوحة إدارة منصة حنان</h3><span class="pill">تعديل المحتوى بنفسك</span></div>
+<p class="muted">من هنا تقدري تعدلي الشرح والملخصات والأسئلة وإعدادات تحدي اليوم. التعديلات تتحفظ على نفس الجهاز في هذه النسخة.</p>
+<div class="admin-grid">
+ <section class="item">
+  <h4>📘 تعديل شرح وملخص المقرر</h4>
+  <div class="field"><label>اختاري المقرر</label><select id="adminCourseSelect" onchange="renderAdminCourseParts()"></select></div>
+  <div class="field"><label>اختاري الفصل أو الوحدة</label><select id="adminChapterSelect" onchange="loadAdminSummary()"></select></div>
+  <div class="field"><label>نص الملخص — كل نقطة في سطر</label><textarea id="adminSummaryEdit" rows="8" placeholder="اكتبي أو عدلي شرح الوحدة هنا"></textarea></div>
+  <button onclick="saveAdminSummary()">حفظ تعديل الملخص</button>
+ </section>
+ <section class="item">
+  <h4>❓ إدارة أسئلة الاختيار من متعدد</h4>
+  <div class="muted">اختاري سؤالًا للتعديل أو الحذف، أو أضيفي سؤالًا جديدًا للمقرر.</div>
+  <button class="gold" onclick="newAdminQuestion()">＋ إضافة سؤال جديد</button>
+  <div id="adminQuestionList" class="admin-list"></div>
+  <div id="adminQuestionForm" class="admin-form hidden">
+   <h4 id="adminQuestionFormTitle">إضافة سؤال</h4><input id="adminQuestionIndex" type="hidden" value="-1">
+   <div class="field"><label>السؤال</label><textarea id="adminQText" rows="3"></textarea></div>
+   <div class="field"><label>الاختيار الأول</label><input id="adminQ0"></div><div class="field"><label>الاختيار الثاني</label><input id="adminQ1"></div>
+   <div class="field"><label>الاختيار الثالث</label><input id="adminQ2"></div><div class="field"><label>الاختيار الرابع</label><input id="adminQ3"></div>
+   <div class="field"><label>رقم الإجابة الصحيحة</label><select id="adminQCorrect"><option value="0">الأول</option><option value="1">الثاني</option><option value="2">الثالث</option><option value="3">الرابع</option></select></div>
+   <div class="field"><label>شرح الإجابة</label><textarea id="adminQExpl" rows="3"></textarea></div>
+   <div class="game-actions"><button onclick="saveAdminQuestion()">حفظ السؤال</button><button class="alt" onclick="cancelAdminQuestion()">إلغاء</button></div>
+  </div>
+ </section>
+ <section class="item">
+  <h4>✍️ إدارة الأسئلة المقالية</h4>
+  <div id="adminEssayList" class="admin-list"></div>
+  <button class="gold" onclick="newAdminEssay()">＋ إضافة سؤال مقالي</button>
+  <div id="adminEssayForm" class="admin-form hidden">
+   <input id="adminEssayIndex" type="hidden" value="-1">
+   <div class="field"><label>السؤال المقالي</label><textarea id="adminEssayQ" rows="2"></textarea></div>
+   <div class="field"><label>الإجابة النموذجية</label><textarea id="adminEssayA" rows="5"></textarea></div>
+   <div class="game-actions"><button onclick="saveAdminEssay()">حفظ السؤال المقالي</button><button class="alt" onclick="cancelAdminEssay()">إلغاء</button></div>
+  </div>
+ </section>
+ <section class="item">
+  <h4>✅ إدارة بنك الصح والغلط</h4>
+  <div id="adminTfList" class="admin-list"></div>
+  <button class="gold" onclick="newAdminTf()">＋ إضافة عبارة صح أو غلط</button>
+  <div id="adminTfForm" class="admin-form hidden">
+   <input id="adminTfIndex" type="hidden" value="-1">
+   <div class="field"><label>العبارة</label><textarea id="adminTfText" rows="2"></textarea></div>
+   <div class="field"><label>الإجابة</label><select id="adminTfCorrect"><option value="true">صح</option><option value="false">غلط</option></select></div>
+   <div class="field"><label>سبب الإجابة / التوضيح</label><textarea id="adminTfExpl" rows="3"></textarea></div>
+   <div class="game-actions"><button onclick="saveAdminTf()">حفظ العبارة</button><button class="alt" onclick="cancelAdminTf()">إلغاء</button></div>
+  </div>
+ </section>
+ <section class="item">
+  <h4>🎯 إعدادات تحدي اليوم</h4>
+  <div class="field"><label>المقرر الذي يأتي منه التحدي</label><select id="adminDailyCourse"></select></div>
+  <div class="field"><label>عدد الأسئلة</label><select id="adminDailyCount"><option value="5">5 أسئلة</option><option value="10">10 أسئلة</option><option value="15">15 سؤالًا</option><option value="20">20 سؤالًا</option></select></div>
+  <div class="field"><label>رسالة التحدي للطلاب</label><textarea id="adminDailyMessage" rows="3"></textarea></div>
+  <button onclick="saveDailySettings()">حفظ إعدادات التحدي</button>
+  <p class="muted" id="adminSaveStatus">كل حفظ يظهر تأكيده هنا.</p>
+ </section>
+</div>
+<div class="item source-audit"><h4>📂 مراجعة ملفات المقررات الأصلية</h4><p class="muted">تمت مطابقة عناوين الموضوعات والملخصات والأسئلة مع الملفات المرفوعة، مع مراجعة الصفحات المصورة عند الحاجة.</p><ul><li>طرق تعليم الفئات الخاصة — 104 صفحات.</li><li>مهارات التعبير الفني للطفل — 53 صفحة، وملف معايير الفنون البصرية — 5 صفحات ويشمل تينيسي وفيرجينيا ونيوجيرسي.</li><li>بحث نفسي لتعليم الأطفال — 116 صفحة.</li><li>التدريب الميداني (3) — 103 صفحات.</li><li>ملف 7 رياض الأطفال — 27 صفحة مصورة تضم أكثر من نموذج امتحان؛ أول 6 صفحات تخص امتحان مهارات التعبير الفني، والصفحات التالية تتضمن نموذجًا منفصلًا في التعبير الحركي.</li></ul><p class="muted">أسئلة امتحان التعبير الفني في المنصة مقتصرة على موضوعات أول نموذج، ولا تُخلط معها أسئلة التعبير الحركي.</p></div>
+<div class="notice">مهم: صلاحية الأدمن هنا داخل ملف محلي للتجربة فقط. قبل مشاركة رابط عام، لازم ننقل الدخول والتعديلات إلى خادم وقاعدة بيانات حتى لا يستطيع أي شخص تعديل المحتوى من أدوات المتصفح.</div>
+</div>
+</section>
+</main><footer><b>منصة حنان</b><br>إعداد وتنظيم المحتوى: حنان سليمان<br><span>النسخة الحالية تعمل محليًا على هذا الجهاز؛ النقاط ولوحة المتصدرين لا تنتقل بين أجهزة مختلفة قبل ربط المنصة بقاعدة بيانات.</span></footer>
+<script>
+const COURSES = [{"title":"طرق تعليم الفئات الخاصة","source":"طرق تعليم الفئات الخاصة.pdf","summary":[["الفصل الأول: مدخل إلى تعليم الفئات الخاصة",["الفكرة الأساسية: التعليم حق لكل طفل، والهدف ليس تقديم معلومات دراسية فقط، بل تنمية المهارات الأكاديمية والكفاءة الشخصية والاستقلالية والتفاعل الاجتماعي.","مفهوم ذوي الاحتياجات الخاصة: أفراد قد يواجهون قصورًا بسبب عوامل وراثية أو بيئية مكتسبة يؤثر في قدرتهم على التعلم أو اكتساب الخبرات والمهارات أو أداء بعض الأعمال؛ لذلك قد يحتاجون إلى خدمات تعليمية ونفسية ومهنية واقتصادية وصحية إضافية.","الفئات التي يعرضها المقرر: الإعاقة العقلية، السمعية، الجسدية، الانفعالية، البصرية، صعوبات التعلم، اضطرابات الكلام واللغة، والتفوق العقلي. إذن مصطلح الفئات الخاصة لا يقتصر على من لديهم صعوبات فقط، بل يشمل الموهوبين والمتفوقين أيضًا.","صفات معلم الفئات الخاصة: تحديث معلوماته التربوية والنفسية، تنوع خبراته، التفكير العلمي وحل المشكلات، القدرة على تعليم الأطفال بمستويات مختلفة، وتفسير خبرات الطفل وظروفه.","الكفايات التربوية للمعلم: القياس لجمع بيانات عن جوانب القوة والضعف، التشخيص للحكم على حالة الطفل اعتمادًا على القياس، الكفايات الشخصية لتقبّل الطفل والصبر عليه، إعداد الخطة التربوية الفردية، تنفيذ الخطة واستخدام الوسائل والتقييم وتعديل السلوك، والتواصل الإيجابي مع الأسرة.","المعلم الجيد يؤمن بقدرة الطفل على التعلم عند تهيئة الظروف المناسبة، ويراعي الفروق الفردية، ويصوغ أهدافًا قابلة للملاحظة، ويستخدم التعزيز، ويهيئ بيئة صفية مناسبة، ويتعاون مع الأسرة والفريق متعدد التخصصات.","إعداد المعلم يحتاج إلى تكامل النظري والعملي، وفهم فلسفة التربية الخاصة وخصائص النمو، واستخدام الأجهزة والوسائل، وفهم البيئة والمجتمع، وأن يكون المعلم موجهًا ومرشدًا ومخططًا لا مجرد ناقل للمعلومات.","الفرق بين المنهج العادي ومنهج التربية الخاصة: المنهج العادي يُعد غالبًا لمرحلة عمرية أو دراسية، أما في التربية الخاصة فيُبنى لكل طفل وفق مستوى أدائه الحالي ونقاط قوته واحتياجاته، مع أهداف طويلة وقصيرة المدى ووسائل مناسبة.","الفرق في التدريس: لا نطلب من الطفل أن يتكيف مع منهج غير مناسب؛ بل نكيف المنهج والطريقة والوسيلة وفق قدراته. ومن أمثلة أهداف التعليم: الاستقلال في الأكل واللبس واستخدام الحمام والاعتماد على النفس.","مكونات المنهج الأربعة: الأهداف، المحتوى، استراتيجية التدريس، التقويم. الاستراتيجية هي الخطة العامة المنظمة التي تحدد دور المعلم والمتعلم والأنشطة والوسائل والتقويم.","التمييز بين المصطلحات: الاستراتيجية خطة عامة متكاملة؛ الطريقة مجموعة إجراءات وممارسات لتحقيق الهدف؛ الأسلوب هو الكيفية الشخصية التي ينفذ بها المعلم الطريقة.","تصنيفات الاستراتيجيات في المقرر: مباشرة أو غير مباشرة؛ عامة أو خاصة؛ جمعية أو فردية؛ واستراتيجيات تعتمد على جهد المعلم، أو جهد مشترك بين المعلم والطفل، أو جهد الطفل أساسًا.","عند تعليم الطفل نبدأ بالمحسوس ثم ننتقل إلى المجرد، ونستخدم أكثر من حاسة، ونقدم الحقيقي ثم المجسم ثم الصورة الواضحة ثم الرسم المبسط. مثال: عند تعليم الفراولة يمكن رؤيتها ولمسها وشمها وتذوقها.","نراعي في التدريب تثبيت معظم خصائص الشيء وتغيير الخاصية التي نريد تعليمها فقط، ونقلل مدة النشاط حتى لا يمل الطفل، ونكرر التدريب، ونعزز الاستجابة الصحيحة، ونشجع الاعتماد على الذات.","مناهج الأطفال ذوي الإعاقة كما يعرضها المقرر: منهج البيئة المبرمجة، ومنهج التطور النمائي، والمنهج التقليدي. البيئة المبرمجة يحدد المهارات وخطوات تعليمها وقياسها بالتفصيل، ويناسب الحالات الشديدة أو المتعددة.","منهج البيئة المبرمجة يستخدم نموذج التعليم بدون أخطاء: التأكد من استعداد الطفل وانتباهه، تقديم المثير أو التلميح، استجابة الطفل، التغذية الراجعة، ثم تسجيل الاستجابة.","منهج التطور النمائي يستند إلى فهم النمو الإنساني وخصائصه، ويعرض المقرر النظرية التطورية (ومن أمثلتها بياجيه)، والسلوكية (مثل سكينر وبافلوف وثورندايك وواطسن)، والإنسانية (مثل روسو وروجرز).","المنهج التقليدي هو المنهج المدرسي العادي، وقد يناسب بعض الأطفال مع دعم بسيط، بينما يحتاج آخرون إلى تعديلات جوهرية. المبدأ المهم: تكييف المنهج لتلبية حاجات الطفل، وليس تغيير الطفل حتى يلائم المنهج.","التدخل المبكر: يعرض المقرر نماذج لخدمات مبكرة للأطفال الصم وضعاف السمع أو ذوي الإعاقات الحسية وأسرهم، ومنها برامج منزلية وأسرية وتقييمية وتدريبية. لا توجد طريقة واحدة مثلى لكل الحالات؛ وتُختار الخدمة وفق الطفل والأسرة واحتياجاتهما."]],["الفصل الثاني: أساليب تعليم الفئات الخاصة",["1) التعليم الفردي: يُصمم التدريس لطفل بعينه وفق مستواه وحاجاته، وتُحدد أهداف واضحة قابلة للملاحظة والقياس، وتُختار الوسائل والتعزيز المناسبان، ثم يُتابع تقدمه.","مثال التعليم الفردي: إذا كان الطفل يتعلم مهارة الإمساك بالقلم، يحدد المعلم ما يستطيع الطفل فعله أولًا، ثم يضع هدفًا مناسبًا ويتابع الأداء ويقلل المساعدة تدريجيًا.","2) تحليل المهام: تقسيم المهارة الكبيرة إلى خطوات صغيرة مرتبة، ثم تدريب الطفل على كل خطوة حتى يتقنها، مع التعزيز والانتقال من الأسهل إلى الأصعب.","مثال تحليل المهام في غسل اليدين: رفع الأكمام، فتح الصنبور، إمساك الصابون، فرك اليدين، إعادة الصابون، غسل اليدين، غلق الصنبور، التجفيف، إعادة المنشفة، وإنزال الأكمام.","3) المحاولة والخطأ: يجرّب الطفل أكثر من استجابة للوصول إلى الحل، مثل تركيب قطعة البازل في مكانها. مع تكرار النشاط تقل المحاولات الخاطئة وتزيد الصحيحة.","4) تعديل السلوك: يهدف إلى إطفاء أو تقليل السلوك غير المرغوب وتعليم سلوك بديل مناسب. يذكر المقرر التعزيز بأنواعه والتقليد والمحاكاة والعقاب ضمن الأساليب، ويؤكد أهمية التعامل مع سلوكيات مثل العناد وقلة الانتباه والحركة الزائدة.","5) التوجيه اللفظي (الحث اللفظي): مساعدة مؤقتة بالكلمة أو جزء منها حتى يستجيب الطفل بصورة صحيحة، ثم يمكن تقليل المساعدة مع تحسن الأداء.","6) الخبرة المباشرة: تقوم على المشروع أو الممارسة الواقعية، وتربط المعرفة النظرية بالتطبيق داخل الصف وخارجه، وتتيح للطفل التفاعل مع الشيء المراد تعلمه مع توجيه المعلم.","7) التوجيه البدني: يقدم المعلم مساعدة حركية مباشرة، مثل توجيه يد الطفل لمسك القلم بطريقة صحيحة، مع توجيهه لأداء السلوك بنفسه لا أن يؤدي المعلم المهمة بدلًا منه.","8) التعلم بالقصة: عرض معلومات أو مواقف أو قيم في قالب لفظي أو تمثيلي. تجذب القصة الانتباه، وتثري اللغة والمفردات، وتنمي الإصغاء والتمييز بين الأصوات، وتساعد على غرس السلوك المرغوب.","9) التعلم باللعب: نشاط موجه يستثمر اللعب في تنمية الجوانب المعرفية والمهارية والجسمية والوجدانية. يجعل الطفل نشطًا، ويقرب المفاهيم مثل الألوان والأشكال والأحجام والأعداد والعلاقات.","قاعدة للمقارنة: تحليل المهام = تقسيم المهارة؛ المحاولة والخطأ = تجربة استجابات حتى الوصول للصحيح؛ الحث اللفظي = مساعدة بالكلام؛ التوجيه البدني = مساعدة حركية؛ الخبرة المباشرة = ممارسة واقعية؛ القصة = تعلم في قالب قصصي؛ اللعب = تعلم ممتع منظم."]],["الفصل الثالث: طرق تعليم أطفال الفئات الخاصة",["المنحى التشخيصي العلاجي: يبدأ بتقييم التلميذ ومعرفة احتياجاته، ثم التخطيط للتدريس، وتنفيذ الخطة، وأخيرًا تقييم فاعلية التدريس وتعديل ما يلزم.","نموذج تدريب العمليات: يفترض أن بعض المشكلات الأكاديمية أو السلوكية ترتبط باضطرابات في عمليات داخلية، مثل الإدراك الحركي أو البصري الإدراكي أو النفسي اللغوي أو السمعي الإدراكي؛ لذلك تصمم برامج تصحيحية أو تعويضية.","نموذج تدريب المهارات: يركز على تعليم مهارات محددة لازمة لأداء مهمة، وإتقان عناصرها ثم تركيبها في تسلسل حتى يتقن الطفل المهمة كاملة.","التعلم باللعب: يحقق التشويق والإثارة ويراعي الفروق الفردية. قبل اللعب يحدد المعلم الهدف، ويختار لعبة تناسب المنهج ونضج الطفل، ويشرح القواعد، ثم يوجه اللعب ويراقب سلوك الأطفال ويلاحظ تقدمهم.","من مزايا اللعب: المشاركة الفعالة، خبرات قريبة من الواقع، المتعة والتشويق، التعاون والمنافسة، تبسيط العمليات المعقدة، وتقديم المعلومات بصورة تزيد الدافعية.","التدريس التشخيصي العلاجي: يشخص أخطاء التعلم كميًا وكيفيًا ويبحث عن أسبابها، ثم يقدم علاجًا تعليميًا مناسبًا لتصحيح الأخطاء ومساعدة الطفل على إتقان المعلومات أو المهارة.","خطوات التدريس العلاجي: اكتشاف حاجات الطفل؛ تحديد أهداف سنوية وقصيرة المدى؛ تحليل المهمة؛ تصميم التعليم على مستوى الطفل؛ اختيار قناة الاستجابة؛ تعديل المهمة؛ اختيار المكافآت؛ توفير تدريب كافٍ؛ تقديم تغذية راجعة؛ ثم تحديد مدى التقدم.","يستخدم التدريس التشخيصي العلاجي عندما يكثر الخطأ في موضوع صعب، أو تكون الأهداف مهارات أساسية، ويكون المحتوى قابلًا للتدرج، وتتوفر إمكانات التشخيص والعلاج ومعلم مؤهل وقناعة من المتعلمين وأولياء الأمور.","التدريس المباشر: استراتيجية متمركزة حول المعلم؛ يشرح أو يعرض المهارة، ثم يتدرب المتعلمون جماعيًا، وبعد ذلك يطبقون بصورة فردية، ويتلقون تغذية راجعة وتصحيحًا للأخطاء.","مراحل التدريس المباشر: تقديم الدرس، شرح أو عرض المعلومات والمهارات، حل أسئلة أو تمارين جماعية، تطبيق فردي مستقل، ثم تدريب أو واجب. يناسب الأساسيات المعرفية والمهارية والصفوف الكبيرة والمواقف التي تحتاج شرحًا واضحًا في وقت محدود.","أساليب التواصل مع الصم: قراءة أو حركة الشفاه، لغة الإشارة، الهجاء الإصبعي، والاتصال الكلي الذي يجمع وسائل التواصل المناسبة.","من استراتيجيات تعليم الصم: العرض المباشر مع دعم بصري مناسب؛ تفريد التعليم والتعلم الذاتي؛ التعلم النشط والتعاوني؛ تمثيل الأدوار؛ الألعاب التعليمية؛ العروض العملية والمعملية؛ الزيارات الميدانية؛ والحاسب والتعلم الإلكتروني.","عند تعليم الطفل الكفيف يعتمد التواصل بدرجة كبيرة على السمع، ثم اللمس والشم. يجب إعداد مكان واسع ومنظم، ومراعاة المسافات ومكان الجلوس وأدوات برايل.","عرض المعلومات للكفيف يعتمد على الوصف اللفظي الدقيق والسمع واللمس، مع وصف المواقف ببطء، وملاحظة سلوك الطفل جيدًا، ومراعاة أن سرعة إنجازه قد تختلف عن الطفل المبصر.","استراتيجيات تعليم الكفيف في المقرر: الإلقاء والمناقشة والعرض المباشر والقصة والعصف الذهني والتعلم الفردي والذاتي والاكتشاف والتعلم التعاوني والألعاب المعدلة والتعلم للإتقان والحاسب الناطق وطباعة برايل.","اللعب مع الطفل الكفيف مناسب عندما يُعدّل بحيث لا يعتمد على البصر، ويستثمر السمع واللمس ويوافق قدرات الطفل. والتعلم للإتقان يمنح كل طفل الوقت المناسب حتى يصل إلى مستوى التمكن مع التغذية الراجعة."]],["الفصل الرابع: أسس تصميم برامج تعلم الطفل غير العادي",["المنهاج هو جميع الخبرات المخطط لها التي تقدمها المدرسة لمساعدة الأطفال على تحقيق نتائج تعليمية محددة في حدود إمكاناتهم. والتربية الخاصة تستخدم أساليب فردية منظمة ومواد ووسائل مكيفة وطرائق وإجراءات علاجية لدعم الاستقلال والنجاح الأكاديمي.","الحالات الخاصة تشمل من يكون أداؤهم أقل من أقرانهم، وكذلك من يكون أداؤهم أعلى مثل الموهوبين والمتفوقين.","المنهج في التربية الخاصة لا يُعد مسبقًا لكل الأطفال على صورة واحدة؛ بل يُبنى لكل طفل بناء على القياس لمستوى أدائه الحالي، ونقاط القوة والضعف والاحتياجات، مع بقاء عناصر المنهج الأساسية: الأهداف والمحتوى والوسائل والتقييم.","خطوات بناء المنهاج في النموذج المعروض بالمقرر: التعرف على السلوك المدخلي وخصائص الطفل؛ قياس مستوى الأداء الحالي؛ إعداد الخطة التربوية الفردية؛ إعداد الخطط التعليمية الفردية للأهداف؛ ثم تقويم الأداء النهائي للأهداف التعليمية.","قياس الأداء الحالي يحدد ما يتقنه الطفل وما يحتاج إلى تعلمه، ويساعد على اختيار الأولويات والوسائل والمعززات والأهداف الواقعية. ويشمل التعرف السريع على الطفل ثم التقييم الدقيق، ويقدم معلومات وصفية وكمية.","الخطة التربوية الفردية: خطة مكتوبة لطفل معين، تضم الأهداف المتوقعة في مدة زمنية محددة. أهميتها أنها تحول نتائج القياس إلى برنامج، وتنسق جهود الفريق، وتحدد الخدمات والمسؤوليات، وتشرك الوالدين، وتتيح التقييم المستمر.","مكونات الخطة التربوية الفردية في المقرر: معلومات عامة عن الطفل، التقييم الأولي، ونتائج التقييم في القدرات العقلية والسلوك التكيفي والمهارات اللغوية والأكاديمية والحسية الحركية وغيرها.","الخطة التعليمية الفردية هي الجانب التنفيذي، وتتناول هدفًا تعليميًا واحدًا من أهداف الخطة التربوية. وتتضمن الهدف السلوكي، والأهداف الفرعية، والأدوات، والأسلوب التعليمي، وتسجيل تقدم الطفل.","في تنفيذ الخطة يمكن البدء بعرض المهمة دون مساعدة، ثم تقديم مساعدة مناسبة وتعزيز، ثم حث لفظي أو مساعدة جسمية عند الحاجة، مع تكرار المهمة وتسجيل التقدم. ويُقوّم الأداء النهائي لمعرفة تحقق الهدف وفاعلية الأسلوب والصعوبات.","عناصر المنهاج في التربية الخاصة تشمل المجالات النمائية، ومجالات المهارات المحددة، ومجالات الإثراء والتدعيم. ومن المجالات النمائية: الحركية الكبيرة والدقيقة، واللغة التعبيرية والاستقبالية، والاجتماعية والانفعالية، والمعرفية والإدراكية، والعناية بالذات.","المهارات المعرفية التي يعرضها المقرر: الانتباه، التذكر، الإدراك، التمييز، التصنيف، والتعليل. الانتباه اختيار المثيرات المهمة، والتذكر الاحتفاظ بالمعلومات واستدعاؤها وربط الجديد بالسابق.","المهارات اللغوية تتطور من المناغاة إلى شبه الكلام ثم الكلمات المنفردة فاللغة التلغرافية ثم البنى اللغوية الأساسية. ويختلف معدل النمو بين الأطفال، وقد تؤثر الإعاقات السمعية والبصرية والعقلية في تطور اللغة.","المهارات الحركية تشمل الانتقال من مكان لآخر، والتوازن والانحناء، والمهارات الدقيقة والكبيرة. ويذكر المقرر أن النمو الحركي يسير من الرأس إلى القدمين، ومن المركز إلى الأطراف، ومن الحركات الكبيرة إلى الدقيقة.","العناية بالذات تشمل مهارات الحياة اليومية، ويؤكد المقرر أهمية التدريب المبكر والتعاون بين المدرسة والمنزل والتدريب في المكان الطبيعي الذي تستخدم فيه المهارة، مثل الحمام وغرفة الطعام.","المهارات الاجتماعية والانفعالية تساعد الطفل على التواصل والتعبير عن احتياجاته وتكوين العلاقات. ضعفها قد يؤدي إلى الانسحاب أو العدوان أو انخفاض مفهوم الذات، ويزداد أثرها السلبي إذا لم يحدث تدخل مناسب.","المهارات الأكاديمية الوظيفية تشمل القراءة والحساب، وتُرتب من السهل إلى الصعب وتحدد أهدافها وفق مستوى الطفل واستعداده، مع معالجة جوانب القصور التي تعوق التعلم.","مصادر المنهاج: حاجات المجتمع والبيئة التي يعيش فيها الطفل، حاجات المتعلم واهتماماته وقدراته وخبراته، والمحتويات أو الموضوعات التي تخدم هذه الاحتياجات.","تكييف المنهاج يعني إجراء التعديلات التي تتيح للطفل التعلم ضمن المنهاج العام قدر الإمكان. ويعرض المقرر أربعة نماذج: المنهاج العام مدعمًا بالوسائل؛ المنهاج العام مع تعديلات جزئية؛ تعديلات جوهرية؛ ومنهاج خاص جزئي أو كلي.","مرونة المنهاج تعني مواءمة المنهاج لاحتياجات الطفل وليس العكس، وتوفير دعم إضافي ضمن المنهاج العادي قدر الإمكان، وجعل التقييم المستمر جزءًا من التعليم، وتقديم الدعم حسب الحاجة، والاستفادة من التكنولوجيا.","التقنيات المساعدة: أدوات وأجهزة وخدمات تتوافق مع قدرات واحتياجات الشخص وبيئته، وتهدف إلى تحسين الأداء والاستقلال والتواصل والوصول للتعلم والعمل والمشاركة المجتمعية.","أمثلة التقنيات المساعدة: للسمع سماعات ومكبرات صوت واتصال مرئي ورسائل؛ للبصر طابعات برايل وبرامج قراءة النص وتكبير الصور والعصا البيضاء؛ للحركة كراسي متحركة ومشايات وأدوات تحكم؛ ولصعوبات التعلم أدوات تنظيم وقراءة وكتابة وحساب.","اختيار التقنية المساعدة يعتمد على استعداد المستخدم، وقدراته ومهاراته، وأهدافه المستقبلية، وملاءمة البيئة، وتوفر الدعم الفني، ومدى معرفة المحيطين بطريقة استخدامها.","برامج الرعاية مهمة لاكتشاف القدرات مبكرًا، وتقليل المشكلات النفسية والاجتماعية والتحصيلية، وبناء مفهوم ذات إيجابي. وقد تقدم عبر الدمج أو غرفة المصادر أو التعليم الفردي.","برامج رعاية الموهوبين: الإسراع أو التعجيل (مثل القبول المبكر أو تخطي الصفوف أو ضغط المقررات)، والإثراء الأفقي في موضوعات متعددة، والإثراء الرأسي في موضوع واحد بعمق، والتجميع في فصول أو مدارس أو مجموعات جزئية.","برامج التفريد تشمل التدريس التنموي للضعاف أو المتوسطين، والتدريس العلاجي لمن يواجه صعوبة في جزء من المادة، والتدريس التوافقي للمجالات التي يعاني الطفل عجزًا فيها. كما يعرض المقرر الدمج والعزل الجزئي أو الكلي وفق الحاجة."]],["الفصل الخامس: الاتجاهات الحديثة في تعليم الفئات الخاصة",["تعليم الأطفال المعاقين سمعيًا: استخدام الكمبيوتر لترجمة الكلمات إلى لغة الإشارة، المدخل البيئي والمسرحي، العرض والتفكير البصري، الاكتشاف، الحواس المتعددة، حل المشكلات، الفيديو والوسائل البصرية، والأجهزة المعاونة للسمع.","تعليم الأطفال المعاقين بصريًا: العصف الذهني وتمثيل الأدوار والألعاب وحل المشكلات، وبرامج الكمبيوتر القارئة وتحويل الصور إلى رموز برايل أو وصف لفظي، والآلات الحاسبة الناطقة، والاستفادة من الشعر والأغاني لتقديم المفاهيم.","تعليم الأطفال ذوي الإعاقة العقلية: تحليل المهارات، التدريس المباشر والمتكرر، التقييم المستمر، حل المشكلات، العرض السمعي والبصري، الكمبيوتر، والتعليم بالقرين والتعلم التعاوني.","تعليم الموهوبين والمتفوقين: التعلم التعاوني لتنمية القيادة والتفاعل الاجتماعي، التعلم بالاكتشاف وحل المشكلات، الاستقصاء والمشروعات، الأسئلة مفتوحة النهاية، الأنشطة المعملية، الدروس الإثرائية، والأبحاث الفردية والجماعية.","تعليم ذوي صعوبات التعلم: التعليم الشخصي حتى التمكن قبل الانتقال إلى الدرس التالي؛ التعلم المعملي الفردي باستخدام مواد وألعاب ووسائط متنوعة وبالسرعة المناسبة للطالب؛ منظمات الخبرة المتقدمة والبعدية لتنظيم الأفكار؛ التدريس التشخيصي الوصفي؛ والتدريس المباشر مع تغذية راجعة فورية.","التدريس التشخيصي الوصفي لصعوبات التعلم يمر بتحديد الأهداف، واختيار المحتوى، ووضع اختبارات تشخيصية، وإعداد أنشطة علاجية، ثم اختبارات معيارية لمعرفة مدى تحقق الأهداف.","تعليم الطفل التوحدي ذي الأداء المرتفع: الاهتمام بالتواصل والتفاعل الاجتماعي إلى جانب الدراسة، استخدام مواقف واقعية، إبراز نقاط القوة، تقسيم المهام إلى خطوات، الاستفادة من القرين والمجموعات والوسائل البصرية والكمبيوتر، وعدم معاقبة الطفل على السلوك الذي يصعب عليه التحكم فيه.","تعليم الطفل التوحدي ذي الأداء المنخفض: قد يحتاج إلى تعليم فردي ومساعد معلم، تعليمات واضحة وقصيرة، صور عند الإمكان، تجزئة المهام، تدريب التواصل اللفظي أو البديل، تعزيز النجاح، تجنب الإرهاق، ومراجعة الخطة مع الفريق والأسرة.","الخلاصة العامة للفصل: لا توجد طريقة واحدة تناسب جميع الفئات؛ اختيار الطريقة يعتمد على خصائص الطفل ومستوى أدائه وطبيعة الهدف، مع المتابعة والتعديل المستمر."]]],"quiz":[["ما الهدف من تعليم أطفال الفئات الخاصة كما يوضح المقرر؟",["إكسابهم مهارات أكاديمية فقط","تنمية المهارات الأكاديمية والاستقلال والتفاعل الاجتماعي","عزلهم عن المجتمع","التركيز على الحفظ فقط"],1,"المقرر يربط التعليم بالمهارات الأكاديمية والكفاءة الشخصية والاستقلال والتفاعل الاجتماعي."],["أي فئة يذكرها المقرر ضمن الفئات الخاصة؟",["صعوبات التعلم","الرياضيون فقط","الأطفال في سن المدرسة فقط","الأطفال ذوو الطول القصير فقط"],0,"صعوبات التعلم من الفئات المذكورة."],["أي مما يلي من كفايات معلم التربية الخاصة؟",["القياس والتشخيص","تجاهل الأسرة","استخدام طريقة واحدة","إلغاء التقويم"],0,"المقرر يذكر كفايات القياس والتشخيص والخطة والتنفيذ والتواصل مع الأهل."],["الكفاية التي تساعد المعلم على معرفة جوانب القوة والضعف من خلال جمع البيانات هي:",["كفاية القياس","كفاية الترفيه","كفاية العقاب","كفاية الحفظ"],0,"القياس يجمع البيانات ويحللها لتحديد القوة والضعف."],["الخطة التربوية الفردية تُعد:",["لجميع الأطفال بالطريقة نفسها","لطفل معين وفق احتياجاته","للمعلم فقط","لولي الأمر فقط"],1,"تُبنى لكل طفل وفق أدائه واحتياجاته."],["التمييز الصحيح بين الاستراتيجية والطريقة والأسلوب هو:",["كلها معنى واحد","الاستراتيجية خطة عامة، والطريقة إجراءات، والأسلوب كيفية تنفيذ المعلم","الأسلوب أوسع من المنهج","الطريقة هي التقويم فقط"],1,"هذا هو الفرق الذي يشرحه المقرر."],["عند تعليم طفل مفهومًا جديدًا، أي تدرج يدعمه المقرر؟",["من المجرد إلى المحسوس مباشرة","من المحسوس إلى المجرد","من الصعب إلى الأسهل دائمًا","من دون وسائل"],1,"ينصح المقرر بالتدرج من الأشياء الحقيقية والمحسوسة إلى المجردة."],["أي ترتيب مناسب لتعليم الطفل التعرف على شيء في البيئة؟",["الرسم ثم الحقيقي ثم المجسم","الحقيقي ثم المجسم ثم الصورة ثم الرسم المبسط","الصورة السوداء فقط","الرمز المجرد أولًا"],1,"المقرر يقترح التدرج من الشيء الحقيقي إلى المجسمات والصور ثم الرسم والشكل وظله."],["من أنواع مناهج الأطفال المعوقين الواردة بالمقرر:",["البيئة المبرمجة","منهج العقاب","منهج المسابقات","منهج الواجبات فقط"],0,"المناهج هي البيئة المبرمجة والتطور النمائي والتقليدي."],["منهج البيئة المبرمجة يركز على:",["تحديد المهارات وطرق تعليمها وتقييمها بالتفصيل","إلغاء الأهداف","الشرح الشفهي فقط","ترك الطفل دون متابعة"],0,"يحدد المهارات وخطوات تعليمها وفاعلية التعليم."],["أي خطوة تأتي بعد استجابة الطفل في التعليم بدون أخطاء؟",["تجاهل الاستجابة","تقديم تغذية راجعة محددة","إنهاء البرنامج فورًا","تغيير الطفل"],1,"بعد الاستجابة يقدم المعلم تغذية راجعة ثم يسجلها."],["تحليل المهام يعني:",["تقسيم المهارة إلى خطوات صغيرة مرتبة","زيادة صعوبة المهمة دفعة واحدة","إلغاء التدريب","الاعتماد على التلقين فقط"],0,"يقسم المهارة إلى مكوناتها الأولية ثم ترتب."],["مثال غسل اليدين في المقرر يوضح:",["التعلم التعاوني","تحليل المهام","التعلم الذاتي","العصف الذهني"],1,"تم تقسيم غسل اليدين إلى خطوات متتابعة."],["المحاولة والخطأ تستخدم في مثال:",["تركيب البازل","قراءة برايل فقط","كتابة تقرير طبي","إعداد جدول"],0,"يعرض المقرر تجربة قطعة البازل حتى الوصول إلى مكانها الصحيح."],["تعديل السلوك يهدف إلى:",["محو السلوك غير المرغوب وتعليم سلوك بديل","زيادة السلوك غير المرغوب","إلغاء التعزيز","منع التعلم"],0,"المقرر يصفه بأنه محو تعلم وإعادة تعلم."],["الحث اللفظي هو مساعدة مؤقتة تقدم عن طريق:",["الكلام أو جزء من الكلمة","إمساك اليد فقط","تغيير المكان","عرض صورة دون كلام"],0,"الحث اللفظي يساعد الطفل بالكلمة أو جزء منها."],["التوجيه البدني مثال عليه:",["توجيه يد الطفل لمسك القلم","حكاية قصة","عرض فيديو","طرح سؤال مفتوح"],0,"هو مساعدة حركية مباشرة أثناء أداء المهمة."],["التعلم بالخبرة المباشرة يربط بين:",["الجانب النظري والتطبيق العملي","الحفظ والعقاب","الكتاب والاختبار فقط","المدرسة والعزل"],0,"يعتمد على الممارسة داخل الصف وخارجه."],["من فوائد القصة التعليمية:",["جذب الانتباه وتنمية المفردات والإصغاء","تقليل التواصل","منع الخيال","إلغاء التعلم"],0,"القصة تقدم المعرفة بشكل شيق وتنمي اللغة والإصغاء."],["من مبدأي التعلم باللعب:",["التشويق ومراعاة الفروق الفردية","العقاب والتلقين","الحفظ والعزلة","السرعة والتنافس فقط"],0,"المقرر يذكر التشويق والإثارة ومراعاة الفروق الفردية."],["المنحى التشخيصي العلاجي يبدأ بـ:",["تقييم التلميذ وتشخيص احتياجاته","اختيار لعبة عشوائية","إلغاء الخطة","تقديم امتحان نهائي فقط"],0,"يتضمن التقييم والتخطيط والتنفيذ وتقييم الفاعلية."],["نموذج تدريب العمليات يفترض أن بعض المشكلات ترتبط بـ:",["اضطرابات في عمليات داخلية","قلة الكتب فقط","شكل الفصل فقط","عدم وجود واجبات"],0,"يذكر المقرر عمليات إدراكية حركية وبصرية ونفسية لغوية وسمعية."],["نموذج تدريب المهارات يركز على:",["إتقان عناصر مهمة ثم تركيبها","الشرح النظري فقط","تقليل الممارسة","ترك الطفل يختار دون هدف"],0,"يدرب الطفل على مهارات محددة متسلسلة حتى يتقن المهمة الكاملة."],["التدريس التشخيصي العلاجي يتضمن عمليتين أساسيتين:",["التشخيص والعلاج","اللعب والرحلة","القياس والحفظ","التلقين والعقاب"],0,"التشخيص يحدد الأخطاء وأسبابها والعلاج يصححها."],["من خطوات التدريس العلاجي:",["تحديد أهداف سنوية وقصيرة المدى","إلغاء التغذية الراجعة","عدم تحليل المهمة","تثبيت طريقة واحدة"],0,"من الخطوات اكتشاف الحاجات وتحديد الأهداف وتحليل المهمة وتصميم التعليم والتغذية الراجعة."],["التدريس المباشر استراتيجية متمركزة حول:",["المعلم","الطفل وحده","الأسرة فقط","الأجهزة فقط"],0,"المعلم يشرح ويعرض ويدير التدريب والتغذية الراجعة."],["من مراحل التدريس المباشر:",["شرح ثم تدريب جماعي ثم تطبيق فردي","اختبار ثم عقاب","نشاط حر دون شرح","تقييم دون تدريس"],0,"هذه المراحل واردة في وصف خصائص الاستراتيجية."],["أي مما يلي من أساليب التواصل مع الصم؟",["لغة الإشارة","برايل","العصا البيضاء","الوصف الصوتي فقط"],0,"منها حركة الشفاه ولغة الإشارة والهجاء الإصبعي والاتصال الكلي."],["الاتصال الكلي مع الصم يعني:",["الجمع بين وسائل التواصل المناسبة","الاعتماد على الكلام فقط","الاعتماد على الكتابة فقط","منع الإشارات"],0,"المقرر يورد الاتصال الكلي ضمن أساليب التواصل."],["أي استراتيجية تناسب تعليم الصم كما في المقرر؟",["العروض العملية والألعاب والزيارات الميدانية","الاعتماد على الشرح السمعي فقط","منع الوسائل البصرية","التعلم دون تفاعل"],0,"يذكر المقرر العروض العملية والألعاب والزيارات والوسائل البصرية والحاسب."],["يعتمد الطفل الكفيف في التواصل بدرجة كبيرة على:",["السمع ثم اللمس والشم","البصر فقط","التذوق فقط","الحركة فقط"],0,"المقرر يذكر السمع ثم اللمس ثم الشم."],["من متطلبات مكان تعليم الطفل الكفيف:",["اتساع المكان وتنظيم المقاعد والأدوات","تضييق المسافات","تغيير المكان باستمرار","إخفاء الأدوات"],0,"المقرر يشدد على اتساع المكان ومراعاة المقاعد وأدوات برايل."],["الخطة التعليمية الفردية تختلف عن الخطة التربوية الفردية لأنها:",["تنفذ هدفًا تعليميًا واحدًا محددًا","تخص جميع الأطفال","لا تشمل أدوات","تقتصر على معلومات الأسرة"],0,"الخطة التعليمية هي الجانب التنفيذي وتركز على هدف واحد من الخطة التربوية."],["من مكونات الخطة التربوية الفردية:",["نتائج التقييم الأولي","لون الفصل فقط","هواية المعلم","عدد الكتب"],0,"تشمل نتائج القدرات العقلية والمهارات اللغوية والأكاديمية والحسية الحركية وغيرها."],["من مجالات المنهاج النمائية:",["المهارات الحركية واللغوية والاجتماعية والعناية بالذات","الألعاب الرياضية فقط","القراءة فقط","التقويم النهائي فقط"],0,"هذه من المجالات التي يعددها المقرر."],["الانتباه الانتقائي يعني:",["التركيز على المثيرات المهمة وتجاهل غير المهمة","الانتباه لكل الأصوات بالتساوي","عدم الاستجابة للمثيرات","تذكر المعلومات القديمة فقط"],0,"هذا هو تعريف الانتباه الانتقائي في المقرر."],["من قوانين النمو الحركي الواردة بالمقرر:",["من الرأس إلى القدمين","من القدمين إلى الرأس","من الدقيق إلى الكبير","من الأطراف إلى المركز"],0,"يذكر المقرر الرأس إلى القدمين والمركز إلى الأطراف والكبير إلى الدقيق."],["التدريب على العناية بالذات يكون أكثر فاعلية عندما:",["يبدأ مبكرًا ويتم في الأماكن الطبيعية","يؤجل إلى سن متأخرة","يتم داخل الفصل فقط","لا تشارك الأسرة"],0,"المقرر يؤكد البدء المبكر والتعاون بين البيت والمدرسة والتدريب في البيئة الطبيعية."],["مرونة المنهج تعني:",["مواءمة المنهج لاحتياجات الطفل","إجبار الطفل على المنهج","إلغاء الدعم","توحيد الأهداف لكل الأطفال"],0,"المقرر يؤكد أن المنهاج هو الذي يكيف ليلائم الطفل."],["أي مثال لتقنية مساعدة للطفل الكفيف؟",["طابعة برايل أو برنامج قارئ للنصوص","مكبر صوت فقط","كرسي متحرك","آلة حاسبة عادية فقط"],0,"من الأمثلة طابعات برايل وبرامج قراءة النص وتكبير الصور والوصف الصوتي."],["من نماذج تكييف المنهاج:",["المنهاج العام المدعم بوسائل مساعدة","المنهاج بلا أهداف","منهج واحد لا يتغير","إلغاء التقييم"],0,"المقرر يعرض أربعة نماذج تبدأ بالدعم وتنتهي بمنهاج خاص جزئي أو كلي."],["الإثراء الأفقي للموهوبين يعني:",["تقديم خبرات غنية في موضوعات متعددة","التعمق في موضوع واحد فقط","تخطي الصفوف","العزل الكامل"],0,"الإثراء الأفقي يتناول عددًا من الموضوعات، والرأسي يتعمق في موضوع واحد."],["الإثراء الرأسي يعني:",["التعمق في موضوع واحد داخل مقرر دراسي","توسيع عدد المقررات فقط","تسريع الانتقال بين الصفوف","تقليل الخبرات"],0,"الإثراء الرأسي يزود الموهوب بخبرات أعمق في موضوع معين."],["من الاتجاهات الحديثة لتعليم ذوي صعوبات التعلم:",["منظمات الخبرة المتقدمة والبعدية","إلغاء التشخيص","التلقين الدائم فقط","منع التعلم الفردي"],0,"المقرر يذكر منظمات الخبرة لتقديم مدخل عام وتلخيص وتنظيم الأفكار."],["من المهم عند تعليم الطفل التوحدي تقسيم المهام إلى:",["خطوات صغيرة مستقلة","مهمة كبيرة واحدة","تعليمات طويلة متتابعة","أنشطة غير واضحة"],0,"المقرر يوصي بتجزئة المهام والانتقال بعد إتقان كل خطوة."]],"essay":[["اشرحي مفهوم ذوي الاحتياجات الخاصة كما ورد في المقرر.","هم أفراد قد يعانون نتيجة عوامل وراثية أو بيئية مكتسبة من قصور في القدرة على التعلم أو اكتساب الخبرات والمهارات أو أداء بعض الأعمال، ولذلك تكون لهم - إلى جانب الاحتياجات العامة - احتياجات تعليمية ونفسية ومهنية واقتصادية وصحية خاصة."],["اذكري الفئات الخاصة التي عرضها المقرر.","الإعاقة العقلية، والسمعية، والجسدية، والانفعالية، والبصرية، وصعوبات التعلم، واضطرابات الكلام واللغة، والتفوق العقلي."],["وضحي أهم كفايات معلم التربية الخاصة.","كفايات القياس، والتشخيص، والكفايات الشخصية، وإعداد الخطة التربوية الفردية، وتنفيذ الخطة التعليمية واستخدام الوسائل والتقييم وتعديل السلوك، والتواصل الإيجابي مع الأسرة."],["قارني بين المنهج العادي ومنهج التربية الخاصة.","المنهج العادي يعد غالبًا لمرحلة عمرية أو دراسية، أما منهج التربية الخاصة فيُعد لكل طفل على حدة وفق قياس مستوى أدائه الحالي ونقاط قوته وضعفه، وتحدد له أهداف طويلة وقصيرة المدى ووسائل مناسبة."],["فرقي بين الاستراتيجية والطريقة والأسلوب.","الاستراتيجية خطة عامة منظمة تشمل تحركات المعلم وأدوار المتعلم والأنشطة والوسائل والتقويم. الطريقة مجموعة إجراءات وممارسات لتحقيق الأهداف. الأسلوب هو كيفية تنفيذ المعلم للطريقة ويرتبط بخصائصه الشخصية."],["اشرحي الاعتبارات الأساسية عند تعليم أطفال الفئات الخاصة.","تنويع الطرق والأدوات، استخدام الحواس، التدرج من المحسوس إلى المجرد، تثبيت خصائص الأشياء وتغيير الخاصية المستهدفة فقط، تقصير فترات العمل، مراعاة الميول والقدرات، تشجيع الاعتماد على الذات، التكرار والتعزيز الإيجابي."],["قارني بين مناهج البيئة المبرمجة والتطور النمائي والمنهج التقليدي.","البيئة المبرمجة تحدد المهارات وطرق تعليمها وتقييمها بالتفصيل، وتناسب الحالات الشديدة أو المتعددة. التطور النمائي يعتمد على فهم النمو الإنساني وخصائصه ونظرياته. المنهج التقليدي هو المنهج العادي وقد يستخدم مع بعض الأطفال بدعم أو تعديلات تناسب احتياجاتهم."],["اشرحي أسلوب تحليل المهام مع مثال غسل اليدين.","هو تجزئة المهارة إلى خطوات صغيرة مرتبة، وتدريب الطفل على كل خطوة مع التعزيز حتى يتقنها. في غسل اليدين: رفع الأكمام، فتح الصنبور، إمساك الصابون وفركه، غسل اليدين، غلق الصنبور، التجفيف، إعادة المنشفة، وإنزال الأكمام."],["قارني بين الحث اللفظي والتوجيه البدني.","الحث اللفظي مساعدة مؤقتة بالكلمة أو جزء منها لمساعدة الطفل على الاستجابة، أما التوجيه البدني فيكون بمساعدة حركية مباشرة مثل توجيه يد الطفل لمسك القلم بطريقة صحيحة."],["ما المقصود بالتعلم بالخبرة المباشرة؟ وما أهميته؟","هو التعلم من خلال ممارسة هادفة أو مشروع يربط الجانب النظري بالتطبيق داخل الصف وخارجه، ويجعل الطفل يتفاعل مع الشيء المراد تعلمه في مواقف قريبة من الواقع مع توجيه المعلم."],["وضحي أهمية القصة واللعب في تعليم الفئات الخاصة.","القصة تجذب الانتباه وتقدم المعلومات في قالب مشوق وتنمي المفردات والإصغاء والتمييز بين الأصوات وتدعم السلوك المرغوب. اللعب ينمي الجوانب المعرفية والمهارية والجسمية والوجدانية ويزيد المشاركة والدافعية ويراعي الفروق الفردية."],["اشرحي المنحى التشخيصي العلاجي وخطواته العامة.","يعتمد على تقييم التلميذ وتشخيص المشكلة وتحديد الاحتياجات، ثم التخطيط للتدريس وتنفيذ الخطة، وبعد ذلك تقييم فاعلية التدريس وتعديل الإجراءات وفق النتائج."],["قارني بين نموذج تدريب العمليات ونموذج تدريب المهارات.","تدريب العمليات يركز على معالجة اضطرابات داخلية مفترضة مثل الإدراك الحركي والبصري والنفسي اللغوي والسمعي الإدراكي. تدريب المهارات يركز على تعليم عناصر مهارة محددة ثم تجميعها في تسلسل لإتقان المهمة."],["ما خطوات التدريس التشخيصي العلاجي؟","اكتشاف احتياجات الطفل، تحديد أهداف سنوية وقصيرة، تحليل المهمة، تصميم التعليم بمستوى الطفل، اختيار قناة الاستجابة، تعديل المهمة، اختيار المكافآت، توفير تدريب كافٍ، تقديم تغذية راجعة، وقياس التقدم."],["اشرحي استراتيجية التدريس المباشر ومتى تستخدم.","هي استراتيجية متمركزة حول المعلم؛ يقدم الدرس ويشرح أو يعرض المهارة، ثم يدرب الطلاب جماعيًا، وبعدها يطبقون فرديًا ويتلقون تغذية راجعة. تستخدم لتعليم أساسيات المعرفة والمهارات، وفي الصفوف الكبيرة أو عند صعوبة المحتوى والحاجة إلى شرح مباشر في وقت محدود."],["اذكري أساليب التواصل مع الصم وبعض استراتيجيات تعليمهم.","أساليب التواصل: حركة الشفاه، لغة الإشارة، الهجاء الإصبعي، والاتصال الكلي. ومن الاستراتيجيات: العرض المباشر، تفريد التعليم والتعلم الذاتي، التعلم النشط والتعاوني، تمثيل الأدوار، الألعاب، العروض العملية، الزيارات الميدانية، والحاسب."],["ما الاعتبارات التي يجب مراعاتها عند تعليم الطفل الكفيف؟","تنظيم مكان واسع ومقاعد مناسبة، الاعتماد على السمع واللمس والشم، وصف المواقف والخبرات ببطء ودقة، ملاحظة سلوكه وتفسيره، ومراعاة اختلاف سرعة الإنجاز. وتستخدم وسائل مثل برايل والوصف الصوتي والألعاب المعدلة."],["ما الفرق بين الخطة التربوية الفردية والخطة التعليمية الفردية؟","الخطة التربوية الفردية خطة عامة مكتوبة للطفل تتضمن احتياجاته وأهدافه وخدماته ومسؤوليات الفريق. الخطة التعليمية الفردية جانب تنفيذي يركز على هدف تعليمي واحد، ويحدد الأهداف الفرعية والأدوات وطريقة التدريس والتقييم."],["اذكري عناصر المنهاج في التربية الخاصة ومجالات النمو الأساسية.","تشمل المجالات النمائية ومجالات المهارات المحددة والإثراء والتدعيم. ومن مجالات النمو: الحركية الكبيرة والدقيقة، اللغوية التعبيرية والاستقبالية، الاجتماعية والانفعالية، المعرفية والإدراكية، والعناية بالذات."],["اشرحي المقصود بتكييف المنهاج واذكري نماذجه الأربعة.","هو تعديل المنهاج ووسائله بما يلائم احتياجات الطفل مع إبقائه في المنهاج العام قدر الإمكان. النماذج: المنهاج العام مدعمًا بوسائل مساعدة؛ المنهاج العام مع تعديلات جزئية؛ المنهاج العام مع تعديلات جوهرية؛ ومنهاج خاص جزئي أو كلي."],["ما المقصود بالتقنيات المساعدة؟ وما أهدافها؟","هي أدوات وأجهزة وخدمات تتوافق مع قدرات الشخص واحتياجاته وبيئته. وتهدف إلى تحسين الأداء والاستقلال في الحياة اليومية، وإتاحة مصادر التعلم، وتسهيل العمل والتوظيف، وتعزيز المشاركة المجتمعية."],["قارني بين الإثراء الأفقي والإثراء الرأسي للموهوبين.","الإثراء الأفقي يقدم للموهوب خبرات غنية في عدد من الموضوعات أو المقررات، بينما الإثراء الرأسي يقدم خبرات أعمق في موضوع واحد داخل مقرر دراسي."],["اذكري الاتجاهات الحديثة في تعليم الأطفال ذوي صعوبات التعلم.","التعليم الشخصي حتى التمكن، والتعلم المعملي الفردي، ومنظمات الخبرة المتقدمة والبعدية، والتدريس التشخيصي الوصفي، والتدريس المباشر مع وقت كافٍ وتغذية راجعة فورية."],["وضحي أهم المبادئ التعليمية عند التعامل مع الطفل التوحدي.","تجزئة المهمات، وضوح التعليمات، استخدام الصور والمساعدات البصرية، تنمية التواصل والتفاعل، تعزيز النجاح، مراعاة مستوى الأداء، تجنب الإرهاق، والاستعانة بالقرين أو مساعد المعلم عند الحاجة، مع التعاون مع الأسرة والفريق."],["ما أهمية التدخل المبكر وبرامج الرعاية؟","يساعد الاكتشاف والتدخل المبكران على تقليل آثار الصعوبات، ورفع التحصيل، وتقديم دعم مناسب للطفل والأسرة، وتنمية مفهوم الذات والثقة والاستقلال، والاستفادة من قدرات الطفل في المجتمع."]]},{"title":"مهارات التعبير الفني للطفل","source":"محاضرات مهارات التعبير الفنى بعد التعديل .pdf + أخر جزء فى مقرر مهارات التعبير الفنى للطفل.pdf","summary":[["الوحدة الأولى: الطفولة والتعبير الفني",["الطفولة مرحلة أساسية في تكوين شخصية الإنسان؛ ففي السنوات الأولى تحدث تغيرات ونمو في الجوانب الجسمية والعقلية والانفعالية والاجتماعية، ويتفاعل الطفل تدريجيًا مع البيئة المحيطة به.","التعبير الفني عند الأطفال هو سلوك يظهر من خلاله الطفل أفكاره ومشاعره وميوله وقدراته الإبداعية والحسية والحركية. لذلك لا ننظر إلى الرسم باعتباره مجرد شكل جميل أو غير جميل، بل باعتباره وسيلة لفهم طريقة تعبير الطفل.","الرسم لغة بصرية يتواصل بها الطفل مع الآخرين عندما لا تكفيه اللغة اللفظية للتعبير عن أفكاره أو أحاسيسه أو انفعالاته. والعمل الفني قد يحمل قيمة إنسانية أو أخلاقية أو اجتماعية، ويعكس خبرة الطفل ومجتمعه.","وردت في المحاضرة تعريفات متعددة: ربط هيربرت ريد التعبير الفني بانفعالات الطفل ووجدانه، وربطه فان جوخ بالعلاقة بين الجوانب الذاتية والموضوعية والخبرات السابقة، ونظر إليه جون ديوي بوصفه خبرة معرفية تتطلب معلومات وممارسة.","ومن التعريفات أيضًا أنه لغة اتصال بين الطفل وذاته، وحوار يعبر به عن قصة داخلية؛ كما أشارت المحاضرة إلى دوره في تحرير الطفل من بعض المشكلات النفسية. احفظي الفكرة العامة لكل تعريف، ولا تخلطي بين أسماء أصحابها."]],["الوحدة الثانية: أهمية رسوم الأطفال والعوامل المؤثرة فيها",["تساعد رسوم الأطفال مقدمي الرعاية على تكوين فهم أفضل لما يشعر به الطفل، وتتيح ملاحظة قدراته الإبداعية وميوله، كما تدعم نمو المهارات الحركية الدقيقة والتحكم في قبضة الأصابع.","للرسم قيمة تربوية ونفسية؛ فهو نشاط ممتع يتيح الحركة واللعب المستقل، ويمنح الطفل فرصة للتعبير عندما يصعب عليه وصف ما بداخله بالكلام.","العوامل الخارجية تشمل الأسرة واستقرار العلاقات داخلها، والبيئة المجاورة، والمستوى الاجتماعي والاقتصادي والثقافي، وتوافر الخامات والأدوات والمساحة والخبرات الثقافية التي يمر بها الطفل.","العوامل الداخلية تشمل عمر الطفل وجنسه ونموه الجسمي والعقلي والانفعالي والحسي؛ فكل عامل قد ينعكس على تفاصيل الرسم وطريقة تنظيمه واختيار الرموز.","مثال للفهم: طفل تتاح له خامات متنوعة وخبرات فنية وزيارات وممارسات أسرية قد تتسع مفرداته البصرية، بينما قد تقل التفاصيل عندما تكون فرص الممارسة والخامات محدودة. لا نحكم على الطفل من رسمة واحدة؛ بل ننظر للسياق والخبرة والعمر."]],["الوحدة الثالثة: خصائص فن الطفل ورسومه",["التكرار: يكرر الطفل رمزًا أو شكلًا معينًا بصورة متكررة في رسومه.","الشفافية: يرسم أشياء لا تُرى عادة من الخارج، مثل الأسماك داخل البحر أو ما بداخل المنزل.","التسطيح: يعرض الشيء من أكثر من اتجاه أو يبرز جوانبه كما يدركها ذهنيًا، وليس بالضرورة كما تظهر في المنظور الواقعي.","الجمع بين الأزمنة والأماكن: يضع الطفل أحداثًا متتابعة أو أماكن مختلفة في مساحة واحدة، مثل مشاهد القصة من بدايتها إلى نهايتها في لوحة واحدة.","إدراك العلاقات: قد يرسم خطًا أفقيًا للأرض وتظهر العناصر فوقه رأسيًا؛ وهذا يعكس إدراكًا للعلاقة بين الأشياء ومواقعها.","المزج بين الرسم والكتابة: يستخدم الطفل كلمات أو علامات كتابية لتوضيح بعض العناصر في الصورة.","المبالغة في الأحجام: يكبر الطفل عنصرًا أو يصغره وفق أهميته أو انفعاله تجاهه، وليس بالضرورة وفق حجمه الواقعي."]],["الوحدة الرابعة: الاستخدام التشخيصي والتواصلي لرسوم الأطفال",["رسوم الطفل قد تعطي مؤشرات عن النضج العقلي؛ إذ يتطور رسم الجسم الإنساني تدريجيًا من أشكال بسيطة إلى تفاصيل أكثر تركيبًا مع تقدم العمر والخبرة. وتشير المحاضرة إلى ظهور شكل مبسط في نحو الثالثة، ثم ظهور الجذع والذراعين بصورة أوضح قرب الخامسة.","عند استخدام رسم الشخص في تقدير القدرة العقلية، ينبغي أن يُطلب من الطفل بذل أفضل ما لديه، وأن يكون الشخص موضوع الرسم الأساسي، لأن الرسوم العفوية داخل مشهد مزدحم قد لا تمثل أقصى قدرته.","قد تكون الرسوم نافذة لفهم الشخصية والحالة الوجدانية؛ وناقشت المحاضرة بعض المؤشرات التي قد تظهر في الحذف أو المبالغة أو موضع الرسم وحجمه. لكن هذه المؤشرات لا تُفسَّر منفردة ولا تكفي وحدها لتشخيص حالة الطفل.","تذكر المحاضرة أمثلة لمؤشرات تستحق الانتباه، مثل حذف بعض أجزاء الجسم، أو اضطراب النسب، أو رسم أشكال صغيرة جدًا في طرف الصفحة. يجب أن تُفهم هذه الأمثلة في ضوء العمر والموقف والملاحظة والمقابلة وغيرها من المعلومات.","قد تظهر لدى بعض الأطفال ذوي صعوبات التعلم تفاصيل أقل أو تنظيم مختلف أو نسب غير متوازنة، لكن المحاضرة تعرض أكثر من رأي؛ فلا يصح تعميم شكل واحد على كل الأطفال.","الرسوم وسيلة اتصال بصري تنقل الأفكار والمعاني، ويمكن الجمع بينها وبين اللغة اللفظية؛ فالتعبير البصري لا يلغي أهمية الكلام، بل يدعمه ويكمله."]],["الوحدة الخامسة: تطور التعبير الفني ومعايير الفنون البصرية",["تعرض المحاضرة مراحل للتطور الفني لدى الأطفال: مرحلة الشخبطة تقريبًا من 3 إلى 4 سنوات، ثم مرحلة ما قبل التخطيط تقريبًا من 4 إلى 7 سنوات، ثم مرحلة التخطيط تقريبًا من 6 إلى 9 سنوات. الأعمار تقريبية، ويجب مراعاة الفروق الفردية.","في الشخبطة يستخدم الطفل الأقلام أو الطباشير أو الطلاء بحركات وخطوط متعرجة ودائرية، ثم تصبح حركاته أكثر تحكمًا وتظهر رموز بسيطة.","في مرحلة ما قبل التخطيط تظهر أشكال أكثر تحديدًا، مثل تمثيل الشخص بدائرة للرأس وخطوط للأطراف، وقد لا تكون النسب واقعية بعد. ومع التقدم تتحسن السيطرة على الأدوات ويصبح الشكل أكثر تنظيمًا.","في مرحلة التخطيط تظهر عناصر تنظيمية أوضح؛ مثل خط السماء أعلى الورقة وخط الأرض أسفلها، وتصبح العناصر أكثر ارتباطًا بصورة ذهنية عن العالم.","في معايير تينيسي للفنون البصرية أربعة مجالات: الإبداع، والإنتاج، والاستجابة، والتواصل. الإبداع لتوليد الأفكار وتطويرها؛ الإنتاج لاختيار وتنفيذ العمل وتطوير التقنيات؛ الاستجابة لإدراك العمل وتفسيره وتقييمه؛ والتواصل لربط الفن بالخبرات والسياق الثقافي والاجتماعي.","يعرض الجزء الإضافي معايير فيرجينيا ونيوجيرسي أيضًا، ويؤكد أن المعايير إطار يساعد المعلمة على تحديد نواتج التعلم، ولا يفرض طريقة تدريس واحدة أو منهجًا جامدًا؛ بل تختار المعلمة الأنشطة وأساليب التقييم الملائمة للعمر والنضج."]]],"quiz":[["يُعد الرسم بالنسبة للطفل:",["وسيلة للتعبير والتواصل","نشاطًا بلا معنى","اختبارًا لغويًا فقط","وسيلة للعقاب"],0,"المقرر يوضح أن الرسم لغة يعبر بها الطفل عن أفكاره ومشاعره."],["من أهمية رسوم الأطفال:",["تنمية المهارات الحركية الدقيقة","منع الإبداع","إلغاء اللعب المستقل","قياس الطول"],0,"الرسم يساعد الطفل على التحكم في قبضة أصابعه."],["أي مما يلي من مجالات معايير تينيسي؟",["الإبداع","العقاب","الحفظ","الاختبارات الطبية"],0,"المجالات هي الإبداع والإنتاج والاستجابة والتواصل."],["يرتبط مجال التواصل في معايير تينيسي بـ:",["ربط الخبرات الشخصية والسياق الثقافي بالعمل الفني","نسخ الرسم دون فهم","حفظ أسماء الألوان فقط","منع الحديث عن العمل"],0,"التواصل يربط العمل بالخبرات الشخصية والسياق الاجتماعي والثقافي والتاريخي."],["التعبير الفني يساعد على التعرف إلى:",["ميول الطفل وقدراته","رقم جلوس الطفل","دخل الأسرة","طول الطفل فقط"],0,"الرسوم تساعد على ملاحظة المواهب والقدرات والميول."],["وفق المحاضرة، الرسم عند الطفل يُعد في المقام الأول:",["لغة بصرية للتعبير والتواصل","نشاطًا لتضييع الوقت","وسيلة لقياس الطول","بديلًا عن اللعب دائمًا"],0,"توضح المحاضرة أن الرسم ينقل الأفكار والأحاسيس عندما لا تكفي اللغة اللفظية."],["ربط هيربرت ريد التعبير الفني لدى الطفل بـ:",["انفعالات الطفل ووجدانه","عدد الأدوات في الفصل","قواعد المنظور الهندسي فقط","حفظ أسماء الألوان"],0,"جاء في الملف أن التعبير الفني انعكاس لانفعالات الطفل ووجدانه."],["يرى جون ديوي التعبير الفني بوصفه:",["خبرة معرفية تحتاج إلى معلومات وممارسة","نشاطًا حركيًا فقط","نسخًا حرفيًا لنموذج المعلمة","اختبارًا لغويًا"],0,"المحاضرة تربط الممارسة بالمعلومات والخبرة السابقة."],["أي مما يلي من أهمية رسوم الأطفال؟",["تنمية المهارات الحركية الدقيقة","منع اللعب المستقل","تقليل فرص التعبير","إلغاء الخيال"],0,"الرسم يدعم التحكم في قبضة الأصابع والمهارات الدقيقة."],["أي عامل يُعد من العوامل الخارجية المؤثرة في التعبير الفني؟",["البيئة الأسرية والثقافية","العمر وحده","النمو العضلي فقط","الانفعال الداخلي فقط"],0,"الأسرة والبيئة والمستوى الثقافي والاجتماعي من العوامل الخارجية."],["أي عامل يُعد من العوامل الداخلية؟",["النمو العقلي والانفعالي للطفل","توافر الأدوات بالمنزل","الحي الذي يعيش فيه","مستوى دخل الأسرة"],0,"العوامل الداخلية مرتبطة بخصائص الطفل نفسه مثل النمو والعمر والانفعال."],["رسم الطفل سمكة داخل البحر رغم أن السمكة لا تظهر من الخارج يمثل خاصية:",["الشفافية","التكرار","المبالغة","المزج بين الكتابة والرسم"],0,"الشفافية هي إظهار ما لا يُرى عادة من الخارج."],["تكرار الطفل رسم الرمز نفسه في لوحاته يسمى:",["التكرار","التسطيح","التواصل","التقييم"],0,"التكرار من خصائص رسوم الأطفال الواردة بالمحاضرة."],["وضع الطفل بداية القصة ووسطها ونهايتها في لوحة واحدة يشير إلى:",["الجمع بين الأزمنة والأماكن في حيز واحد","النسخ الواقعي","التدرج اللوني","التقييم الفني"],0,"الطفل قد يجمع مشاهد متتابعة في مساحة واحدة."],["عندما يرسم الطفل الأرض خطًا أفقيًا وتظهر الأشياء فوقه، فهذا يعكس:",["إدراك العلاقات بين العناصر","غياب أي تنظيم","الشفافية فقط","استخدام الكتابة"],0,"المحاضرة تشرح إدراك العلاقة بين الوضع الأفقي والرأسي."],["المبالغة في حجم عنصر داخل الرسمة قد ترتبط بـ:",["أهمية العنصر أو انفعال الطفل نحوه","ضرورة أن يكون الرسم واقعيًا","خطأ في جميع الحالات","نوع الورق فقط"],0,"تغيير حجم الرمز قد يعكس أهميته أو انفعال الطفل."],["عند استخدام رسم الشخص في تقدير القدرة، توصي المحاضرة بأن:",["يكون رسم الشخص هو الموضوع الأساسي ويُطلب من الطفل بذل أقصى جهد","يكون الشخص جزءًا صغيرًا من مشهد مزدحم","تُحدد الإجابة قبل الرسم","يُمنع الطفل من اختيار التفاصيل"],0,"الملف يوضح أهمية أن يكون الشخص بؤرة الرسم وأن يبذل الطفل جهده."],["أي عبارة أدق عند تفسير مؤشرات رسوم الطفل؟",["تُفهم في سياق العمر والملاحظة ومصادر معلومات أخرى","تكفي رسمة واحدة للتشخيص النهائي","كل حذف يدل على اضطراب محدد","لا علاقة لها بالسياق"],0,"المؤشرات ليست تشخيصًا منفردًا، وتحتاج إلى سياق ومعلومات داعمة."],["من أمثلة المؤشرات التي ناقشتها المحاضرة:",["حذف بعض أجزاء الجسم أو اضطراب النسب","اختيار ورقة بيضاء","استخدام لون واحد دائمًا يعني موهبة","رسم دائرة يعني مشكلة مؤكدة"],0,"تذكر المحاضرة الحذف والمبالغة واضطراب النسب كأمثلة لمؤشرات محتملة."],["الرسوم عند الأطفال ذوي صعوبات التعلم:",["قد يظهر فيها نقص في التفاصيل أو التنظيم، مع اختلاف الأطفال","تكون متطابقة عند كل الأطفال","لا يمكن أن تتضمن أي تعبير","تثبت التشخيص وحدها"],0,"يعرض الملف أكثر من رأي ولا يقرر نمطًا واحدًا لكل الأطفال."],["مرحلة الشخبطة في الملف ترتبط تقريبًا بالعمر:",["3 إلى 4 سنوات","من 9 إلى 12 سنة","من 12 إلى 15 سنة","من سنة إلى سنتين فقط"],0,"المرحلة الأولى المعروضة هي الشخبطة من نحو 3 إلى 4 سنوات."],["من سمات مرحلة ما قبل التخطيط:",["ظهور أشكال أكثر تحديدًا مع عدم اكتمال النسب الواقعية","الالتزام التام بالمنظور","اختفاء الرموز","إتقان الرسم التشريحي"],0,"فيها تظهر رموز وأشكال محددة نسبيًا مع استمرار عدم دقة النسب."],["في معايير تينيسي، المجال الذي يركز على توليد الأفكار الفنية وتطويرها هو:",["الإبداع","الاستجابة","التواصل","التقويم"],0,"الإبداع يتناول توليد الأفكار وتنظيمها وتطويرها وصقلها."],["المجال الذي يهتم بإدراك العمل الفني وتفسير معناه هو:",["الاستجابة","الإنتاج","الإبداع","الاستقبال"],0,"الاستجابة تشمل إدراك العمل وتفسيره وتطبيق معايير تقييمه."],["مجال التواصل في معايير تينيسي يربط العمل الفني بـ:",["الخبرات الشخصية والسياق الاجتماعي والثقافي والتاريخي","حجم الورقة فقط","سرعة التلوين","عدد الأطفال في الفصل"],0,"التواصل يربط العمل بخبرات الطفل والسياق الذي يعيش فيه."],["المعايير الفنية لا تعني:",["فرض طريقة تدريس واحدة على كل الأطفال","تحديد إطار عام للتعلم","مراعاة العمر والنضج","توجيه التقييم"],0,"الملف يؤكد أن المعايير لا تحدد طريقة تدريس بعينها."],["من الأدوار التربوية للفنون البصرية:",["تنمية الإدراك والتفكير وفهم الرموز والصور","عزل الطفل عن الخبرات الحسية","التركيز على الحفظ فقط","إلغاء التجربة المباشرة"],0,"الملف يربط الفنون بالإدراك والتفكير والخبرة الحسية وفهم العالم البصري."],["أي وصف يلائم مرحلة التخطيط تقريبًا؟",["تظهر خطوط السماء والأرض وتنظيم مكاني أوضح","لا تظهر أي رموز","كل الرسوم شخبطة غير متحكم فيها","يقتصر الطفل على تقليد الصور"],0,"ورد أن خطوط السماء تظهر أعلى اللوحة والأرض أسفلها مع تنظيم أوضح."],["ما الفائدة من الجمع بين اللغة البصرية واللفظية؟",["دعم التواصل والتعبير من أكثر من قناة","إلغاء أهمية الكلام","منع الطفل من الشرح","استبدال الملاحظة باختبار واحد"],0,"المحاضرة تدعم الجمع بين التعبير الشكلي واللفظي."],["في معايير تينيسي، أي مجال يتناول اختيار المنتج الفني وتطوير التقنيات؟",["الإنتاج","الاستجابة","التواصل","الإبداع فقط"],0,"الإنتاج يتضمن اختيار وتنفيذ المنتج وتطوير التقنيات."],["الأسرة التي توفر خامات وتجارب فنية ومساحة مناسبة قد تسهم في:",["توسيع خبرات الطفل ومفرداته الفنية","تثبيت رسوم الطفل في نمط واحد","إيقاف التعبير الفني","إلغاء أثر البيئة"],0,"توافر الخامات والخبرات الأسرية من العوامل الخارجية المؤثرة."],["أي تصرف تربوي هو الأنسب عند ملاحظة رسمة غير مألوفة؟",["مناقشة الطفل وملاحظة سلوكه وجمع معلومات إضافية دون تسرع","إصدار تشخيص نهائي فورًا","عقاب الطفل","مقارنة الرسمة بعمل طفل آخر فقط"],0,"التفسير يحتاج إلى سياق ولا يعتمد على علامة واحدة."],["الفنون البصرية في التعليم العام ينبغي أن تكون:",["جزءًا من خبرة جميع الأطفال لا الموهوبين فقط","للأطفال الموهوبين وحدهم","نشاطًا اختياريًا لا قيمة له","بديلًا عن جميع المواد"],0,"المحاضرة تؤكد رعاية وتعليم الفنون لجميع الأطفال."]],"essay":[["عرفي التعبير الفني عند الأطفال، ووضحي أهميته.","هو سلوك يظهر من خلاله الطفل أفكاره ومشاعره وميوله وقدراته الإبداعية والحسية والحركية. وتكمن أهميته في أنه لغة بصرية للتواصل، ويساعد على فهم مشاعر الطفل واكتشاف قدراته وتنمية المهارات الدقيقة وتوفير المتعة واللعب المستقل."],["اذكري بعض الآراء التي عرضتها المحاضرة في تعريف التعبير الفني.","ربط هيربرت ريد التعبير الفني بانفعالات الطفل ووجدانه، وربطه فان جوخ بالجوانب الذاتية والموضوعية والخبرات السابقة، واعتبره جون ديوي خبرة معرفية تحتاج إلى معلومات وممارسة، كما ورد أنه لغة اتصال بين الطفل وذاته."],["وضحي العوامل الخارجية والداخلية المؤثرة في التعبير الفني.","العوامل الخارجية: الأسرة واستقرارها، والبيئة المحيطة، والمستوى الاجتماعي والاقتصادي والثقافي، وتوافر الأدوات والخامات والخبرات. العوامل الداخلية: العمر والجنس والنمو الجسمي والعقلي والانفعالي والحسي."],["اشرحي خصائص رسوم الأطفال مع مثال لكل خاصية.","التكرار: تكرار رمز واحد. الشفافية: رسم السمك داخل البحر. التسطيح: عرض الشيء من أكثر من اتجاه. الجمع بين الأزمنة: وضع أحداث القصة في لوحة واحدة. إدراك العلاقات: خط الأرض والعناصر فوقه. المزج بين الرسم والكتابة: إضافة كلمات داخل الصورة. المبالغة في الأحجام: تكبير عنصر بسبب أهميته أو الانفعال نحوه."],["ما الاستخدامات التشخيصية والتواصلية لرسوم الأطفال؟","قد تساعد في تكوين فكرة عن النمو العقلي والشخصية والتوافق الانفعالي، كما تنقل الأفكار والمعاني بصريًا وتدعم التواصل. لكنها لا تكفي وحدها للتشخيص، ويجب تفسيرها في ضوء عمر الطفل وسياقه والملاحظة والمقابلة وغيرها من المعلومات."],["اذكري مراحل التطور الفني التي وردت في المحاضرة.","مرحلة الشخبطة تقريبًا من 3 إلى 4 سنوات، ومرحلة ما قبل التخطيط تقريبًا من 4 إلى 7 سنوات، ومرحلة التخطيط تقريبًا من 6 إلى 9 سنوات. هذه الأعمار تقريبية وليست حدودًا ثابتة لكل طفل."],["اشرحي مجالات معايير تينيسي الأربعة للفنون البصرية.","الإبداع: توليد الأفكار وتنظيمها وتطويرها. الإنتاج: اختيار وتنفيذ العمل وتطوير التقنيات. الاستجابة: إدراك العمل وتفسير معناه وتقييمه. التواصل: ربط العمل بخبرات الطفل والسياق الاجتماعي والثقافي والتاريخي."],["لماذا لا يصح تشخيص الطفل اعتمادًا على رسمة واحدة؟","لأن الرسم يتأثر بالعمر والخبرة والخامات والبيئة والحالة الانفعالية والموقف، ولأن المؤشرات ليست قاطعة بمفردها. ينبغي جمع معلومات متعددة وملاحظة الطفل ومناقشته والاستعانة بالأدوات المناسبة قبل أي حكم تربوي أو تشخيصي."]]},{"title":"بحث نفسي لتعليم الأطفال","source":"محاضرات_بحث نفسي_2026.pdf","summary":[["المحاضرة الأولى: البحث العلمي وأهداف دراسة طرق البحث",["البحث العلمي استخدام منظم للطرق والأساليب العلمية للوصول إلى حقائق جديدة أو التحقق من حقائق سابقة، بما يسهم في نمو المعرفة الإنسانية.","دراسة طرق البحث تساعد الدارس على فهم البحوث وتحليلها وتقييم نتائجها والحكم على الأساليب التي استخدمت فيها، كما تفيده في دراسة المشكلات الاجتماعية والتربوية والاقتصادية والتخطيط لحلها.","الباحث لا يبدأ بالحل قبل أن يفهم المشكلة؛ بل يحدد ما يريد دراسته، ويبحث عن معلومات موثوقة، ويختار طريقة مناسبة لطبيعة السؤال والعينة والظروف.","من المهم التمييز بين المعلومة والنتيجة والحل: المعلومة هي ما جمعه الباحث، والنتيجة استنتاج مبني على تحليل المعلومات، أما الحل فهو إجراء مقترح للتعامل مع المشكلة."]],["المحاضرة الثانية: خطوات التفكير العلمي",["تبدأ خطوات التفكير العلمي بالشعور بوجود مشكلة ثم تحديدها بصورة واضحة؛ لأن المشكلة الغامضة تؤدي إلى أسئلة وبيانات غير دقيقة.","بعد تحديد المشكلة يجمع الباحث المعلومات المرتبطة بها من مصادر مناسبة، مثل المراجع العلمية والملاحظات والمقابلات أو غيرها من المصادر التي تناسب موضوعه.","يميز الباحث بين المعلومات المرتبطة بالمشكلة وغير المرتبطة بها، ويفحص مدى كفاية المعلومات وحدودها، ولا يتعامل مع كل معلومة على أنها دليل صالح.","يتضمن التفكير العلمي إدراك أوجه القصور ومحددات البيانات، والتمييز بين البيانات والنتائج والحلول، ثم بناء استنتاجات منطقية يمكن مراجعتها.","مثال: إذا أرادت الباحثة دراسة ضعف مشاركة الأطفال في نشاط جماعي، فعليها تحديد معنى المشاركة ومتى تحدث، ثم الملاحظة وجمع المعلومات، وبعدها تحليل الأسباب بدل افتراض سبب واحد من البداية."]],["المحاضرة الثالثة: أنواع البحوث والمشكلة في بحوث النمو",["يعرض الملف أنواعًا من البحوث، منها البحوث التاريخية التي تتناول أحداثًا أو معلومات من الماضي، والبحوث التجريبية التي تدرس أثر متغير أو تدخل في ظروف محددة، والبحوث الوصفية التي تصف الظاهرة كما هي.","في بحوث النمو تظهر أهمية تحديد المشكلة بدقة، ومصادر الحصول عليها، ثم اختيارها وتقويمها، وبعد ذلك وضع خطة لدراستها.","اختيار المشكلة يتطلب أن تكون واضحة ومحددة وقابلة للدراسة، وأن تتوافر بيانات أو وسائل مناسبة لجمع المعلومات عنها، وأن تكون ذات قيمة علمية أو تربوية.","لا يساوي البحث العلمي مجرد جمع معلومات؛ إذ يتطلب تنظيمًا وتحليلًا وتفسيرًا وربطًا بين النتائج وسؤال البحث."]],["المحاضرة الرابعة: المنهج الوصفي ومناهجه الفرعية",["المنهج الوصفي يهدف إلى دراسة الظاهرة كما توجد في الواقع، وجمع بيانات تساعد على وصف خصائصها وعلاقاتها دون أن يكون تغييرها أو إحداثها هو الأساس.","منهج دراسة الحالة يركز على حالة واحدة أو عدد محدود من الحالات، ويجمع عنها معلومات تفصيلية لفهمها في سياقها. قد تكون الحالة طفلًا أو أسرة أو مؤسسة أو موقفًا.","المنهج الطولي يتابع الأفراد أنفسهم أو المجموعة نفسها عبر فترة زمنية، حتى يلاحظ الباحث التغير والنمو من وقت إلى آخر.","المنهج المستعرض يقارن مجموعات أو فئات مختلفة في نقطة زمنية واحدة أو فترة قصيرة، مثل مقارنة أطفال من أعمار مختلفة في الوقت نفسه.","للمقارنة: الطولي = متابعة نفس الأفراد مع مرور الزمن. المستعرض = مقارنة فئات مختلفة في زمن واحد تقريبًا. دراسة الحالة = تعمق في حالة محددة."]],["المحاضرة الخامسة: أدوات البحث النفسي – الاستفتاء",["الاستفتاء وسيلة للحصول على إجابات عن أسئلة مكتوبة في نموذج معد لهذا الغرض، ويجيب المفحوص عن الأسئلة بنفسه لمعرفة رأيه أو اتجاهه أو ميله نحو موضوع معين.","من مزاياه أنه يتيح الحصول على معلومات من عدد كبير من الأفراد ويوفر الوقت نسبيًا. وهو لا يشبه الاختبار الذي يطلب من المفحوص أداء أقصى ما يستطيع؛ فالاستفتاء يطلب معلومات عن سلوكه أو رأيه المعتاد.","السؤال الجيد يكون مهمًا وواضحًا ومختصرًا ومرتبًا منطقيًا، ومناسبًا لسن المفحوص ومستواه العقلي والثقافي.","خطوات تصميم الاستفتاء: تحديد موضوعاته، وضع قائمة الأسئلة، إجراء دراسة أولية، تقويم الصورة النهائية، ثم التحقق من الصدق والثبات.","عند صياغة البنود: استخدمي كلمات دقيقة، وابتعدي عن الغموض والأسئلة المركبة والعبارات الموحية بالإجابة، ولا تطلبي بيانات غير ضرورية، وقدمي بدائل واضحة ومناسبة."]],["المحاضرة السادسة: أدوات البحث النفسي – المقابلة",["المقابلة محادثة منظمة للحصول على معلومات وجهًا لوجه من الفرد، ولها هدف محدد قد يكون جمع المعلومات أو التشخيص أو الإرشاد أو التوجيه أو الاختيار أو التأهيل.","قد تكون المقابلة مع فرد واحد أو مجموعة، وتفيد عند دراسة موضوعات لا يمكن ملاحظتها مباشرة، أو عندما يحتاج الباحث إلى توضيح الأسئلة ومتابعة الإجابات.","من مميزات المقابلة أنها تناسب من لا يستطيعون قراءة الاستفتاء، وتتيح الحصول على إجابة لكل سؤال وشرح ما يكون غامضًا، وتساعد الباحث على تكوين صورة متكاملة عن المفحوص.","من شروط المقابلة الناجحة تكوين علاقة ألفة ومودة، واختيار مكان وزمان ومناخ مناسب، وصياغة أسئلة واضحة تناسب المفحوص، وتسجيل الإجابات بدقة مع الحفاظ على السرية.","من أنواعها: المقابلة التشخيصية لفهم الاتجاهات والخبرات الشخصية، والمقابلة المسحية لجمع آراء أو حقائق عن مشكلة، والمقابلة العلاجية لمساعدة الفرد على التكيف مع مشكلة."]]],"quiz":[["البحث العلمي هو استخدام الطرق العلمية للوصول إلى:",["حقائق جديدة والتحقق منها","آراء غير موثقة","نتائج عشوائية","معلومات بلا تحليل"],0,"هذا هو التعريف الوارد في المحاضرة."],["أول خطوة من خطوات التفكير العلمي المذكورة:",["الشعور بالمشكلة وتحديدها","كتابة النتائج","نشر البحث","اختيار العينة"],0,"تبدأ الخطوات بالشعور بالمشكلة وتحديدها."],["من مصادر جمع المعلومات:",["المراجع العلمية والملاحظات الدقيقة والمقابلات","الشائعات فقط","التخمين","الذاكرة وحدها"],0,"المحاضرة تشير إلى المراجع والملاحظات والمقابلات والتجارب."],["الاستفتاء يعتمد على:",["أسئلة مكتوبة يجيب عنها المفحوص بنفسه","ملاحظة صامتة فقط","اختبار أداء بدني","تجربة معملية دائمًا"],0,"الاستفتاء قائمة أسئلة مكتوبة يجيب عنها المفحوص."],["من صفات سؤال الاستفتاء الجيد:",["واضح ومختصر","غامض وطويل","غير مناسب للعمر","غير مرتب"],0,"ينبغي أن تكون الأسئلة واضحة ومختصرة ومرتبة ومناسبة للمفحوص."],["البحث العلمي هو استخدام الطرق العلمية من أجل:",["الوصول إلى حقائق والتحقق منها","جمع آراء عشوائية دون تحليل","تأكيد رأي الباحث فقط","نقل المعلومات كما هي"],0,"التعريف يركز على الوصول إلى حقائق جديدة والتحقق من الحقائق."],["من فوائد دراسة طرق البحث:",["فهم البحوث وتحليلها وتقييم نتائجها","إلغاء الحاجة إلى التفكير","ضمان صحة كل معلومة منشورة","استبدال البيانات بالتخمين"],0,"تساعد على فهم البحوث والحكم على الأساليب والنتائج."],["تبدأ خطوات التفكير العلمي بـ:",["الشعور بالمشكلة وتحديدها","كتابة التوصيات","نشر النتائج","اختيار عنوان جذاب فقط"],0,"تحديد المشكلة يسبق جمع المعلومات وتحليلها."],["بعد تحديد المشكلة، يقوم الباحث عادةً بـ:",["جمع المعلومات المرتبطة بها من مصادر مناسبة","اختيار الحل قبل جمع البيانات","استبعاد كل رأي مخالف","إعلان النتيجة مباشرة"],0,"الخطوة التالية هي جمع المعلومات ذات الصلة."],["التمييز بين المعلومات المرتبطة وغير المرتبطة يساعد على:",["تركيز البحث على البيانات المناسبة","زيادة حجم البحث بلا فائدة","منع التحليل","تجاهل المشكلة"],0,"ليس كل ما يجمعه الباحث مفيدًا لسؤال البحث."],["أي مما يلي بحث تاريخي؟",["دراسة وثائق وأحداث من الماضي","قياس أثر برنامج تجريبي الآن","ملاحظة سلوك في موقف حالي فقط","مقارنة درجات فصلين بعد نشاط"],0,"البحث التاريخي يتناول الأحداث والمعلومات السابقة."],["البحث التجريبي يهتم أساسًا بـ:",["دراسة أثر متغير أو تدخل في ظروف محددة","وصف الماضي دون تحليل","جمع انطباعات غير منظمة","رصد حالة واحدة دون خطة"],0,"التجريبي يختبر أثر تدخل أو متغير في ظروف منظمة."],["المنهج الوصفي يهدف إلى:",["وصف الظاهرة كما توجد في الواقع","تغيير الظاهرة دائمًا","إحداث علاج بالضرورة","تجاهل الظروف المحيطة"],0,"المنهج الوصفي يدرس الظاهرة في صورتها الواقعية."],["منهج دراسة الحالة يتميز بأنه:",["يتناول حالة محددة بتفصيل وعمق","يتابع عينة كبيرة لسنوات بالضرورة","يقارن أعمارًا في زمن واحد فقط","يقتصر على الاستفتاء"],0,"هو دراسة متعمقة لحالة واحدة أو حالات محدودة."],["المنهج الطولي يعني:",["متابعة الأفراد أنفسهم عبر فترة زمنية","مقارنة فئات مختلفة مرة واحدة","دراسة وثائق تاريخية فقط","تجربة قصيرة على متغير واحد دائمًا"],0,"الطولي يتابع نفس الأفراد مع مرور الزمن."],["المنهج المستعرض يقوم غالبًا على:",["مقارنة مجموعات مختلفة في فترة زمنية واحدة","إعادة قياس الطفل نفسه سنوات طويلة","تحليل حالة فردية فقط","دراسة أحداث تاريخية"],0,"المستعرض يقارن فئات مختلفة في زمن واحد تقريبًا."],["أي مثال يوضح المنهج الطولي؟",["متابعة نمو مجموعة أطفال من الخامسة حتى السابعة","مقارنة أطفال 4 و5 و6 سنوات في يوم واحد","مراجعة سجلات تاريخية","تطبيق استفتاء مرة واحدة فقط"],0,"المثال يتابع المجموعة نفسها عبر الزمن."],["أي مثال يوضح المنهج المستعرض؟",["مقارنة أطفال في أعمار 4 و5 و6 سنوات في الوقت نفسه","متابعة الطفل نفسه ثلاث سنوات","إعادة المقابلة نفسها سنويًا مع نفس الأطفال","دراسة سيرة طفل واحد"],0,"المقارنة بين فئات عمرية في توقيت واحد هي المنهج المستعرض."],["الاستفتاء هو:",["قائمة أسئلة مكتوبة يجيب عنها المفحوص بنفسه","محادثة وجهًا لوجه دائمًا","اختبار أداء عملي","ملاحظة سلوك دون سؤال"],0,"هذا هو تعريف الاستفتاء في الملف."],["من مميزات الاستفتاء:",["جمع معلومات من عدد كبير نسبيًا وتوفير الوقت","ضرورة مقابلة كل فرد","عدم الحاجة إلى صياغة واضحة","قياس أقصى أداء مهاري"],0,"الاستفتاء وسيلة سهلة نسبيًا لجمع بيانات من عدد كبير في وقت قصير."],["أي صفة يجب توافرها في سؤال الاستفتاء؟",["الوضوح والاختصار والترتيب المنطقي","الغموض والطول","الإيحاء بإجابة معينة","عدم ملاءمة عمر المفحوص"],0,"وضوح السؤال ومناسبته للمفحوص من شروطه."],["أي مما يلي من خطوات تصميم الاستفتاء؟",["الدراسة الأولية وتقويم الصورة النهائية","نشره قبل تحديد موضوعه","إلغاء اختبار الصدق والثبات","اختيار الأسئلة بعد ظهور النتائج"],0,"الخطوات تشمل تحديد الموضوعات ووضع الأسئلة والدراسة الأولية والتقويم والصدق والثبات."],["السؤال المركب في الاستفتاء يُفضّل أن:",["يُجزأ إلى أسئلة أبسط","يُترك كما هو مهما كان غامضًا","يضم أكثر من فكرة في سطر واحد","يتضمن كلمات ذات معانٍ متعددة"],0,"تقسيم السؤال المركب يسهل الإجابة ويقلل الالتباس."],["العبارة الموحية في الاستفتاء مشكلة لأنها:",["قد تقود المفحوص إلى إجابة معينة","تزيد صدق الإجابة دائمًا","تجعل السؤال محايدًا","تغني عن البدائل"],0,"ينبغي تجنب صياغة تدفع المجيب إلى اختيار معين."],["المقابلة هي طريقة للحصول على المعلومات:",["وجهًا لوجه من خلال محادثة منظمة","من خلال أسئلة مكتوبة فقط","بالملاحظة الصامتة فقط","عن طريق اختبار تحصيلي فقط"],0,"الملف يعرّفها بأنها محادثة منظمة للحصول على معلومات من الفرد."],["تُفضّل المقابلة على الملاحظة عند دراسة:",["موضوعات لا يمكن ملاحظتها مباشرة","سلوك ظاهر بسيط فقط","عدد المقاعد في الفصل","طول الطفل"],0,"المقابلة تفيد في الظواهر التي لا يستطيع الباحث ملاحظتها مباشرة."],["من مزايا المقابلة مقارنة بالاستفتاء:",["شرح الأسئلة الغامضة والحصول على إجابات لكل سؤال","عدم الحاجة إلى علاقة مع المفحوص","انعدام الوقت اللازم","عدم تسجيل المعلومات"],0,"المقابلة تسمح بالتوضيح والمتابعة وقد تناسب من لا يقرأون الاستفتاءات."],["من شروط المقابلة الناجحة:",["تكوين علاقة ألفة واختيار مكان ووقت مناسبين","طرح أسئلة غامضة","تسجيل المعلومات أمام الجميع دون ضوابط","عدم مراعاة ظروف المفحوص"],0,"الألفة والظروف المناسبة ووضوح الأسئلة وسرية المعلومات شروط أساسية."],["المقابلة التشخيصية تهدف إلى:",["معرفة تفاصيل عن اتجاهات الفرد وخبراته الشخصية","قياس سرعة الكتابة","مقارنة فصول دراسية","جمع بيانات مالية فقط"],0,"تُستخدم لفهم الاتجاهات والخبرات الشخصية للفرد."],["المقابلة المسحية تهتم أساسًا بـ:",["جمع آراء أو حقائق عن مشكلة معينة","علاج مشكلة نفسية بالضرورة","تقييم الأداء الحركي","تدريب المفحوص على مهارة"],0,"المقابلة المسحية تستهدف المسح وجمع الرأي أو الحقيقة عن مشكلة."],["المقابلة العلاجية تُستخدم من أجل:",["مساعدة الفرد على التكيف مع مشكلة","تحديد لون الرسم","حساب درجات اختبار فقط","تسجيل أحداث تاريخية"],0,"الملف يذكر أنها تعين الفرد على التكيف مع مشكلة أو موقف."],["أي ترتيب أكثر منطقية للبحث العلمي؟",["تحديد المشكلة ثم جمع المعلومات ثم تحليلها","كتابة الحل ثم اختراع المشكلة","نشر النتيجة ثم البحث عن بيانات","جمع معلومات غير مرتبطة ثم التوقف"],0,"ترتيب البحث يبدأ بالمشكلة ويتبعها جمع البيانات والتحليل والاستنتاج."],["لماذا يجب مراعاة سن المفحوص ومستواه عند صياغة الاستفتاء؟",["حتى يفهم السؤال ويستطيع الإجابة عنه","لزيادة طول الاستفتاء","لتوجيهه إلى إجابة بعينها","لتقليل صدق البيانات"],0,"المحاضرة تنص على مناسبة الأسئلة لسن المفحوص ومستواه العقلي والثقافي."],["إذا كان الباحث يريد فهم تغيرات المجموعة نفسها عبر سنوات، فالمنهج الأنسب هو:",["الطولي","المستعرض","التاريخي","دراسة الحالة فقط"],0,"الطولي يراقب التغيرات لدى نفس الأفراد عبر الزمن."],["إذا كان الباحث يريد مقارنة خصائص أطفال أعمارهم مختلفة في وقت واحد، فالمنهج الأنسب هو:",["المستعرض","الطولي","التاريخي","التجريبي دائمًا"],0,"المستعرض يقارن مجموعات في وقت واحد تقريبًا."]],"essay":[["عرفي البحث العلمي واذكري أهداف دراسة طرق البحث.","البحث العلمي استخدام الطرق والأساليب العلمية للوصول إلى حقائق جديدة والتحقق منها. وتساعد دراسة طرق البحث على فهم البحوث وتحليلها وتقييم نتائجها والحكم على طرقها، ودراسة المشكلات التربوية والاجتماعية والاقتصادية."],["اشرحي خطوات التفكير العلمي.","الشعور بالمشكلة وتحديدها، ثم جمع المعلومات المرتبطة بها من مصادر موثوقة، والتمييز بين المعلومات المرتبطة وغير المرتبطة، وإدراك أوجه القصور ومحددات البيانات، ثم تحليل المعلومات والوصول إلى نتائج منطقية."],["قارني بين البحث التاريخي والتجريبي والوصفي.","البحث التاريخي يدرس أحداثًا ومعلومات من الماضي، والتجريبي يدرس أثر متغير أو تدخل في ظروف منظمة، والوصفي يصف الظاهرة كما توجد في الواقع ويجمع بيانات عن خصائصها."],["قارني بين دراسة الحالة والمنهج الطولي والمنهج المستعرض.","دراسة الحالة تتعمق في حالة واحدة أو حالات محدودة. المنهج الطولي يتابع الأفراد أنفسهم عبر الزمن. المنهج المستعرض يقارن مجموعات أو فئات مختلفة في فترة زمنية واحدة تقريبًا."],["ما المقصود بالاستفتاء؟ اذكري مميزاته وشروط أسئلته.","هو قائمة أسئلة مكتوبة يجيب عنها المفحوص بنفسه. يتيح جمع بيانات من عدد كبير ويوفر الوقت. وينبغي أن تكون الأسئلة واضحة ومختصرة ومرتبة منطقيًا ومناسبة للسن والمستوى، وألا تكون موحية أو غامضة أو مركبة."],["اذكري خطوات تصميم الاستفتاء.","تحديد موضوعات الاستفتاء، وضع قائمة الأسئلة، إجراء الدراسة الأولية، تقويم الصورة النهائية، ثم التحقق من الصدق والثبات."],["عرفي المقابلة ووضحي أغراضها.","المقابلة محادثة منظمة وجهًا لوجه للحصول على معلومات. وقد تستخدم لجمع المعلومات أو التشخيص أو الإرشاد والتوجيه والعلاج أو الاختيار التعليمي والمهني أو التأهيل."],["قارني بين المقابلة والاستفتاء.","الاستفتاء أسئلة مكتوبة يجيب عنها المفحوص بنفسه، أما المقابلة فهي محادثة منظمة وجهًا لوجه. المقابلة تسمح بالتوضيح والمتابعة وتناسب من لا يستطيع قراءة الاستفتاء، بينما يسهل الاستفتاء جمع بيانات من عدد كبير وتوفير الوقت."],["اذكري شروط المقابلة الناجحة وأنواعها.","من شروطها الألفة والمودة، ومكان ووقت مناسبين، وأسئلة واضحة وملائمة، وتسجيل الإجابات بدقة مع السرية. ومن أنواعها التشخيصية والمسحية والعلاجية."],["ما الفرق بين البيانات والنتائج والحلول في البحث؟","البيانات هي المعلومات التي يجمعها الباحث، والنتائج هي ما يستخلصه بعد تحليل البيانات، والحلول هي الإجراءات أو المقترحات التي يمكن تقديمها للتعامل مع المشكلة."]]},{"title":"التدريب الميداني (3)","source":"باوربوينت تدريب ميداني 3.pdf","summary":[["الفصل الأول: إعداد المعلم ومفهوم التدريب الميداني",["إعداد المعلم عملية متشعبة تكسب الطالب الخبرات والمهارات والاتجاهات والقيم اللازمة لممارسة مهنة التدريس بكفاءة وفاعلية. ويشمل برنامج الإعداد المقررات والنظم والإجراءات والخبرات التي يتلقاها الطالب في كليات ومعاهد التربية.","تتضمن جوانب إعداد المعلم: الجانب الأكاديمي، والتخصصي، والتربوي، والمهني والثقافي، ويضاف إليها التدريب الميداني بوصفه جسرًا بين الدراسة النظرية وممارسة المهنة.","التدريب الميداني هو تدريب الطالب المعلم على أصول مهنة التدريس في مدارس التعليم العام تحت إشراف تربوي، ويُعرف في التربية بالتربية العملية أو التدريب قبل الخدمة.","من أهميته تطوير المهارات واكتساب المفاهيم التدريبية، وربط النظرية بالتطبيق، والتعرف إلى سوق العمل واحتياجاته، وتنمية الإبداع والتعامل مع الأطفال والزملاء والمديرين.","من أهدافه اكتساب معارف ومهارات جديدة، وفهم المادة الدراسية، وتلقي التوجيه والمتابعة، ومعرفة نقاط القوة والضعف، واختبار المهارات المهنية قبل التخرج.","من أساليب التدريب: المحاضرات، والندوات، ودراسة الحالات، والملاحظة الدقيقة وتوثيق الأحداث والمواقف."]],["الفصل الأول: فريق التدريب ومراحله وتقويمه",["فريق التدريب يضم المدرب الذي يغطي الجوانب المعرفية ويعد جلسات التدريب والتقارير، والمشرف الذي يتابع الممارسة ميدانيًا ويقدم التغذية الراجعة ويقيم البرنامج، والمنسق الذي يسهل التواصل مع الروضة، والمعلمة المستضيفة التي تتيح للمتدربة التعرف إلى العمل اليومي.","تتدرج المعلمة المتدربة من المشاهدة والتعرف إلى الأطفال وبيئة الروضة، إلى التخطيط لنشاط لمجموعة صغيرة، ثم تنفيذ النشاط وتلقي التغذية الراجعة، ثم قيادة نشاط لمجموعة أكبر وصولًا إلى قيادة الصف.","من معايير التقويم: السلوك الشخصي المهني وضبط النفس وتحمل المسؤولية، والمهارات المهنية العامة مثل التخطيط والتعاون والاستفادة من الإشراف، والمهارات المتخصصة وبناء العلاقات المهنية والالتزام بالأخلاقيات.","المتدربة موجودة في الصف للتعلم والتدريب؛ لذلك تستفيد من التوجيه والملاحظة وتوثيق المواقف بدل اعتبار كل ملاحظة نقدًا شخصيًا."]],["الفصل الثاني: عناصر المنهج والأهداف السلوكية",["المنهج منظومة مترابطة من الأهداف والمحتوى وطرق التدريس والوسائل التعليمية والتقويم؛ فلا يعمل أي عنصر بمعزل عن بقية العناصر.","الهدف السلوكي ناتج تعليمي متوقع من المتعلم بعد التدريس، ويصف سلوكًا يمكن ملاحظته وقياسه. وهو يوجه اختيار المحتوى والنشاط والوسيلة وأداة التقويم.","من مصادر اشتقاق الأهداف: التراث الثقافي والقيم، وطبيعة الفرد وحاجاته، والمجتمع المعاصر ومشكلاته، وطبيعة المواد الدراسية.","الهدف الجيد يصف أداء المتعلم لا عمل المعلمة، ويكون واضحًا وقابلًا للملاحظة والقياس، ويصف ناتجًا واحدًا، ويمكن تحقيقه في نهاية الموقف التعليمي.","صياغة الهدف السلوكي كما يعرضها الملف تضم ستة عناصر: أن + الفعل السلوكي + الفاعل + المحتوى التعليمي + شرط الأداء + معيار الأداء. مثال: أن يصنف الطفل ثلاث صور للحيوانات تصنيفًا صحيحًا في نهاية النشاط.","من مستويات الأهداف المعرفية: التذكر، والفهم، والتطبيق، والتحليل، والتركيب، والتقويم. يختار المعلم فعلًا مناسبًا للمستوى، فلا يكتب (يفهم) إذا كان المطلوب سلوكًا يمكن ملاحظته مباشرة."]],["الفصل الثاني: المحتوى وطرق التدريس والوسائل والتقويم",["المحتوى هو الخبرات والمعارف والمهارات التي تقدم لتحقيق الأهداف. وينبغي أن يكون مرتبطًا بالأهداف، مناسبًا لخصائص الأطفال، متدرجًا ومتكاملًا، ومنظمًا من السهل إلى الأصعب ومن المحسوس إلى الأكثر تجريدًا.","طريقة التدريس هي الإجراءات التي تستخدمها المعلمة لتنظيم التعلم؛ وتختار الطريقة وفق الهدف وخصائص الأطفال وطبيعة المحتوى والوقت والإمكانات. ويمكن الجمع بين أكثر من طريقة داخل النشاط.","الوسائل التعليمية أدوات وخامات ومصادر تساعد على توضيح المحتوى وإثارة انتباه الطفل وتحويل المفهوم إلى خبرة محسوسة. يجب أن تكون آمنة وملائمة للسن والهدف، وأن تعرف المعلمة كيفية استخدامها قبل النشاط.","التقويم عملية جمع معلومات للحكم على مدى تحقق الأهداف وتحسين التعليم. أنواعه: تشخيصي قبلي لمعرفة مستوى الطفل قبل التدريس، وتكويني بنائي أثناء التدريس لتوجيه التعلم وعلاج الضعف، وإجمالي ختامي في نهاية الفترة لقياس الحصيلة.","من أدوات التقويم: الملاحظة المنظمة، والمقابلة، والأسئلة المفتوحة والمقالية، والأسئلة الموضوعية مثل الاختيار من متعدد والصح والخطأ وملء الفراغ والمطابقة.","شروط التقويم الجيد: الصدق (يقيس ما وضع لقياسه)، والثبات (يعطي نتائج متقاربة في الظروف نفسها)، والموضوعية (لا يتأثر بالحكم الشخصي)، والحساسية أو القدرة على التمييز بين مستويات الأداء.","تحسين المنهج تعديل بعض أجزائه مع بقاء هيكله ومفاهيمه الأساسية، أما تطوير المنهج فهو أوسع ويشمل الأهداف والمحتوى والطرق والوسائل والأنشطة والتقويم وقد يمتد إلى الإدارة والمكتبات وأدلة المعلمة."]],["الفصل الثالث: منهج رياض الأطفال ومنهج النوافذ",["عند تصميم منهج الروضة نراجع صلاحية الأهداف ومدى ملاءمتها لقدرات الأطفال، وارتباط المحتوى بالأهداف وتكامله وتسلسله، ومناسبة الطرق والوسائل، وقدرة أدوات التقويم على قياس التعلم.","تتدرج الأنشطة من المحسوس باستخدام الحواس والأشياء الحقيقية، إلى شبه المحسوس مثل الصور والنماذج والعروض، ثم إلى المجرد كالرموز والأفكار.","تشمل الأنشطة الأساسية المهارات اللغوية، والمفاهيم الرياضية والعلمية، والمهارات الاجتماعية والخلقية، والفنون التعبيرية مثل الرسم والحركة والموسيقى.","منهج النوافذ الوارد في العرض ينظم الموضوعات في محاور: من أكون، والعالم من حولي، وكيف يعمل العالم، والتواصل. ويقدم المحتوى بصورة متعددة التخصصات من خلال نوافذ اللغة العربية والرياضيات، مع مواد منفصلة مثل الإنجليزية والقيم والتربية البدنية.","تتضمن الأنشطة المصاحبة للنوافذ أنشطة حركية وموسيقية وفنية ودرامية. وتضم الأركان ركن الأسرة والمطبخ والتسوق والتنكر والدراما والمكتبة والمكعبات والكمبيوتر والرمل والماء والمتحف والخياطة.","في التخطيط اليومي المعروض لفترة تدريب مدتها ثلاث ساعات: أخبار صباحية، ونشاط موسيقي أو حركي، ووجبة، ونافذة، ونشاط فني، ثم نشاط قصصي أو مسرحي. ويُراعى أن هذا مثال تنظيمي خاص بفترة التدريب المذكورة في العرض.","تحضير النافذة لمدة 60 دقيقة يتضمن: تهيئة 10 دقائق، وخطوات تعلم 30 دقيقة، وأركانًا تعليمية 10 دقائق، وتقويمًا 10 دقائق. ويشمل كشكول التحضير الزمن والمكان والنافذة والمحور والموضوع والأهداف والوسائل والاستراتيجيات والخطوات والتقويم."]],["الفصل الرابع: مهارات التدريس والإدارة الصفية",["من مهارات التدريس الأساسية: التهيئة الذهنية لجذب الانتباه، وتنويع المثيرات بالصوت والحركة والإيماءات، واستخدام الوسائل المناسبة، وإثارة الدافعية، ووضوح الشرح، والتعزيز.","الأسئلة الصفية وسيلة للتواصل والمناقشة. وعند إجابة الطفل إجابة غير صحيحة، لا تحرجه المعلمة ولا تزجره؛ بل توضح وتدعوه للمحاولة مرة أخرى.","الإدارة الصفية تنظيم الإمكانات والأفراد والوقت والبيئة لتحقيق تعلم متكامل. تشمل التخطيط والتنظيم والتوجيه والتقويم، وتوفر جوًا من التفاعل والنظام والاحترام والمسؤولية.","أنماط الإدارة: التسلطي يعتمد على القهر والخوف؛ والديمقراطي يقوم على المشاركة والطمأنينة والتشجيع؛ والفوضوي أو السائب يترك الأطفال دون توجيه كافٍ؛ والشوري يجمع بين الحزم واللين وفق الموقف.","النمط الديمقراطي يعزز التفاعل والتعاون وتحمل المسؤولية وضبط النفس. أما التسلطي فقد يضعف الثقة والاستقلال ويجعل الطفل يستجيب خوفًا من العقاب.","من عناصر نجاح الإدارة: التخطيط والتحضير، والجو النفسي المريح، وقواعد واضحة، والتواصل مع الأهل، وشخصية المعلمة المهنية، والموضوعية والحزم والنمو المهني.","عند معالجة المشكلات الصفية نبدأ بتدخلات بسيطة مثل الإشارة غير اللفظية والقرب وإعادة التوجيه ومدح السلوك المرغوب، ثم نزيد التدخل تدريجيًا إذا استمرت المشكلة وأثرت في سير الدرس.","من صعوبات التدريب: التكيف مع جو الروضة، وإحباط الدروس الأولى، وعدم تقبل الصف أو فريق العمل، وكثرة التوجيهات. يساعد على تجاوزها تقبل التغذية الراجعة، والجدية واللين، والاستفادة من الأخطاء، والرجوع للمشرف عند المشكلات.","المخرجات المتوقعة تشمل التعامل مع الأطفال وتوجيه السلوك، والتخطيط والتنفيذ، وإدارة الصف، ومراعاة الفروق الفردية، واختيار الوسائل والألعاب، وإعداد ملف الإنجاز والتواصل مع الأهل."]]],"quiz":[["إعداد المعلم عملية تهدف إلى إكساب الطالب:",["الخبرات والمهارات والاتجاهات والقيم","المعلومات فقط","الحفظ دون تطبيق","مهارات إدارية فقط"],0,"هذا هو الوصف الوارد لإعداد المعلم."],["يسمى التدريب الميداني في مجال التربية:",["التربية العملية","التعليم المنزلي","التعليم الذاتي","التعليم عن بعد"],0,"ورد أنه يسمى التربية العملية والتدريب قبل الخدمة."],["من أهمية التدريب الميداني:",["ربط النظرية بالتطبيق","إلغاء الخبرة العملية","الابتعاد عن المدرسة","تقليل التواصل"],0,"يساعد على تطبيق المواد النظرية عمليًا."],["أي مما يلي من عناصر المنهج المذكورة؟",["الأهداف والمحتوى وطرق التدريس والوسائل والتقويم","الزي المدرسي فقط","المبنى والفصول فقط","الامتحان النهائي فقط"],0,"هذه العناصر واردة في محتوى الفصل الثاني."],["التدريب الميداني يتم تحت:",["إشراف مجموعة من المربين","إشراف الطلاب وحدهم","دون متابعة","إشراف الأسرة فقط"],0,"يتدرب الطالب في المدارس تحت إشراف مجموعة من المربين."],["التدريب الميداني في التربية يُعرف أيضًا باسم:",["التربية العملية والتدريب قبل الخدمة","التعليم المنزلي","التعليم الذاتي","التقويم الختامي"],0,"العرض يذكر أنه يسمى التربية العملية ويعرف بالتدريب قبل الخدمة."],["إعداد المعلم يهدف إلى إكساب الطالب:",["الخبرات والمهارات والاتجاهات والقيم المهنية","المعلومات النظرية فقط","القدرة على الحفظ وحده","مهارات الإدارة دون التدريس"],0,"هذا هو التعريف الوارد لإعداد المعلم وبرامجه."],["من أهمية التدريب الميداني:",["ربط النظرية بالتطبيق العملي","إلغاء الخبرة في الروضة","تقليل فرص الملاحظة","الابتعاد عن الأطفال"],0,"التدريب يتيح تطبيق ما درسه الطالب نظريًا في المواقف الفعلية."],["أي مما يلي من أساليب التدريب الميداني؟",["دراسة الحالات والملاحظة والندوات","الامتحان النهائي فقط","الحفظ دون ممارسة","التدريس دون إشراف"],0,"العرض يذكر المحاضرات والندوات ودراسة الحالات والملاحظات."],["الشخص الذي يتابع الممارسة ميدانيًا ويقدم التغذية الراجعة هو:",["المشرف","الطفل","ولي الأمر","المتعلم المتدرب فقط"],0,"المشرف يتابع التدريب ويقدم الملاحظات ويقيم البرنامج."],["تبدأ مراحل المعلمة المتدربة عادةً بـ:",["المشاهدة والتعرف إلى بيئة الروضة","قيادة الصف الكامل فورًا","التقويم النهائي","إعداد تقرير التخرج فقط"],0,"التدرج يبدأ بالمشاهدة ثم التخطيط والتنفيذ وقيادة الصف."],["الهدف السلوكي يصف:",["ناتجًا عند المتعلم يمكن ملاحظته وقياسه","نشاط المعلمة فقط","طريقة شرح الدرس","محتوى الكتاب دون أداء"],0,"الهدف السلوكي يحدد أداءً متوقعًا من المتعلم."],["أي عبارة تمثل هدفًا سلوكيًا أفضل؟",["أن يصنف الطفل ثلاث صور للحيوانات تصنيفًا صحيحًا","أن تشرح المعلمة درس الحيوانات","أن يكون الدرس ممتعًا","أن يعرف الطفل أشياء كثيرة"],0,"العبارة الأولى تصف سلوك المتعلم ويمكن ملاحظته وقياسه."],["من مصادر اشتقاق الأهداف:",["حاجات الفرد والمجتمع والتراث وطبيعة المواد الدراسية","رغبة المعلمة وحدها","عدد صفحات الكتاب فقط","شكل الفصل فقط"],0,"العرض يذكر التراث الثقافي وطبيعة الفرد والمجتمع والمواد الدراسية."],["الهدف الجيد ينبغي أن يصف:",["سلوك المتعلم لا سلوك المعلم","نشاط المعلمة فقط","طريقة استخدام الوسيلة","عدد صفحات التحضير"],0,"من مواصفات الهدف أن يصف أداء المتعلم."],["صياغة الهدف السلوكي في العرض تتضمن:",["أن والفعل والفاعل والمحتوى وشرط الأداء ومعياره","الفعل والوسيلة فقط","المعلم والوقت فقط","المحتوى والواجب فقط"],0,"العرض يحدد ستة عناصر لصياغة الهدف."],["أي مما يلي ليس من عناصر المنهج المذكورة؟",["لون ملابس المعلمة","الأهداف","المحتوى","التقويم"],0,"العناصر هي الأهداف والمحتوى وطرق التدريس والوسائل والتقويم."],["من صفات المحتوى الجيد في رياض الأطفال:",["الارتباط بالأهداف والتكامل والتدرج","عدم ارتباطه بالأهداف","التعقيد منذ البداية","تكرار المعلومات دون تنظيم"],0,"يعرض الملف ارتباط المحتوى بالأهداف والتكامل والتسلسل والملاءمة."],["الوسيلة التعليمية الجيدة يجب أن تكون:",["مناسبة للهدف والطفل وآمنة","صعبة الاستخدام دائمًا","بعيدة عن موضوع النشاط","مخصصة للزينة فقط"],0,"تختار الوسيلة وفق هدف التعلم وخصائص الطفل وإمكانات الموقف."],["التقويم التشخيصي (القبلي) يتم:",["قبل التدريس لمعرفة مستوى الأطفال واحتياجاتهم","أثناء الدرس فقط","في نهاية العام فقط","بعد إعلان النتائج"],0,"التقويم القبلي يحدد المستوى والحاجات قبل التعليم."],["التقويم التكويني (البنائي) يتم:",["أثناء التدريس لتوجيه التعلم وعلاج الضعف","قبل استقبال الأطفال","بعد نهاية الفصل فقط","دون استخدام نتائجه"],0,"يستخدم أثناء التعليم لتعديل المسار وتعزيز نقاط القوة."],["التقويم الإجمالي (الختامي) يهدف إلى:",["قياس حصيلة التعلم في نهاية فترة","معرفة الاستعداد قبل النشاط","تحديد المقاعد","اختيار قصة التهيئة"],0,"التقويم الختامي يقيس الحصيلة ويتخذ بناءً عليها قرارات."],["الصدق في التقويم يعني أن الأداة:",["تقيس فعلًا ما وضعت لقياسه","تعطي الدرجة نفسها لكل طفل","تتأثر برأي المعلمة","لا تميز بين الاستجابات"],0,"هذا هو تعريف الصدق في شروط التقويم الجيد."],["الثبات يعني أن النتائج:",["تكون متقاربة إذا توافرت الظروف نفسها","تتغير عشوائيًا","تعتمد على مزاج المصحح","لا يمكن تكرارها"],0,"الثبات يرتبط باستقرار النتائج في الظروف نفسها."],["تحسين المنهج يختلف عن تطويره لأن التطوير:",["أشمل ويضم عناصر المنهج المختلفة","يقتصر على تعديل جزء صغير","لا يغير شيئًا","يتعلق بالوسائل فقط"],0,"العرض يصف التطوير بأنه أوسع ويشمل الأهداف والمحتوى والطرق والوسائل والأنشطة والتقويم."],["تدرج النشاط في منهج الروضة يبدأ بـ:",["المحسوس ثم شبه المحسوس ثم المجرد","المجرد ثم المحسوس","الرموز فقط","الشرح النظري فقط"],0,"العرض يحدد التدرج من الأشياء الحقيقية إلى الصور والنماذج ثم الرموز."],["أي مما يلي من الأنشطة الأساسية في رياض الأطفال؟",["المهارات اللغوية والمفاهيم الرياضية والعلمية والفنون","الامتحانات التحريرية فقط","المحاضرات الطويلة","الواجبات المنزلية فقط"],0,"العرض يحدد مجالات لغوية ورياضية وعلمية واجتماعية وفنية."],["في منهج النوافذ، من المحاور الواردة:",["من أكون والعالم من حولي وكيف يعمل العالم والتواصل","النحو والصرف فقط","الأرقام والحروف فقط","الأسرة والمدرسة فقط"],0,"هذه هي المحاور التي يذكرها العرض."],["من أنشطة النوافذ:",["النشاط الحركي والموسيقي والفني والدرامي","الاختبارات فقط","التلقين الفردي فقط","الواجب المنزلي فقط"],0,"العرض يذكر أربعة أنماط من الأنشطة المصاحبة للنوافذ."],["أي ركن من الأركان ورد في العرض؟",["ركن الأسرة أو المكتبة أو المكعبات","ركن العقاب","ركن الامتحانات","ركن الصمت الإجباري"],0,"من الأركان ركن الأسرة والمكتبة والمكعبات وغيرها."],["تحضير النافذة لمدة 60 دقيقة يتضمن:",["تهيئة 10، تعلم 30، أركان 10، تقويم 10 دقائق","شرح 60 دقيقة فقط","تقويم 30 وتهيئة 30","نشاطًا واحدًا دون تقويم"],0,"هذا هو التوزيع الذي يعرضه الملف لتحضير النافذة."],["من مهارات التدريس الأساسية:",["التهيئة وتنويع المثيرات ووضوح الشرح والتعزيز","رفع الصوت فقط","الشرح دون وسائل","تجاهل استجابات الأطفال"],0,"هذه المهارات واردة في الفصل الرابع."],["عند إجابة الطفل إجابة خاطئة، الأنسب أن:",["توضح المعلمة وتدعوه للمحاولة دون إحراجه","تزجره أمام زملائه","تمنعه من الإجابة مرة أخرى","تتجاهل السؤال تمامًا"],0,"العرض يؤكد استقبال الإجابات بطريقة مشجعة وعدم إحراج الطفل."],["الإدارة الصفية هي عملية:",["تنظيم الإمكانات والأفراد والوقت لتحقيق أهداف التربية","فرض الصمت طوال اليوم","إلغاء التفاعل","ترتيب المقاعد فقط"],0,"الإدارة تشمل التخطيط والتنظيم والتوجيه والتقويم للعمل والأفراد."],["أي نمط إدارة صفية يعتمد المشاركة والطمأنينة والتشجيع؟",["الديمقراطي","التسلطي","الفوضوي","السائب"],0,"النمط الديمقراطي يشجع المشاركة والتعاون وتحمل المسؤولية."],["من آثار الإدارة التسلطية التي يعرضها الملف:",["ضعف الثقة بالنفس وفقدان الاستقلال","زيادة المشاركة دائمًا","تنمية الضبط الذاتي تلقائيًا","ارتفاع الأمان النفسي"],0,"العرض يذكر فقدان الأمن وضعف الثقة والاستجابة خوفًا من العقاب."],["عند ظهور مشكلة صفية بسيطة، يمكن البدء بـ:",["إشارة غير لفظية أو إعادة توجيه أو مدح السلوك المرغوب","عقوبة واسعة فورًا","طرد الطفل مباشرة","إيقاف النشاط كله"],0,"يبدأ التدخل عادة بأساليب بسيطة ثم يتدرج عند استمرار المشكلة."],["من المخرجات المتوقعة للتدريب الميداني:",["التخطيط والتنفيذ وإدارة الصف ومراعاة الفروق","حفظ المراجع فقط","تجنب التواصل مع الأهل","تكرار الشرح دون تطبيق"],0,"هذه المهارات من المخرجات المتوقعة التي يعرضها الملف."]],"essay":[["عرفي التدريب الميداني، ووضحي أهميته للطالب المعلم.","هو تدريب الطالب المعلم على أصول مهنة التدريس داخل المدرسة تحت إشراف تربوي. ويساعد على تطوير المهارات، وربط النظري بالعملي، واكتساب الخبرة، وفهم بيئة العمل والتعامل مع الأطفال وفريق الروضة."],["اذكري جوانب برنامج إعداد المعلم وفريق التدريب الميداني.","تشمل جوانب الإعداد الأكاديمي والتخصصي والتربوي والمهني والثقافي، ويضاف التدريب الميداني. ويتكون فريق التدريب من المدرب والمشرف والمنسق والمعلمة المستضيفة، ولكل منهم دور معرفي أو إشرافي أو تنسيقي."],["اشرحي مراحل المعلمة المتدربة في الروضة.","تبدأ بالمشاهدة والتعرف إلى الأطفال والبيئة، ثم التخطيط لنشاط لمجموعة صغيرة، ثم التنفيذ وتلقي التغذية الراجعة، ثم قيادة نشاط لمجموعة كبيرة وصولًا إلى قيادة الصف."],["ما المقصود بالهدف السلوكي؟ وما مواصفاته؟","هو ناتج تعليمي متوقع من المتعلم يظهر في سلوك قابل للملاحظة والقياس. ويجب أن يكون واضحًا، يصف أداء المتعلم، يحدد ناتجًا واحدًا، ويمكن تحقيقه في نهاية الموقف."],["اذكري عناصر صياغة الهدف السلوكي الستة مع مثال.","أن + الفعل السلوكي + الفاعل + المحتوى + شرط الأداء + معيار الأداء. مثال: أن يطابق الطفل أربع صور للحيوانات مع أسمائها بصورة صحيحة في نهاية النشاط."],["قارني بين أنواع التقويم الثلاثة.","التشخيصي قبلي لمعرفة مستوى الأطفال وحاجاتهم، والتكويني أثناء التدريس لتوجيه التعلم وعلاج الضعف، والإجمالي في نهاية الفترة لقياس الحصيلة واتخاذ القرارات."],["اذكري شروط التقويم الجيد وأدواته.","شروطه الصدق والثبات والموضوعية والحساسية أو القدرة على التمييز. ومن أدواته الملاحظة والمقابلة والأسئلة المفتوحة والمقالية والموضوعية مثل الاختيار والصح والخطأ والمطابقة."],["اشرحي منهج النوافذ ومحاوره والأنشطة المصاحبة له.","ينظم محتوى الروضة في محاور: من أكون، والعالم من حولي، وكيف يعمل العالم، والتواصل. وتقدم الخبرات من خلال نوافذ اللغة العربية والرياضيات مع أنشطة حركية وموسيقية وفنية ودرامية ومواد أخرى مثل الإنجليزية والقيم والتربية البدنية."],["وضحي توزيع تحضير النافذة لمدة 60 دقيقة وعناصر كشكول التحضير.","يتوزع الوقت إلى تهيئة 10 دقائق، وخطوات تعلم 30 دقيقة، وأركان تعليمية 10 دقائق، وتقويم 10 دقائق. ويتضمن الكشكول الزمن والمكان والنافذة والمحور والموضوع والأهداف والوسائل والاستراتيجيات والخطوات والتقويم."],["قارني بين الإدارة الصفية التسلطية والديمقراطية.","التسلطية تقوم على القهر والخوف وقد تضعف الثقة والاستقلال وتجعل الطفل يستجيب خوفًا من العقاب. الديمقراطية تقوم على المشاركة والطمأنينة والتشجيع وتدعم التعاون وتحمل المسؤولية وضبط النفس."],["اذكري مهارات التدريس الأساسية التي تحتاجها معلمة الروضة.","التهيئة الذهنية، وتنويع المثيرات، واستخدام الوسائل، وإثارة الدافعية، ووضوح الشرح، وإدارة الأسئلة، والتعزيز، واستقبال إجابات الأطفال بطريقة مشجعة."],["كيف تتعامل المعلمة مع مشكلة صفية بسيطة؟","تبدأ بتدخلات بسيطة مثل إشارة غير لفظية أو الاقتراب من الطفل أو مدح السلوك المرغوب أو لفت الانتباه وإعادة التوجيه، ثم تزيد مستوى التدخل إذا استمر السلوك وعطل سير النشاط."],["اذكري بعض الصعوبات التي تواجه الطالب المعلم وطرق التعامل معها.","منها التكيف مع جو التدريب، وإحباط الدروس الأولى، وعدم تقبل بعض الأطفال أو فريق العمل، وكثرة التوجيهات أو حدوث مشكلة مع طفل. ويساعد على التعامل معها الجدية واللين، وتقبل التغذية الراجعة، والاستفادة من الأخطاء، وإبلاغ المشرف عند الحاجة."]]},{"title":"تدريب على امتحان مهارات التعبير الفني للطفل – نموذج سابق","source":"7 رياض الأطفال (1).pdf — الصفحات الست الأولى من امتحان مهارات التعبير الفني للطفل","summary":[["التدريب على شكل الامتحان السابق",["الصفحات الست الأولى من الملف تحتوي نموذج امتحان لمقرر مهارات التعبير الفني للطفل، وفيها أسئلة موضوعية وأسئلة مقالية وتعليمات للإجابة.","تظهر في النموذج موضوعات مثل أهمية رسوم الأطفال، والتعبير الانفعالي، ومراحل التطور الفني، والشفافية، ومعايير تينيسي وفيرجينيا ونيوجيرسي.","استخدمي هذا القسم للتدريب على صياغة أسئلة الامتحان، وارجعي إلى محاضرات مهارات التعبير الفني وملف المعايير لفهم الإجابة وأسبابها.","تنبيه تنظيمي: ملف 7 رياض الأطفال (1) يجمع أكثر من ورقة امتحان مصورة؛ الصفحات التالية للصفحات الست الأولى تتضمن نموذجًا آخر في التعبير الحركي، لذلك لم أخلط أسئلته مع امتحان التعبير الفني."]]],"quiz":[["ما الذي توضحه رسوم الأطفال وفق موضوعات المقرر؟",["قد تعكس مشاعر الطفل وأفكاره وميوله","تحدد الطول بدقة","تحدد فصيلة الدم","تغني عن ملاحظة الطفل"],0,"تدعم المحاضرات استخدام الرسوم لفهم تعبير الطفل وقدراته، ولا تُعد بديلًا عن أدوات الفهم الأخرى."],["من المجالات الواردة في معايير تينيسي للفنون البصرية:",["الإنتاج","العقاب","التهجئة","التغذية"],0,"الإنتاج أحد المجالات الأربعة الواردة في ملف المعايير."],["في المستوى الوجداني، تؤدي رسوم الأطفال دورًا يتضح في:",["التعبير عن انفعالات الطفل ومشاعره","تحديد الطول والوزن بدقة","قياس التحصيل الحسابي فقط","تحديد فصيلة الدم"],0,"توضح محاضرات التعبير الفني أن الرسم يتيح للطفل التعبير عن أفكاره ومشاعره وانفعالاته."],["من دوافع التعبير الفني عند الأطفال نشاط تلقائي مثل الفك والتركيب، وهو:",["اللعب","الاختبار التحريري","الحفظ اللفظي","التلقين"],0,"يرتبط التعبير الفني بأنشطة الطفل التلقائية، ومنها اللعب والاستكشاف."],["من مميزات رسوم الأطفال أنها تساعد المعلمة على:",["الكشف عن الفروق الفردية بين الأطفال","تحديد فصيلة الدم","تحديد مستوى السمع وحده","إلغاء الملاحظة المباشرة"],0,"يمكن الاستفادة من الرسوم في ملاحظة اختلاف التعبير والقدرات والميول بين الأطفال."],["رسم الطفل لما يوجد خلف الأجسام، مثل الأسماك داخل البحر، يرتبط بخاصية:",["الشفافية","المنظور الهندسي","التظليل الواقعي","التناظر الدقيق"],0,"الشفافية من خصائص رسوم الأطفال؛ إذ يرسم الطفل أحيانًا ما لا يظهر للعين من خارج الشيء."],["المجال الذي يضم توليد الأفكار الفنية وتنظيمها وتطويرها وصقل العمل هو مجال:",["الإبداع","الإنتاج","الاستجابة","التواصل"],0,"هذه السلوكيات تندرج تحت مجال الإبداع في معايير تينيسي."],["تطبيق معايير تقييم العمل الفني يندرج في معايير تينيسي تحت مجال:",["الاستجابة","الإنتاج","الإبداع","التواصل"],0,"الاستجابة تشمل إدراك العمل الفني وتفسيره وتطبيق معايير تقييمه."],["اختيار الطفل بعض منتجاته الفنية والاحتفاظ بها في ملف إنجازه يرتبط بمجال:",["الإنتاج","الاستجابة","التواصل","التاريخ الثقافي"],0,"اختيار العمل الفني وتنفيذه والاحتفاظ بالمنتجات من موضوعات الإنتاج في النموذج التدريبي."],["في السنوات الأولى، تكون الرسوم وسيلة اتصال مهمة للطفل لأنها:",["لغة بصرية تساعده على نقل أفكاره عندما تكون اللغة اللفظية محدودة","تغني عن جميع صور التواصل","تستخدم في الحساب فقط","لا تحمل معنى للآخرين"],0,"توضح المحاضرات أن رسوم الأطفال رموز بصرية تنقل الأفكار والمعاني، خاصة في السنوات الأولى."],["يبدأ الطفل غالبًا مرحلة الشخبطة في عمر تقريبي من:",["3 إلى 4 سنوات","7 إلى 9 سنوات","10 إلى 12 سنة","من 12 إلى 14 سنة"],0,"هذا العمر التقريبي وارد في عرض مراحل التطور الفني بملف المحاضرات ونموذج الامتحان."],["تتبع الظاهرة لدى المجموعة نفسها عبر عدة سنوات عمرية يسمى:",["الدراسة الطولية","الدراسة المستعرضة","الدراسة التجريبية","الدراسة الاستطلاعية"],0,"الدراسة الطولية تتابع المجموعة نفسها خلال فترة زمنية ممتدة."],["أي ممارسة تعد أكثر ملاءمة عند تطبيق أنشطة الفنون البصرية في الروضة؟",["اختيار خامات وأدوات آمنة ومناسبة للعمر مع إشراف المعلمة","ترك الأدوات الحادة والمواد غير الآمنة في متناول الأطفال","استخدام خامة واحدة لكل الأعمار دون مراعاة","إلغاء متابعة المعلمة أثناء النشاط"],0,"ملف المعايير يؤكد الأمن والسلامة، واختيار الخامات والأدوات المناسبة، والإشراف أثناء الأنشطة."],["أي عبارة تصف مجال التواصل في معايير تينيسي؟",["ربط المعرفة والخبرات الشخصية بالوسائط الفنية والسياق المجتمعي والثقافي","تنفيذ العمل الفني دون وصفه","حفظ أسماء الخامات فقط","قياس النمو الجسمي"],0,"مجال التواصل يربط العمل الفني بخبرات الطفل الشخصية وبالسياق الاجتماعي والثقافي والتاريخي."],["المعيار الذي يعبر عن قدرة الطفل على التعبير عن ذاته بالفنون البصرية ورد ضمن ملف:",["نيوجيرسي","تنسيسي فقط","فيرجينيا فقط","لا يوجد في الملف"],0,"الجزء الأخير من ملف المعايير يعرض معيار الفنون البصرية في ولاية نيوجيرسي بوصفه تعبيرًا عن الذات."],["عند استخدام رسوم الطفل لفهم شخصيته، ينبغي النظر إليها باعتبارها:",["مصدرًا من مصادر الفهم يحتاج إلى سياق ومعلومات أخرى","تشخيصًا نهائيًا قاطعًا بمفردها","اختبارًا لقياس الذكاء وحده","بديلًا عن ملاحظة الطفل ومقابلته"],0,"المحاضرات تعرض الرسوم كنافذة محتملة على الشخصية والانفعال، مع وجود انتقادات وحدود لهذا الاستخدام؛ لذلك لا يصح اعتبارها تشخيصًا منفردًا."]],"essay":[["وضحي أهمية الفنون البصرية في مرحلة رياض الأطفال.","تساعد الفنون البصرية الطفل على التعبير عن الأفكار والمشاعر، وتنمية الخيال والإبداع، واكتشاف الخامات والألوان والأشكال، وتنمية المهارات الحركية الدقيقة والتآزر بين العين واليد، كما تتيح له التواصل مع الآخرين ووصف خبراته وأعماله الفنية."],["اذكري شروط الأمن والسلامة عند تنفيذ أنشطة الفنون البصرية في الروضة.","تختار المعلمة خامات وأدوات آمنة ومناسبة للعمر، وتتحقق من سلامتها قبل النشاط، وتنظم المكان ومساحات العمل، وتوضح قواعد الاستخدام الآمن، وتشرف على الأطفال أثناء العمل، وتحفظ الخامات بطريقة سليمة وتتخلص من الأدوات أو المواد غير الآمنة وفق التعليمات."],["اشرحي العوامل الداخلية التي تؤثر في التعبير الفني للطفل.","من العوامل الداخلية: جنس الطفل وعمره، والنمو الجسمي والحسي، والنمو العقلي، والنمو الانفعالي والحالة المزاجية، والنمو الإدراكي الذي يرتبط بتفسير الإحساسات. وتختلف آثار هذه العوامل من طفل إلى آخر."],["ما المقصود بالشفافية في رسوم الأطفال؟ مع ذكر مثال.","الشفافية من خصائص رسوم الأطفال؛ وفيها يرسم الطفل ما يوجد داخل الشيء أو خلفه وكأنه ظاهر، مثل رسم الأسماك داخل البحر أو محتويات المنزل من خلال الجدران."]]},{"title":"معايير الفنون البصرية – تينيسي وفيرجينيا ونيوجيرسي","source":"أخر جزء فى مقرر مهارات التعبير الفنى للطفل.pdf (تينيسي، فيرجينيا، نيوجيرسي)","summary":[["معايير تينيسي للفنون البصرية",["يعرض الملف أربعة مجالات أساسية: الإبداع، والإنتاج، والاستجابة، والتواصل. وهي إطار لتوجيه الخبرات الفنية وليس وصفة واحدة ثابتة للتدريس.","الإبداع: توليد الأفكار الفنية واستكشافها وتجربتها وتنظيمها وتطويرها وصقل العمل.","الإنتاج: اختيار العمل الفني وتنفيذه، واستخدام الخامات والأدوات والتقنيات وتطويرها.","الاستجابة: ملاحظة الأعمال الفنية وفهمها وتفسيرها وتقييمها وفق معايير مناسبة.","التواصل: وصف الأفكار والخبرات والمشاعر، وربط العمل الفني بالحياة اليومية والسياق الاجتماعي والثقافي والتاريخي."]],["معايير فيرجينيا ونيوجيرسي وتطبيق المعايير في الروضة",["يعرض الملف في ولاية فيرجينيا مجالات مرتبطة بالتواصل المرئي والإنتاج وتاريخ الفن والسياق الثقافي والتقييم والنقد.","ويعرض في نيوجيرسي معيارًا للتعبير عن الذات من خلال الفنون البصرية، مع مؤشرات تتصل بالاستخدام الآمن للخامات والأدوات، واستكشاف اللون والخط والشكل والملمس والمساحة، ووصف الأعمال الفنية.","تُترجم المعايير في رياض الأطفال إلى تجارب وأنشطة مناسبة للعمر والنضج؛ فالطفل يستكشف الخامات ويجربها ويبتكر عملًا ويصف ما صنعه ويستمع إلى أعمال الآخرين.","المعايير لا تكتب منهجًا كاملًا ولا تحدد طريقة تدريس واحدة؛ بل تقدم إطارًا يساعد المعلمة على التخطيط وتوسيع الخبرات وتقييم ما يعرفه الطفل وما يستطيع فعله.","من القيم التي يدعمها تعليم الفنون: جودة الخبرة، والمشاركة العملية، والتفكير الإبداعي والنقدي، والتواصل والتعبير عن الخبرات والمشاعر."]]],"quiz":[["كم مجالًا رئيسيًا ورد في معايير تينيسي؟",["أربعة","اثنان","ثلاثة","ستة"],0,"المجالات الأربعة هي الإبداع والإنتاج والاستجابة والتواصل."],["أي مجال يهتم بتفسير معنى العمل الفني؟",["الاستجابة","الإنتاج","التواصل فقط","الإبداع فقط"],0,"الاستجابة تتضمن إدراك العمل وتفسير معناه وتقييمه."],["يركز مجال التواصل على:",["ربط العمل بالخبرات والسياق الثقافي","نسخ العمل فقط","حفظ أسماء الفنانين فقط","تلوين شكل جاهز فقط"],0,"التواصل يربط المعرفة والخبرات والسياق بالعمل الفني."],["كم مجالًا أساسيًا تتضمن معايير تينيسي؟",["أربعة","اثنان","ثلاثة","ستة"],0,"الإبداع والإنتاج والاستجابة والتواصل."],["المجال المسؤول عن توليد الأفكار الفنية وتطويرها هو:",["الإبداع","الاستجابة","التواصل","التقييم"],0,"الإبداع يتناول توليد الأفكار وتنظيمها وصقلها."],["اختيار وتنفيذ العمل وتطوير التقنيات يندرج تحت:",["الإنتاج","الاستجابة","التواصل","الملاحظة"],0,"الإنتاج يتصل بتنفيذ المنتج الفني والخامات والتقنيات."],["إدراك العمل الفني وتفسير معناه وتقييمه يندرج تحت:",["الاستجابة","الإبداع","الإنتاج","التواصل"],0,"هذه مهام مجال الاستجابة."],["ربط العمل الفني بخبرات الطفل والسياق الثقافي هو مجال:",["التواصل","الإنتاج","الإبداع","النسخ"],0,"التواصل يربط العمل بالخبرات والسياق."],["المعايير الفنية:",["إطار للتخطيط والتقييم وليست طريقة تدريس واحدة","منهج كامل جاهز لكل فصل","تعليمات تلغي دور المعلمة","مقياس ذكاء فقط"],0,"الملف ينبه إلى أن المعايير لا تحدد كيفية تدريس المحتوى."],["في الروضة ينبغي ترجمة المعايير وفق:",["العمر ومستوى النضج والخبرات المناسبة","مستوى الكبار","صعوبة موحدة لكل الأطفال","اختبار تحريري فقط"],0,"الملف يربط التطبيق بالعمر والنضج."],["أي نشاط يجمع أكثر من مجال فني؟",["أن يبتكر الطفل عملًا ثم يشرحه ويربطه بخبرته","نسخ شكل جاهز دون حديث","حفظ أسماء الفنانين فقط","منع التجريب"],0,"النشاط يجمع الإبداع والإنتاج والاستجابة والتواصل."],["من مؤشرات تعليم الفنون البصرية في نيوجيرسي كما يعرض الملف:",["استكشاف اللون والخط والشكل والملمس والمساحة","حفظ قواعد الإملاء","التدريب على الحساب فقط","الاعتماد على المحاضرة"],0,"هذه عناصر استكشاف بصري وردت ضمن المؤشرات."],["من أهداف المعايير الفنية:",["توسيع المعرفة والمهارات والتفكير والتواصل تدريجيًا","توحيد كل الأعمال الفنية","منع اختلاف التعبير بين الأطفال","تركيز التعلم على المنتج فقط دون العملية"],0,"المعايير تدعم التعلم المتسلسل والتوسع في المعرفة والمهارات."]],"essay":[["اذكري مجالات معايير تينيسي الأربعة واشرحي كل مجال.","الإبداع لتوليد الأفكار وتطويرها، والإنتاج لتنفيذ العمل واستخدام الخامات والتقنيات، والاستجابة لإدراك العمل وتفسيره وتقييمه، والتواصل لربط العمل بخبرات الطفل والسياق الثقافي والاجتماعي."],["ما أهمية المعايير الفنية في تعليم طفل الروضة؟","تساعد المعايير على توجيه التخطيط وتحديد الخبرات والنواتج المتوقعة، وتوسيع التفكير والإبداع والتواصل، وتقديم أساس لتقييم تعلم الطفل مع مراعاة عمره ونضجه."],["لماذا لا تعني المعايير الفنية فرض طريقة تدريس واحدة؟","لأن المعايير تحدد إطارًا عامًا لما يتعلمه الطفل وما يستطيع القيام به، لكنها تترك للمعلمة اختيار الاستراتيجيات والأنشطة ووسائل التقييم المناسبة للأطفال والظروف التعليمية."],["اذكري أمثلة لأنشطة فنية مناسبة لترجمة المعايير في الروضة.","استكشاف الخامات والألوان والخطوط والأشكال، وتجريب طرق تشكيل مختلفة، وإنتاج عمل فني يعبر عن خبرة الطفل، ثم وصف العمل ومناقشته وربطه بحياته اليومية."]]}];
+let user=null,mode='admin',activeQuiz=[],qIndex=0,score=0,deadline=0,timer=null,streak=0,quizTitle='',isDuel=false,duelPlayers=[],duelScores=[0,0],duelTurn=0,wrongAnswers=[],wheelTimer=null,answeredCount=0;
+const $=id=>document.getElementById(id);
+function safeRead(key,fallback){try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch(e){return fallback}}
+function showPage(page){const allowed=['home','courses','games','game','leaders','admin'];if(!allowed.includes(page))page='home';if(page==='admin'&&(!user||user.role!=='admin'))page='home';if(page!=='game'){clearInterval(timer);clearTimeout(wheelTimer)}allowed.forEach(k=>{const el=$('page-'+k);if(el)el.classList.toggle('active',k===page)});document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.body.dataset.view=page;if(page==='leaders')renderLeaders();window.scrollTo({top:0,behavior:'smooth'})}
+function setMode(m){mode=m;$('adminForm').classList.toggle('hidden',m!=='admin');$('studentForm').classList.toggle('hidden',m!=='student');$('adminTab').className=m==='admin'?'':'alt';$('studentTab').className=m==='student'?'':'alt';$('loginMsg').textContent=''}
+function adminLogin(){if($('adminName').value.trim()==='حنان'&&$('adminPass').value==='hanan2026'){user={name:'حنان',role:'admin'};enter()}else $('loginMsg').textContent='بيانات دخول الأدمن غير صحيحة.'}
+function studentLogin(){let n=$('studentName').value.trim(),p=$('studentPass').value;if(!n||p.length<3){$('loginMsg').textContent='اكتبي اسمك وكلمة مرور من 3 أحرف على الأقل.';return}user={name:n,role:'student'};enter()}
+function enter(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('userBadge').classList.remove('hidden');$('userBadge').textContent=user.role==='admin'?'👑 الأدمن: '+user.name:'🎓 الطالبة: '+user.name;$('welcome').textContent=user.role==='admin'?'أهلًا يا حنان، دي مساحتك لإدارة المذاكرة':'أهلًا '+user.name+'، يلا نبدأ المراجعة';$('adminTools').classList.toggle('hidden',user.role!=='admin');$('adminNavButton').classList.toggle('hidden',user.role!=='admin');render();showPage('home');if(user.role==='admin')renderAdminTools()}
+function logout(){clearInterval(timer);clearTimeout(wheelTimer);user=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('userBadge').classList.add('hidden');$('adminNavButton').classList.add('hidden');$('study').innerHTML='';$('courseListing').classList.remove('hidden');$('game').innerHTML='';$('adminName').value='';$('adminPass').value='';$('studentPass').value=''}
+function getScores(){return safeRead('hanan_scores',{})}
+function addPoints(n){if(!user||user.role!=='student'||!n)return;let s=getScores();s[user.name]=(s[user.name]||0)+n;localStorage.setItem('hanan_scores',JSON.stringify(s));renderStats();renderLeaders()}
+function renderStats(){let s=getScores(),mine=user&&user.role==='student'?(s[user.name]||0):0,rank=user&&user.role==='student'?Object.values(s).filter(v=>v>mine).length+1:'—';$('stats').innerHTML=`<div class="card"><div class="muted">نقاطك الحالية</div><div class="stat">${mine}</div></div><div class="card"><div class="muted">المقررات المتاحة</div><div class="stat">${COURSES.length}</div></div><div class="card"><div class="muted">ترتيبك بين المشاركين على هذا الجهاز</div><div class="stat">${rank}</div></div>`}
+function renderLeaders(){let s=getScores(),arr=Object.entries(s).sort((a,b)=>b[1]-a[1]).slice(0,8);$('leaderboard').innerHTML=arr.length?arr.map((x,i)=>`<div class="leader"><span>${['🥇','🥈','🥉'][i]||'⭐'} ${esc(x[0])}</span><b>${x[1]} نقطة</b></div>`).join(''):'لسه مفيش نقاط. ابدئي التحدي واجمعي أول نقاطك!'}
+function render(){renderStats();renderLeaders();renderDailyStatus();$('courses').innerHTML=COURSES.map((c,i)=>`<div class="card course"><span class="pill">مقرر ${i+1}</span><h3>${esc(c.title)}</h3><div class="course-meta"><span class="pill">${c.summary.length} وحدات شرح</span><span class="pill">${c.quiz.length} سؤال اختيار</span><span class="pill">${c.essay.length} سؤال مقالي</span></div><p class="muted">المصدر: ${esc(c.source)}</p><button onclick="openCourse(${i})">افتحي الشرح والمراجعة</button></div>`).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openCourse(i){let c=COURSES[i];if(!c)return;showPage('courses');$('courseListing').classList.add('hidden');$('study').innerHTML=`<div class="panel"><div class="course-open-head"><button class="soft" onclick="closeCourse()">← الرجوع إلى المقررات</button><span class="pill">${c.quiz.length} سؤال اختيار • ${c.essay.length} سؤال مقالي</span></div><h2>${esc(c.title)}</h2><div class="hero-note">📘 <b>طريقة المذاكرة:</b> اقرئي الشرح بالترتيب، ركزي على الكلمات الأساسية والأمثلة، وبعدها جاوبي عن أسئلة المقرر. تقدري تفتحي الإجابة النموذجية بعد ما تحاولي بنفسك.</div><div class="item"><b>بيانات المقرر</b><p class="muted">المصدر المعتمد: ${esc(c.source)}</p><p>الشرح هنا متقسم لوحدات صغيرة علشان يسهل فهمه ومراجعته قبل الامتحان.</p></div><h3 class="chapter-title">📖 الشرح المبسط والملخص</h3>${c.summary.map((x,j)=>`<div class="item"><h3 class="chapter-title">${esc(x[0])}</h3><ol>${x[1].map(p=>`<li>${esc(p)}</li>`).join('')}</ol></div>`).join('')}<h3 class="chapter-title">✍️ أسئلة مقالية بإجابات نموذجية</h3><p class="muted">حاولي تكتبي الإجابة الأول، ثم افتحي النموذج للمراجعة.</p>${c.essay.map((x,j)=>`<div class="item"><b>${j+1}. ${esc(x[0])}</b><details><summary>افتحي الإجابة النموذجية</summary><p>${esc(x[1])}</p></details></div>`).join('')}<div class="game-actions"><button onclick="startCourseQuiz(${i})">ابدئي اختبار المقرر (${c.quiz.length} سؤال)</button><button class="soft" onclick="window.print()">طباعة الشرح</button></div></div>`;$('game').innerHTML='';$('study').scrollIntoView({behavior:'smooth'})}
+function closeCourse(){$('study').innerHTML='';$('courseListing').classList.remove('hidden');showPage('courses');$('courseListing').scrollIntoView({behavior:'smooth'})}
 
-    .controls {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr auto;
-      gap: 10px;
-      align-items: center;
-    }
+function norm(q,cTitle){return {q:q[0],options:q[1],correct:q[2],expl:q[3]||'راجعي شرح الوحدة المرتبطة بالسؤال.',course:cTitle}}
+function allQuestions(){return COURSES.flatMap(c=>c.quiz.map(x=>norm(x,c.title)))}
+function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function startCourseQuiz(i){isDuel=false;startQuiz(shuffle(COURSES[i].quiz.map(x=>norm(x,COURSES[i].title))),'اختبار '+COURSES[i].title,0)}
+function startDaily(){isDuel=false;startQuiz(shuffle(allQuestions()).slice(0,10),'تحدي اليوم • 10 أسئلة',0)}
+function startFullExam(){isDuel=false;let balanced=COURSES.flatMap(c=>shuffle(c.quiz.map(x=>norm(x,c.title))).slice(0,4));if(balanced.length<24){let used=new Set(balanced.map(q=>q.q+'|'+q.course));let extra=shuffle(allQuestions().filter(q=>!used.has(q.q+'|'+q.course))).slice(0,24-balanced.length);balanced=balanced.concat(extra)}let mixed=shuffle(tfBank).slice(0,6).map(x=>({q:x[0],options:['صح','غلط'],correct:x[1]?0:1,expl:x[2],course:'مراجعة عامة'}));let qs=shuffle([...balanced.slice(0,24),...mixed]).slice(0,30);startQuiz(qs,'📚 الامتحان الشامل • 30 سؤالًا')}
+const tfBank=[
+['التعليم حق لجميع الأطفال.',true,'المقرر يوضح أن التعليم حق للجميع مع مراعاة احتياجات كل طفل.'],
+['تحليل المهام يعني تقسيم المهارة إلى خطوات صغيرة.',true,'هذه هي فكرة أسلوب تحليل المهام.'],
+['المنهج المستعرض يتابع الأشخاص أنفسهم لسنوات.',false,'هذه صفة المنهج الطولي، أما المستعرض فيقارن مجموعات في وقت واحد تقريبًا.'],
+['الاستفتاء يتكون من أسئلة مكتوبة يجيب عنها المفحوص بنفسه.',true,'هذا تعريف الاستفتاء في محاضرات البحث النفسي.'],
+['المقابلة محادثة منظمة للحصول على معلومات وجهًا لوجه.',true,'المقابلة تعتمد على التفاعل المباشر.'],
+['التقويم التكويني يتم في نهاية العام فقط.',false,'التكويني يحدث أثناء التدريس؛ والختامي في نهاية الفترة.'],
+['الهدف السلوكي الجيد يصف أداء المتعلم.',true,'من مواصفات الهدف السلوكي أن يصف سلوك المتعلم القابل للملاحظة والقياس.'],
+['مرحلة الشخبطة في التعبير الفني وردت تقريبًا من 3 إلى 4 سنوات.',true,'الأعمار تقريبية كما يعرضها ملف التعبير الفني.'],
+['مجالات تينيسي هي الإبداع والإنتاج والاستجابة والتواصل.',true,'هذه المجالات الأربعة واردة في ملف المعايير.'],
+['النمط الديمقراطي في الإدارة الصفية يشجع المشاركة والتعاون.',true,'العرض يوضح أثره الإيجابي على التفاعل والمسؤولية.'],
+['التدريب الميداني يهدف إلى فصل الجانب النظري عن التطبيق.',false,'من أهميته ربط النظرية بالتطبيق.'],
+['المقابلة تناسب أحيانًا دراسة موضوعات لا يمكن ملاحظتها مباشرة.',true,'هذه من الحالات التي تفضل فيها المقابلة على الملاحظة.'],
+['المنهج الطولي يقارن أعمارًا مختلفة في يوم واحد فقط.',false,'هذا أقرب للمنهج المستعرض؛ الطولي يتابع المجموعة عبر الزمن.'],
+['الوسيلة التعليمية ينبغي أن تكون مرتبطة بالهدف وملائمة للطفل.',true,'اختيار الوسيلة يكون وفق الهدف وخصائص الأطفال.'],
+['لا يصح الاعتماد على رسمة واحدة لإصدار تشخيص نهائي للطفل.',true,'تفسير الرسوم يحتاج إلى السياق ومصادر معلومات متعددة.'],
+['منهج النوافذ يضم محاور مثل من أكون والعالم من حولي وكيف يعمل العالم والتواصل.',true,'هذه المحاور المذكورة في عرض التدريب الميداني.'],
+['التقويم التشخيصي يأتي قبل التدريس لمعرفة مستوى الأطفال.',true,'هو التقويم القبلي.'],
+['الإنتاج في معايير تينيسي يهتم بتفسير معنى العمل فقط.',false,'تفسير العمل من مجال الاستجابة؛ الإنتاج يتعلق بتنفيذ العمل والتقنيات.'],
+['الإدارة الصفية تقتصر على ترتيب المقاعد فقط.',false,'هي تنظيم الإمكانات والأفراد والوقت والبيئة لتحقيق أهداف التربية.'],
+['الحث اللفظي مساعدة مؤقتة بالكلام أو جزء من الكلمة.',true,'هذا تعريف التوجيه أو الحث اللفظي في مقرر طرق تعليم الفئات الخاصة.']
+];
+function startGame(t){
+ showPage('game');isDuel=false;
+ if(t==='truefalse'){
+  let qs=shuffle(tfBank).slice(0,20).map(x=>({q:x[0],options:['صح','غلط'],correct:x[1]?0:1,expl:x[2],course:'مراجعة عامة'}));
+  $('game').innerHTML=`<div class="panel"><h2>🔥 تحدي صح ولا غلط</h2><div class="game-intro">عندك 20 عبارة من المقررات الستة. اختاري صح أو غلط، وبعد كل إجابة هتشوفي التصحيح وسبب الإجابة. كل إجابة صحيحة تساوي 10 نقاط.</div></div>`;
+  startQuiz(qs,'🔥 تحدي صح ولا غلط');return;
+ }
+ if(t==='wheel'){startWheel();return}
+ if(t==='speed'){
+  $('game').innerHTML=`<div class="panel"><h2>⚡ سباق 60 ثانية</h2><div class="game-intro">الوقت يبدأ مع أول سؤال. جاوبي عن أكبر عدد تقدري عليه خلال 60 ثانية. كل إجابة صحيحة = 10 نقاط، وفي النهاية هتظهر نتيجتك والأخطاء.</div></div>`;
+  startQuiz(shuffle(allQuestions()).slice(0,30),'⚡ سباق 60 ثانية',60);return;
+ }
+}
+function startWheel(){
+ showPage('game');clearTimeout(wheelTimer);clearInterval(timer);isDuel=false;
+ const idx=Math.floor(Math.random()*COURSES.length),course=COURSES[idx];
+ const q=shuffle(course.quiz.map(x=>norm(x,course.title)))[0];
+ $('game').innerHTML=`<div class="panel" style="text-align:center"><h2>🎡 عجلة الحظ</h2><p class="muted">العجلة هتختار لك مقررًا، وبعدها سؤال مفاجأة منه.</p><div class="wheel-pointer">▼</div><div class="wheel-wrap"><div id="luckWheel" class="wheel"></div></div><div class="wheel-labels">${COURSES.map(c=>`<span class="pill">${esc(c.title)}</span>`).join('')}</div><div id="wheelResult" class="game-intro">اضغطي «لفّي العجلة» علشان نعرف اختيارك.</div><button id="spinBtn" class="gold" onclick="spinWheel()">لفّي العجلة</button></div>`;
+ window._wheelPick={course,q,idx};
+}
+function spinWheel(){
+ const wheel=$('luckWheel'),btn=$('spinBtn'),result=$('wheelResult');
+ if(!wheel||!window._wheelPick)return;
+ btn.disabled=true;btn.textContent='العجلة بتلف...';result.textContent='استعدي! العجلة بتختار المقرر والسؤال.';
+ const turns=1440+Math.floor(Math.random()*360);
+ wheel.style.transform='rotate(0deg)';
+ requestAnimationFrame(()=>{wheel.style.transform=`rotate(${turns}deg)`});
+ wheelTimer=setTimeout(()=>{
+  const pick=window._wheelPick;
+  result.innerHTML=`<b>🎉 العجلة وقفت عند:</b> ${esc(pick.course.title)}<br>جهزي نفسك لسؤال مفاجأة من المقرر!`;
+  btn.textContent='افتحي السؤال';btn.disabled=false;btn.onclick=()=>startQuiz([pick.q],'🎡 سؤال عجلة الحظ');
+ },2200);
+}
+function startQuiz(qs,title,seconds=0){
+ if(!Array.isArray(qs)||!qs.length){alert('مفيش أسئلة متاحة في اللعبة دي حاليًا.');return}showPage('game');activeQuiz=qs;qIndex=0;score=0;streak=0;wrongAnswers=[];answeredCount=0;deadline=seconds?Date.now()+seconds*1000:0;quizTitle=title;clearInterval(timer);
+ let intro=isDuel?'كل متسابقة لها 5 أسئلة بالتبادل. تابعي اسم صاحبة الدور والنتيجة قبل كل سؤال.':title.includes('صح ولا غلط')?'20 عبارة من المقررات. اختاري صح أو غلط، وبعد كل إجابة يظهر التفسير.':title.includes('سباق')?'الوقت 60 ثانية فقط؛ جاوبي بسرعة وبتركيز، وكل إجابة صحيحة تضيف 10 نقاط.':title.includes('الامتحان الشامل')?'30 سؤالًا من المقررات الستة: اختيار من متعدد وصح وغلط. راجعي الأخطاء بعد ظهور النتيجة.':title.includes('تحدي اليوم')?(dailySettings.message||'تحدي قصير من مقرر اليوم. كل إجابة صحيحة تضيف 10 نقاط.') : '';
+ $('game').dataset.gameTitle=title;$('game').innerHTML=`<div class="panel game-screen"><div class="topline"><h2>${esc(title)}</h2><span class="pill" id="progress"></span><span class="pill" id="clock">${seconds?'⏱ 60 ثانية':'بدون وقت'}</span><span class="pill" id="liveScore">النقاط: 0</span></div>${intro?`<div class="game-intro">${esc(intro)}</div>`:''}<div class="progress-track"><span id="qProgress"></span></div><div id="question"></div></div>`;
+ showQuestion();
+ if(seconds)timer=setInterval(()=>{let left=Math.max(0,Math.ceil((deadline-Date.now())/1000));if($('clock'))$('clock').textContent='⏱ '+left+' ثانية';if(!left){clearInterval(timer);finishQuiz()}},200);
+}
+function showQuestion(){
+ if(qIndex>=activeQuiz.length){finishQuiz();return}
+ let q=activeQuiz[qIndex];$('progress').textContent=`السؤال ${qIndex+1} من ${activeQuiz.length}`;
+ if($('qProgress'))$('qProgress').style.width=(qIndex/activeQuiz.length*100)+'%';
+ let turn=isDuel?`<div class="scoreboard"><div class="scorebox ${duelTurn===0?'active':''}"><b>${esc(duelPlayers[0])} ${duelTurn===0?'← دورك':''}</b><span class="stat">${duelScores[0]}</span><small>إجابة صحيحة</small></div><div class="scorebox ${duelTurn===1?'active':''}"><b>${esc(duelPlayers[1])} ${duelTurn===1?'← دورك':''}</b><span class="stat">${duelScores[1]}</span><small>إجابة صحيحة</small></div></div><p class="pill">🎤 الدور الحالي: ${esc(duelPlayers[duelTurn])}</p>`:'';
+ $('question').innerHTML=`${turn}<h3>${esc(q.q)}</h3><p class="muted">${esc(q.course||'')}</p>${q.options.map((o,i)=>`<button class="quiz-option" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('')}<p id="feedback" class="muted"></p>`;
+}
+function answer(i){
+ let q=activeQuiz[qIndex],buttons=$('question').querySelectorAll('.quiz-option');
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add('correct');if(j===i&&i!==q.correct)b.classList.add('wrong')});
+ let ok=i===q.correct;answeredCount++;if(ok){score++;streak++}else{streak=0;wrongAnswers.push({q:q.q,chosen:q.options[i],correct:q.options[q.correct],expl:q.expl,course:q.course})}
+ let note=ok?'✅ إجابة صحيحة!':'❌ الإجابة الصحيحة: '+q.options[q.correct];
+ if(isDuel&&ok)duelScores[duelTurn]++;if($('liveScore'))$('liveScore').textContent='النقاط: '+(score*10);
+ $('feedback').innerHTML=`<div class="answer-note"><b>${note}</b><br>${esc(q.expl)}</div>`;
+ let b=document.createElement('button');b.textContent=qIndex===activeQuiz.length-1?'عرض النتيجة':(isDuel?'تبديل الدور والسؤال التالي':'السؤال التالي');
+ b.onclick=()=>{qIndex++;if(isDuel)duelTurn=1-duelTurn;showQuestion()};$('question').appendChild(b);
+}
+function finishQuiz(){
+ clearInterval(timer);
+ if(isDuel){
+  let a=duelScores[0],b=duelScores[1],winner=a===b?'تعادل جميل!':(a>b?duelPlayers[0]+' فازت!':duelPlayers[1]+' فازت!');
+  $('game').innerHTML=`<div class="panel" style="text-align:center"><div class="big">🏁 انتهت المواجهة</div><h2>${esc(winner)}</h2><div class="scoreboard"><div class="scorebox"><b>${esc(duelPlayers[0])}</b><div class="stat">${a} / 5</div><small>إجابات صحيحة</small></div><div class="scorebox"><b>${esc(duelPlayers[1])}</b><div class="stat">${b} / 5</div><small>إجابات صحيحة</small></div></div><p>كل متسابقة جاوبت عن 5 أسئلة بالتبادل. الإجابة الصحيحة بنقطة.</p><div class="game-actions" style="justify-content:center"><button onclick="startDuel()">مواجهة جديدة</button><button class="alt" onclick="startFullExam()">امتحان شامل</button></div></div>`;return;
+ }
+ let earned=score*10+(streak>=3?5:0);addPoints(earned);let pct=Math.round(score/activeQuiz.length*100),unanswered=Math.max(0,activeQuiz.length-answeredCount);if(activeRunType==='daily'&&activeDailyKey){let log=safeRead('hanan_daily_log',{});log[activeDailyKey]={score,total:activeQuiz.length,pct,earned,finishedAt:new Date().toISOString()};try{localStorage.setItem('hanan_daily_log',JSON.stringify(log))}catch(e){}activeRunType='normal';activeDailyKey='';renderDailyStatus();}
+ const wrongHtml=wrongAnswers.length?`<div style="text-align:right;margin-top:18px"><h3>📝 راجعي إجاباتك اللي محتاجة مراجعة</h3>${wrongAnswers.map((w,i)=>`<div class="result-wrong"><b>${i+1}. ${esc(w.q)}</b><p class="muted">المقرر: ${esc(w.course||'مراجعة عامة')}</p><p>إجابتك: <span style="color:#a34b3d">${esc(w.chosen)}</span></p><p>الإجابة الصحيحة: <b style="color:#176b48">${esc(w.correct)}</b></p><p>${esc(w.expl)}</p></div>`).join('')}</div>`:`<div class="game-intro">🌟 ممتاز! مفيش إجابات غلط في الجولة دي.</div>`;
+ $('game').innerHTML=`<div class="panel" style="text-align:center"><div class="big">${score} / ${activeQuiz.length}</div><h2>${pct>=80?'ممتازة! أداء قوي 👏':pct>=60?'شغل حلو، كملي مراجعة 💪':'المحاولة بداية التحسن 🌱'}</h2><p>النسبة: <b>${pct}%</b></p><p>الإجابات الصحيحة: ${score} • الإجابات الخاطئة: ${wrongAnswers.length} • لم تتم الإجابة: ${unanswered}</p><p>النقاط المكتسبة: <b>${earned}</b> نقطة</p><div class="game-actions" style="justify-content:center"><button onclick="startDaily()">تحدي جديد</button><button class="alt" onclick="startFullExam()">امتحان شامل</button><button class="alt" onclick="renderLeaders();$('game').scrollIntoView({behavior:'smooth'})">عرض المتصدرين</button></div>${wrongHtml}</div>`;
+ $('game').scrollIntoView({behavior:'smooth'});
+}
+function startMemory(){showPage('game');let pairs=[['تحليل المهام','تقسيم المهارة إلى خطوات صغيرة'],['التعليم الفردي','خطة تراعي احتياجات طفل بعينه'],['المنهج الطولي','متابعة نفس الأفراد عبر الزمن'],['المنهج المستعرض','مقارنة فئات مختلفة في وقت واحد'],['الاستفتاء','أسئلة مكتوبة يجيب عنها المفحوص'],['المقابلة','محادثة منظمة وجهًا لوجه'],['الإنتاج الفني','اختيار العمل الفني وتنفيذه'],['التقويم التكويني','تقويم أثناء التدريس لعلاج الضعف']];let cards=shuffle(pairs.flatMap(x=>[{v:x[0],pair:x[0]},{v:x[1],pair:x[0]}]));$('game').innerHTML=`<div class="panel"><h2>🧠 تحدي الذاكرة</h2><p class="game-intro">اختاري بطاقتين مرتبطتين: مصطلح وتعريفه. عند تكوين كل الأزواج هتحصلي على نقاط وتظهر نتيجة محاولاتك.</p><div class="grid memory-grid" id="memory">${cards.map((x,i)=>`<button class="quiz-option memory-card" data-pair="${esc(x.pair)}" data-v="${esc(x.v)}" onclick="flipCard(this)">بطاقة ${i+1} • ؟</button>`).join('')}</div><p id="memmsg" class="muted">الأزواج الصحيحة: 0 من ${pairs.length}</p></div>`;window._memory={pairs,first:null,locked:false,matched:0,tries:0}}
 
-    select, input, button {
-      font-family: inherit;
-      font-size: 0.95rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      outline: none;
-      transition: 0.18s ease;
-    }
-    select, input {
-      background: var(--surface-2);
-      color: var(--text);
-      width: 100%;
-    }
-    select:focus, input:focus {
-      border-color: var(--primary);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(27, 86, 207, 0.12);
-    }
+function flipCard(el){let m=window._memory;if(!m||m.locked||el.dataset.done||el===m.first)return;el.textContent=el.dataset.v;el.disabled=true;if(!m.first){m.first=el;return}m.tries++;let a=m.first,b=el;if(a.dataset.pair===b.dataset.pair){a.dataset.done=b.dataset.done='1';a.classList.add('correct');b.classList.add('correct');m.matched++;m.first=null;$('memmsg').textContent=`الأزواج الصحيحة: ${m.matched} من ${m.pairs.length}`;if(m.matched===m.pairs.length){$('memmsg').textContent=`ممتاز! خلصتي اللعبة في ${m.tries} محاولات.`;addPoints(30)}}else{m.locked=true;a.classList.add('wrong');b.classList.add('wrong');setTimeout(()=>{a.textContent='بطاقة • ؟';b.textContent='بطاقة • ؟';a.disabled=b.disabled=false;a.classList.remove('wrong');b.classList.remove('wrong');m.first=null;m.locked=false},850)}}
+function startDuel(){showPage('game');clearInterval(timer);isDuel=false;$('game').innerHTML=`<div class="panel"><h2>👭 تجهيز المواجهة الثنائية</h2><p class="game-intro">اكتبي اسم المتسابقة الأولى والثانية. كل واحدة هتجاوب عن 5 أسئلة بالتبادل، والإجابة الصحيحة بنقطة.</p><div class="grid"><div class="field"><label>اسم المتسابقة الأولى</label><input id="duelName1" value="حنان" maxlength="24"></div><div class="field"><label>اسم المتسابقة الثانية</label><input id="duelName2" placeholder="اسم الصديقة" maxlength="24"></div></div><button onclick="startDuelRound()">ابدئي المواجهة</button></div>`}
+function startDuelRound(){let a=$('duelName1')?.value.trim(),b=$('duelName2')?.value.trim();if(!a||!b||a.toLowerCase()===b.toLowerCase()){alert('اكتبي اسمين مختلفين علشان نعرف نحسب نتيجة كل متسابقة.');return}let pool=allQuestions();if(pool.length<10){alert('لا يوجد عدد كافٍ من الأسئلة لبدء المواجهة.');return}duelPlayers=[a,b];duelScores=[0,0];duelTurn=0;isDuel=true;let qs=shuffle(pool).slice(0,10);$('game').innerHTML='<div class="panel"><h2>👭 المواجهة الثنائية</h2><p class="game-intro">كل متسابقة هتجاوب عن 5 أسئلة بالتبادل. بعد ما تشوفي التصحيح اضغطي السؤال التالي لتبديل الدور.</p></div>';startQuiz(qs,'👭 مواجهة ثنائية • 10 أسئلة')}
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
 
-    .tab-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid transparent;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tab-btn:hover { border-color: var(--border); }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(27, 86, 207, 0.25);
-    }
+/* إدارة محتوى منصة حنان وتحدي اليوم — حفظ محلي على هذا الجهاز */
+let activeRunType='normal',activeDailyKey='',dailySettings={course:'all',count:10,message:'تحدي اليوم فرصة صغيرة لمراجعة اللي اتعلمتيه. ركزي واقرئي التفسير بعد كل إجابة.'};
+const CONTENT_STORAGE_KEY='hanan_content_edits_v3';
+function saveLocalContent(){
+ try{localStorage.setItem(CONTENT_STORAGE_KEY,JSON.stringify({courses:COURSES,tfBank}));if($('adminSaveStatus'))$('adminSaveStatus').textContent='✅ تم حفظ التعديلات على هذا الجهاز.';return true}
+ catch(e){if($('adminSaveStatus'))$('adminSaveStatus').textContent='تعذر الحفظ؛ قد تكون مساحة التخزين ممتلئة.';return false}
+}
+function loadLocalContent(){
+ const saved=safeRead(CONTENT_STORAGE_KEY,null);if(!saved)return;
+ try{
+  if(Array.isArray(saved.courses))saved.courses.forEach((c,i)=>{if(COURSES[i]){if(Array.isArray(c.summary))COURSES[i].summary=c.summary;if(Array.isArray(c.quiz))COURSES[i].quiz=c.quiz;if(Array.isArray(c.essay))COURSES[i].essay=c.essay}});
+  if(Array.isArray(saved.tfBank)){tfBank.splice(0,tfBank.length,...saved.tfBank)}
+ }catch(e){console.warn('تعذر تحميل التعديلات المحلية',e)}
+}
+function loadDailySettings(){dailySettings={...dailySettings,...safeRead('hanan_daily_settings',{})}}
+function dailyDateKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function dailyLogKey(){return `${dailyDateKey()}::${user?user.name:'زائرة'}`}
+function renderDailyStatus(){
+ const msg=$('dailyMessage'),status=$('dailyStatus'),btn=$('dailyStartBtn');
+ if(msg)msg.textContent=dailySettings.message||'جاوبي على أسئلة سريعة من المقررات واجمعي نقاطك.';
+ if(!status||!btn)return;
+ const rec=safeRead('hanan_daily_log',{})[dailyLogKey()];
+ if(rec){status.textContent=`✅ خلصتي تحدي النهارده: ${rec.score} من ${rec.total} (${rec.pct}%). نقاطك: ${rec.earned}.` ;btn.textContent='عرض نتيجة تحدي اليوم';}
+ else{status.textContent=`تحدي ${dailySettings.count||10} أسئلة — محاولة واحدة يوميًا لكل طالبة.`;btn.textContent='ابدئي التحدي';}
+}
+function seededShuffle(list,seedText){let a=list.slice(),seed=0;for(let i=0;i<seedText.length;i++)seed=(seed*31+seedText.charCodeAt(i))>>>0;for(let i=a.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;let j=seed%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function startDaily(){
+ showPage('game');if(!user){alert('سجلي الدخول الأول علشان تتحسب نتيجتك.');return}
+ const key=dailyLogKey(),old=safeRead('hanan_daily_log',{})[key];
+ if(old){$('game').innerHTML=`<div class="panel" style="text-align:center"><h2>🎯 تحدي اليوم مكتمل</h2><div class="big">${old.score} / ${old.total}</div><p>نتيجتك ${old.pct}% — حصلتي على ${old.earned} نقطة.</p><p class="game-intro">التحدي بيتجدد مع بداية يوم جديد. تقدري تراجعي أخطاءك من اختبارات المقررات.</p><button onclick="startFullExam()">ابدئي الامتحان الشامل</button></div>`;$('game').scrollIntoView({behavior:'smooth'});return}
+ let allPool=allQuestions(),pool=allPool;if(dailySettings.course!=='all'){const idx=Number(dailySettings.course);if(COURSES[idx]){const only=COURSES[idx].quiz.map(q=>norm(q,COURSES[idx].title));if(only.length)pool=only}}
+ const count=Math.max(5,Math.min(20,Number(dailySettings.count)||10));let ordered=seededShuffle(pool,dailyDateKey()+'|hanan|'+dailySettings.course);let qs=ordered.slice(0,count);if(qs.length<count){const used=new Set(qs.map(q=>q.q+'|'+q.course));const extra=seededShuffle(allPool.filter(q=>!used.has(q.q+'|'+q.course)),dailyDateKey()+'|hanan|extra').slice(0,count-qs.length);qs=qs.concat(extra)}
+ if(!qs.length){alert('لا توجد أسئلة متاحة لهذا التحدي.');return}
+ activeRunType='daily';activeDailyKey=key;startQuiz(qs,`🎯 تحدي اليوم • ${qs.length} أسئلة`,0);$('game').scrollIntoView({behavior:'smooth'});
+}
+function adminGuard(){if(!user||user.role!=='admin'){alert('التعديل متاح للأدمن فقط.');return false}return true}
+function adminCourseIndex(){return Math.max(0,Math.min(COURSES.length-1,Number($('adminCourseSelect')?.value)||0))}
+function renderAdminTools(){
+ if(!adminGuard())return;
+ const sel=$('adminCourseSelect'),daily=$('adminDailyCourse');if(!sel||!daily)return;
+ sel.innerHTML=COURSES.map((c,i)=>`<option value="${i}">${esc(c.title)}</option>`).join('');
+ daily.innerHTML='<option value="all">كل المقررات</option>'+COURSES.map((c,i)=>`<option value="${i}">${esc(c.title)}</option>`).join('');
+ loadDailySettings();$('adminDailyCourse').value=dailySettings.course??'all';$('adminDailyCount').value=String(dailySettings.count||10);$('adminDailyMessage').value=dailySettings.message||'';
+ renderAdminCourseParts();renderAdminTfList();
+}
+function renderAdminCourseParts(){
+ if(!adminGuard())return;const c=COURSES[adminCourseIndex()],chapter=$('adminChapterSelect');if(!chapter)return;
+ chapter.innerHTML=c.summary.map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join('');loadAdminSummary();renderAdminQuestionList();renderAdminEssayList();
+}
+function loadAdminSummary(){const c=COURSES[adminCourseIndex()],i=Number($('adminChapterSelect')?.value)||0;if(c?.summary[i])$('adminSummaryEdit').value=c.summary[i][1].join('\n')}
+function saveAdminSummary(){if(!adminGuard())return;const c=COURSES[adminCourseIndex()],i=Number($('adminChapterSelect').value),lines=$('adminSummaryEdit').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(!lines.length){alert('اكتبي نقطة واحدة على الأقل في الملخص.');return}c.summary[i][1]=lines;saveLocalContent();renderAdminCourseParts();render();$('adminSaveStatus').textContent='✅ تم حفظ الملخص وتحديث محتوى المقرر.'}
+function renderAdminQuestionList(){const c=COURSES[adminCourseIndex()],box=$('adminQuestionList');if(!box)return;box.innerHTML=c.quiz.map((q,i)=>`<div class="admin-entry"><b>${i+1}. ${esc(q[0])}</b><div class="game-actions"><button class="alt" onclick="editAdminQuestion(${i})">تعديل</button><button class="alt" onclick="deleteAdminQuestion(${i})">حذف</button></div></div>`).join('')||'<p class="muted">لا توجد أسئلة لهذا المقرر حتى الآن.</p>'}
+function newAdminQuestion(){if(!adminGuard())return;$('adminQuestionIndex').value='-1';$('adminQuestionFormTitle').textContent='إضافة سؤال اختيار من متعدد';['adminQText','adminQ0','adminQ1','adminQ2','adminQ3','adminQExpl'].forEach(id=>$(id).value='');$('adminQCorrect').value='0';$('adminQuestionForm').classList.remove('hidden')}
+function editAdminQuestion(i){if(!adminGuard())return;const q=COURSES[adminCourseIndex()].quiz[i];if(!q)return;$('adminQuestionIndex').value=String(i);$('adminQuestionFormTitle').textContent='تعديل السؤال';$('adminQText').value=q[0]||'';for(let n=0;n<4;n++)$('adminQ'+n).value=q[1]?.[n]||'';$('adminQCorrect').value=String(q[2]??0);$('adminQExpl').value=q[3]||'';$('adminQuestionForm').classList.remove('hidden')}
+function saveAdminQuestion(){if(!adminGuard())return;const textQ=$('adminQText').value.trim(),opts=[0,1,2,3].map(n=>$('adminQ'+n).value.trim()),correct=Number($('adminQCorrect').value),expl=$('adminQExpl').value.trim();if(!textQ||opts.some(x=>!x)){alert('اكتبي السؤال والاختيارات الأربعة.');return}const list=COURSES[adminCourseIndex()].quiz,idx=Number($('adminQuestionIndex').value),item=[textQ,opts,correct,expl];if(idx<0)list.push(item);else list[idx]=item;saveLocalContent();renderAdminQuestionList();render();$('adminQuestionForm').classList.add('hidden')}
+function deleteAdminQuestion(i){if(!adminGuard()||!confirm('متأكدة إنك عايزة تحذفي السؤال؟'))return;COURSES[adminCourseIndex()].quiz.splice(i,1);saveLocalContent();renderAdminQuestionList();render()}
+function cancelAdminQuestion(){$('adminQuestionForm').classList.add('hidden')}
+function renderAdminEssayList(){const list=COURSES[adminCourseIndex()].essay,box=$('adminEssayList');if(!box)return;box.innerHTML=list.map((q,i)=>`<div class="admin-entry"><b>${i+1}. ${esc(q[0])}</b><div class="game-actions"><button class="alt" onclick="editAdminEssay(${i})">تعديل</button><button class="alt" onclick="deleteAdminEssay(${i})">حذف</button></div></div>`).join('')||'<p class="muted">لا توجد أسئلة مقالية.</p>'}
+function newAdminEssay(){if(!adminGuard())return;$('adminEssayIndex').value='-1';$('adminEssayQ').value='';$('adminEssayA').value='';$('adminEssayForm').classList.remove('hidden')}
+function editAdminEssay(i){if(!adminGuard())return;let q=COURSES[adminCourseIndex()].essay[i];$('adminEssayIndex').value=i;$('adminEssayQ').value=q[0];$('adminEssayA').value=q[1];$('adminEssayForm').classList.remove('hidden')}
+function saveAdminEssay(){if(!adminGuard())return;let q=$('adminEssayQ').value.trim(),a=$('adminEssayA').value.trim();if(!q||!a){alert('اكتبي السؤال والإجابة النموذجية.');return}let list=COURSES[adminCourseIndex()].essay,i=Number($('adminEssayIndex').value);if(i<0)list.push([q,a]);else list[i]=[q,a];saveLocalContent();renderAdminEssayList();render();$('adminEssayForm').classList.add('hidden')}
+function deleteAdminEssay(i){if(!adminGuard()||!confirm('حذف السؤال المقالي؟'))return;COURSES[adminCourseIndex()].essay.splice(i,1);saveLocalContent();renderAdminEssayList();render()}
+function cancelAdminEssay(){$('adminEssayForm').classList.add('hidden')}
+function renderAdminTfList(){const box=$('adminTfList');if(!box)return;box.innerHTML=tfBank.map((q,i)=>`<div class="admin-entry"><b>${i+1}. ${esc(q[0])}</b><div class="muted">الإجابة: ${q[1]?'صح':'غلط'}</div><div class="game-actions"><button class="alt" onclick="editAdminTf(${i})">تعديل</button><button class="alt" onclick="deleteAdminTf(${i})">حذف</button></div></div>`).join('')||'<p class="muted">بنك الصح والغلط فارغ.</p>'}
+function newAdminTf(){if(!adminGuard())return;$('adminTfIndex').value='-1';$('adminTfText').value='';$('adminTfCorrect').value='true';$('adminTfExpl').value='';$('adminTfForm').classList.remove('hidden')}
+function editAdminTf(i){if(!adminGuard())return;let q=tfBank[i];$('adminTfIndex').value=i;$('adminTfText').value=q[0];$('adminTfCorrect').value=String(q[1]);$('adminTfExpl').value=q[2]||'';$('adminTfForm').classList.remove('hidden')}
+function saveAdminTf(){if(!adminGuard())return;let q=$('adminTfText').value.trim(),a=$('adminTfCorrect').value==='true',e=$('adminTfExpl').value.trim();if(!q||!e){alert('اكتبي العبارة وسبب الإجابة.');return}let i=Number($('adminTfIndex').value),item=[q,a,e];if(i<0)tfBank.push(item);else tfBank[i]=item;saveLocalContent();renderAdminTfList();$('adminTfForm').classList.add('hidden')}
+function deleteAdminTf(i){if(!adminGuard()||!confirm('حذف العبارة؟'))return;tfBank.splice(i,1);saveLocalContent();renderAdminTfList()}
+function cancelAdminTf(){$('adminTfForm').classList.add('hidden')}
+function saveDailySettings(){if(!adminGuard())return;dailySettings={course:$('adminDailyCourse').value,count:Math.max(5,Math.min(20,Number($('adminDailyCount').value)||10)),message:$('adminDailyMessage').value.trim()||'تحدي اليوم فرصة لمراجعة اللي اتعلمتيه.'};try{localStorage.setItem('hanan_daily_settings',JSON.stringify(dailySettings));$('adminSaveStatus').textContent='✅ تم حفظ إعدادات تحدي اليوم. هتظهر للطلاب في بداية التحدي القادم.';renderDailyStatus()}catch(e){$('adminSaveStatus').textContent='تعذر الحفظ على هذا الجهاز.'}}
+loadLocalContent();loadDailySettings();
 
-    .progress-wrap {
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .progress-bar {
-      flex: 1;
-      height: 8px;
-      background: #e5ecf7;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      transition: width 0.3s ease;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-top: 14px;
-      box-shadow: var(--shadow);
-    }
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
-      color: var(--primary-2);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .card h2::before {
-      content: "";
-      width: 5px;
-      height: 20px;
-      border-radius: 999px;
-      background: var(--primary);
-      display: inline-block;
-    }
-
-    ul { margin: 0; padding-right: 22px; }
-    li { margin-bottom: 8px; }
-
-    .q-item {
-      padding: 16px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-    .q-item:last-child { border-bottom: none; }
-
-    .options {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 9px;
-      margin-top: 10px;
-    }
-    .opt {
-      text-align: right;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .opt:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #edf3ff;
-    }
-    .opt.ok {
-      background: var(--accent-bg);
-      border-color: var(--accent);
-      color: #086349;
-    }
-    .opt.no {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-      color: #9b182c;
-    }
-
-    .note {
-      margin-top: 10px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: #f2f6fd;
-      border-right: 4px solid var(--primary);
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--primary-2); }
-
-    .btn-ghost {
-      background: #fff;
-      color: var(--text);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .essay-box {
-      display: none;
-      margin-top: 10px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--accent-bg);
-      border-right: 4px solid var(--accent);
-      color: #084f3b;
-      font-weight: 600;
-    }
-
-    .toolbar-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .score-badge {
-      background: var(--accent-bg);
-      color: #076148;
-      border: 1px solid #b5e7d6;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    .empty {
-      text-align: center;
-      padding: 28px 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    @media (max-width: 720px) {
-      .controls { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <header class="hero">
-    <h1>منصة حنان التعليمية</h1>
-    <p>مراجعات تفاعلية شاملة للملخصات والمقارنات والاختيار من متعدد والأسئلة المقالية</p>
-    <div class="stats" id="statsBar"></div>
-  </header>
-
-  <main class="wrap">
-    <section class="panel">
-      <div class="controls">
-        <select id="courseSelect" aria-label="اختر المادة"></select>
-        <input id="searchInput" type="search" placeholder="ابحثي داخل المادة (مثال: الطولي، الشفافية، الإثراء)..." />
-        <button class="btn-ghost" id="resetBtn" type="button">إعادة ضبط</button>
-      </div>
-
-      <div class="tabs" id="tabs">
-        <button class="tab-btn active" data-tab="summaries" type="button">الملخصات</button>
-        <button class="tab-btn" data-tab="reviews" type="button">المراجعات</button>
-        <button class="tab-btn" data-tab="mcq" type="button">اختيار من متعدد</button>
-        <button class="tab-btn" data-tab="essays" type="button">أسئلة مقالية</button>
-      </div>
-
-      <div class="progress-wrap">
-        <span id="progressText">التقدم: 0%</span>
-        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      </div>
-    </section>
-
-    <section id="content"></section>
-  </main>
-
-  <script>
-    const COURSE_BANK = {
-      "علم نفس الفئات الخاصة": {
-        summaries: [
-          {
-            title: "مفهوم التربية الخاصة والفئات الخاصة",
-            points: [
-              "برامج وخدمات منظمة ومعدلة لتلبية احتياجات ذوي الإعاقة أو الموهبة.",
-              "تتعدد مداخل التعريف: السيكومترية، الطبية، الاجتماعية، والتربوية.",
-              "الهدف الأساسي هو تنمية قدرات الطفل لأقصى حد ممكن وتحقيق دمجه."
-            ]
-          },
-          {
-            title: "الموهوبون والإعاقات العقلية والحسية واللغوية",
-            points: [
-              "رعاية الموهوبين تعتمد على الإسراع والإثراء والتجميع.",
-              "الإعاقة العقلية انخفاض ملحوظ في الأداء العقلي والسلوك التكيفي يظهر قبل سن 18.",
-              "الإعاقات السمعية والبصرية والاضطرابات اللغوية تتطلب وسائل تعويضية وتدخلاً مبكراً."
-            ]
-          }
-        ],
-        reviews: [
-          {
-            title: "مقارنات سريعة للامتحان",
-            points: [
-              "الإعاقة العقلية شاملة ومستمرة مقارنة بتأخر التحصيل المؤقت أو الظرفي.",
-              "الإثراء الأفقي يوسع الخبرات بنفس المستوى، والرأسي يعمّقها بمستوى أعلى.",
-              "التشخيص الدقيق يعتمد على فريق متعدد التخصصات وليس اختباراً واحداً."
-            ]
-          }
-        ],
-        mcq: [
-          {
-            q: "أي مما يلي يُعد من أبرز أساليب رعاية الموهوبين؟",
-            options: ["الإسراع والإثراء", "العزل التام فقط", "تقليل الأنشطة", "إلغاء التقويم"],
-            correct: 0,
-            note: "الإسراع والإثراء والتجميع من الأساليب الأساسية لرعاية الموهوبين."
-          },
-          {
-            q: "يُشترط في تشخيص الإعاقة العقلية ظهورها قبل سن:",
-            options: ["6 سنوات", "12 سنة", "18 سنة", "25 سنة"],
-            correct: 2,
-            note: "المعيار العمري المعتمد في تعريفات الإعاقة العقلية هو ظهورها قبل سن 18."
-          },
-          {
-            q: "تُصنف الإعاقة العقلية البسيطة غالباً في نطاق ذكاء يقارب:",
-            options: ["أقل من 20", "55 إلى 70 تقريباً", "90 إلى 110", "فوق 130"],
-            correct: 1,
-            note: "الفئة القابلة للتعلم تقع غالباً في هذا النطاق مع مراعاة السلوك التكيفي."
-          }
-        ],
-        essays: [
-          {
-            q: "وضّحي مفهوم التربية الخاصة وأهم أهدافها.",
-            a: "منظومة خدمات وبرامج فردية لذوي الإعاقة أو الموهبة تهدف لأقصى نمو ممكن والدمج الفعّال."
-          },
-          {
-            q: "قارني باختصار بين الإثراء والإسراع.",
-            a: "الإثراء يعمّق ويوسّع المنهج والخبرات، بينما الإسراع يتيح التقدم السريع في المحتوى أو المراحل الدراسية."
-          }
-        ]
-      },
-      "بحث نفسي لتعليم الأطفال": {
-        summaries: [
-          {
-            title: "البحث العلمي والتفكير العلمي",
-            points: [
-              "استخدام الأساليب العلمية للوصول إلى حقائق جديدة والتحقق منها.",
-              "خطوات التفكير العلمي تبدأ بالشعور بالمشكلة وتنتهي بتعميم النتائج في حدود الأدلة."
-            ]
-          },
-          {
-            title: "أنواع البحوث والمناهج النمائية والأدوات",
-            points: [
-              "أنواع البحوث: وصفية، تاريخية، وتجريبية.",
-              "الطولي يتابع نفس العينة عبر الزمن (الاتجاه، العصبة، الجزء)، والمستعرض يقارن فئات عمرية في وقت واحد.",
-              "من الأدوات: الاستفتاء (مقيد، مفتوح، مقيد مفتوح) والمقابلة (تشخيصية، مسحية، علاجية)."
-            ]
-          }
-        ],
-        reviews: [
-          {
-            title: "فروق جوهرية",
-            points: [
-              "الفرض يحتاج لإثبات وتحقق، بينما الافتراض يُقبل ضمنياً في الخطة.",
-              "المنهج الطولي أدق فردياً لكنه أكثر عرضة للفقد التتابعي والتكلفة.",
-              "دراسة الحالة أشمل من تاريخ الحالة لأنها تجمع المنحى الطولي والرجعي ووصف الواقع."
-            ]
-          }
-        ],
-        mcq: [
-          {
-            q: "أي تصميم طولي يتابع نفس العينة الثابتة عبر فترات زمنية؟",
-            options: ["دراسة الاتجاه", "دراسة العصبة", "دراسة الجزء", "البحث التاريخي"],
-            correct: 2,
-            note: "دراسة الجزء (Panel) تتبع نفس الأفراد لرصد التغيرات الفردية."
-          },
-          {
-            q: "الاستفتاء الذي يجمع بين اختيار بديل وتعليل حر هو:",
-            options: ["المقيد", "المفتوح", "المقيد المفتوح", "الملاحظة"],
-            correct: 2,
-            note: "الاستفتاء المقيد المفتوح يتيح الاختيار ثم كتابة الأسباب."
-          },
-          {
-            q: "تتميز البحوث التجريبية عن غيرها أساساً بـ:",
-            options: ["الاعتماد على الوثائق", "ضبط المتغيرات والتحكم فيها", "الوصف فقط", "غياب الفروض"],
-            correct: 1,
-            note: "الضبط المقصود للمتغيرات هو السمة الأساسية للبحث التجريبي."
-          }
-        ],
-        essays: [
-          {
-            q: "لماذا تتفوق المقابلة على الاستفتاء في بعض المواقف؟",
-            a: "لأنها تشمل غير القادرين على القراءة، وتقلل الأسئلة المهملة، وتوضح الغموض."
-          },
-          {
-            q: "وضّحي الفرق بين المنهج الطولي والمستعرض.",
-            a: "الطولي يتتبع نفس الأفراد لسنوات ويوضح الطفرات الفردية، بينما المستعرض أسرع وأقل تكلفة ويقارن أعماراً مختلفة في وقت واحد."
-          }
-        ]
-      },
-      "مهارات التعبير الفني للطفل": {
-        summaries: [
-          {
-            title: "التعبير الفني وخصائص فن الطفل",
-            points: [
-              "لغة أولى للتواصل والانفعال ولها دوافع مثل اللعب والتنفيس والتجريب.",
-              "من الخصائص: التكرار، الشفافية، التسطيح، الجمع بين الأزمنة والأماكن، والمبالغة في الأحجام."
-            ]
-          },
-          {
-            title: "مراحل التطور والمعايير والسلامة",
-            points: [
-              "المراحل: الشخبطة (3–4)، ما قبل التخطيط (4–7)، والتخطيط (6–9).",
-              "معايير تينيسي (الإبداع، الإنتاج، الاستجابة، التواصل) وفيرجينيا مع حظر المواد السامة حتى سن 12."
-            ]
-          }
-        ],
-        reviews: [
-          {
-            title: "نقاط امتحان مهمة",
-            points: [
-              "مؤشرات القلق في رسم الشخص تشمل حذف الأذرع أو الجذع أو الفم أو تبعثر الأجزاء.",
-              "تُستخدم الرسوم في التشخيص والنضج العقلي والتوافق الانفعالي."
-            ]
-          }
-        ],
-        mcq: [
-          {
-            q: "رسم الأسماك داخل البحر رغم عدم رؤيتها ظاهرياً يمثل:",
-            options: ["التكرار", "التسطيح", "الشفافية", "المبالغة"],
-            correct: 2,
-            note: "الشفافية هي إظهار ما لا يُرى بالعين المجردة."
-          },
-          {
-            q: "يُحظر استخدام المواد الفنية السامة للأطفال حتى سن:",
-            options: ["6 سنوات", "8 سنوات", "12 عاماً", "15 عاماً"],
-            correct: 2,
-            note: "تؤكد معايير السلامة على حظر المواد السامة حتى سن 12 عاماً."
-          },
-          {
-            q: "التنفيس (Catharsis) في التعبير الفني يعني:",
-            options: ["حفظ الألوان", "تفريغ الانفعالات وتخفيف الكبت", "الالتزام بالمنظور", "نسخ صور الكبار"],
-            correct: 1,
-            note: "يعمل التعبير الفني كعملية تعويضية لتفريغ التوتر."
-          }
-        ],
-        essays: [
-          {
-            q: "وضّحي الفرق بين الملاحظة الطبيعية والتجريبية والعرضية.",
-            a: "الطبيعية دون علم الأطفال، والتجريبية في موقف مضبوط، والعرضية عابرة غير علمية."
-          },
-          {
-            q: "كيف تعكس رسوم الأطفال التوافق الانفعالي؟",
-            a: "تظهر عبر النسب، وحذف عناصر أساسية كالأذرع أو الجذع، أو مكان الشكل وحجمه في الصفحة."
-          }
-        ]
-      }
-    };
-
-    const courseSelect = document.getElementById("courseSelect");
-    const searchInput = document.getElementById("searchInput");
-    const contentEl = document.getElementById("content");
-    const statsBar = document.getElementById("statsBar");
-    const progressText = document.getElementById("progressText");
-    const progressFill = document.getElementById("progressFill");
-    const tabBtns = [...document.querySelectorAll(".tab-btn")];
-
-    let state = {
-      course: localStorage.getItem("hanan_course") || Object.keys(COURSE_BANK)[0],
-      tab: localStorage.getItem("hanan_tab") || "summaries",
-      query: "",
-      answers: {},
-      essaysOpen: {}
-    };
-
-    if (!COURSE_BANK[state.course]) state.course = Object.keys(COURSE_BANK)[0];
-
-    Object.keys(COURSE_BANK).forEach((name) => {
-      const opt = document.createElement("option");
-      opt.value = name;
-      opt.textContent = name;
-      courseSelect.appendChild(opt);
-    });
-    courseSelect.value = state.course;
-
-    function syncTabs() {
-      tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === state.tab));
-    }
-
-    function matchQuery(text) {
-      const q = state.query.trim().toLowerCase();
-      return !q || text.toLowerCase().includes(q);
-    }
-
-    function updateStatsAndProgress() {
-      const course = COURSE_BANK[state.course];
-      const totalMcq = course.mcq.length;
-      const courseAnswers = state.answers[state.course] || {};
-      const answeredCount = Object.keys(courseAnswers).length;
-      const correctCount = Object.entries(courseAnswers).filter(
-        ([idx, opt]) => course.mcq[Number(idx)]?.correct === opt
-      ).length;
-
-      statsBar.innerHTML = `
-        <span class="stat-pill">المواد: ${Object.keys(COURSE_BANK).length}</span>
-        <span class="stat-pill">الملخصات: ${course.summaries.length}</span>
-        <span class="stat-pill">اختيار من متعدد: ${totalMcq}</span>
-        <span class="stat-pill">مقالي: ${course.essays.length}</span>
-      `;
-
-      const pct = totalMcq ? Math.round((answeredCount / totalMcq) * 100) : 0;
-      progressText.textContent = `إنجاز الاختبار: ${pct}% (${correctCount}/${totalMcq} صحيح)`;
-      progressFill.style.width = `${pct}%`;
-    }
-
-    function render() {
-      localStorage.setItem("hanan_course", state.course);
-      localStorage.setItem("hanan_tab", state.tab);
-      syncTabs();
-      updateStatsAndProgress();
-
-      const course = COURSE_BANK[state.course];
-      contentEl.innerHTML = "";
-
-      if (state.tab === "summaries" || state.tab === "reviews") {
-        const list = course[state.tab].filter((sec) =>
-          matchQuery(sec.title + " " + sec.points.join(" "))
-        );
-        if (!list.length) {
-          contentEl.innerHTML = `<div class="card empty">لا توجد نتائج مطابقة لبحثك.</div>`;
-          return;
-        }
-        list.forEach((sec) => {
-          const card = document.createElement("article");
-          card.className = "card";
-          card.innerHTML = `<h2>${sec.title}</h2><ul>${sec.points.map((p) => `<li>${p}</li>`).join("")}</ul>`;
-          contentEl.appendChild(card);
-        });
-        return;
-      }
-
-      if (state.tab === "mcq") {
-        const courseAnswers = state.answers[state.course] || {};
-        const score = Object.entries(courseAnswers).filter(
-          ([idx, opt]) => course.mcq[Number(idx)]?.correct === opt
-        ).length;
-
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="toolbar-row">
-            <h2 style="margin:0">أسئلة الاختيار من متعدد</h2>
-            <span class="score-badge">النتيجة: ${score} / ${course.mcq.length}</span>
-          </div>
-        `;
-
-        const filtered = course.mcq
-          .map((item, idx) => ({ item, idx }))
-          .filter(({ item }) => matchQuery(item.q + " " + item.options.join(" ")));
-
-        if (!filtered.length) {
-          card.innerHTML += `<div class="empty">لا توجد أسئلة مطابقة لبحثك.</div>`;
-          contentEl.appendChild(card);
-          return;
-        }
-
-        filtered.forEach(({ item, idx }) => {
-          const qDiv = document.createElement("div");
-          qDiv.className = "q-item";
-          const chosen = courseAnswers[idx];
-
-          qDiv.innerHTML = `<div><strong>${idx + 1}. ${item.q}</strong></div>`;
-          const optsDiv = document.createElement("div");
-          optsDiv.className = "options";
-
-          item.options.forEach((optText, oIdx) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "opt";
-            btn.textContent = optText;
-
-            if (chosen !== undefined) {
-              btn.disabled = true;
-              if (oIdx === item.correct) btn.classList.add("ok");
-              else if (oIdx === chosen) btn.classList.add("no");
-            }
-
-            btn.onclick = () => {
-              state.answers[state.course] = { ...courseAnswers, [idx]: oIdx };
-              render();
-            };
-            optsDiv.appendChild(btn);
-          });
-
-          qDiv.appendChild(optsDiv);
-          if (chosen !== undefined) {
-            const note = document.createElement("div");
-            note.className = "note";
-            note.textContent = item.note;
-            qDiv.appendChild(note);
-          }
-          card.appendChild(qDiv);
-        });
-
-        contentEl.appendChild(card);
-        return;
-      }
-
-      if (state.tab === "essays") {
-        const openMap = state.essaysOpen[state.course] || {};
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="toolbar-row">
-            <h2 style="margin:0">الأسئلة المقالية</h2>
-            <button class="btn-ghost" id="toggleAllEssays" type="button">إظهار/إخفاء الكل</button>
-          </div>
-        `;
-
-        const filtered = course.essays
-          .map((item, idx) => ({ item, idx }))
-          .filter(({ item }) => matchQuery(item.q + " " + item.a));
-
-        if (!filtered.length) {
-          card.innerHTML += `<div class="empty">لا توجد أسئلة مقالية مطابقة.</div>`;
-          contentEl.appendChild(card);
-          return;
-        }
-
-        filtered.forEach(({ item, idx }) => {
-          const isOpen = Boolean(openMap[idx]);
-          const qDiv = document.createElement("div");
-          qDiv.className = "q-item";
-          qDiv.innerHTML = `
-            <div><strong>${idx + 1}. ${item.q}</strong></div>
-            <button class="btn-primary" style="margin-top:10px" type="button">
-              ${isOpen ? "إخفاء الإجابة" : "إظهار الإجابة النموذجية"}
-            </button>
-            <div class="essay-box" style="display:${isOpen ? "block" : "none"}">${item.a}</div>
-          `;
-          qDiv.querySelector("button").onclick = () => {
-            state.essaysOpen[state.course] = { ...openMap, [idx]: !isOpen };
-            render();
-          };
-          card.appendChild(qDiv);
-        });
-
-        contentEl.appendChild(card);
-        document.getElementById("toggleAllEssays").onclick = () => {
-          const allShown = course.essays.every((_, i) => openMap[i]);
-          const next = {};
-          course.essays.forEach((_, i) => { next[i] = !allShown; });
-          state.essaysOpen[state.course] = next;
-          render();
-        };
-      }
-    }
-
-    courseSelect.onchange = (e) => { state.course = e.target.value; render(); };
-    searchInput.oninput = (e) => { state.query = e.target.value; render(); };
-    tabBtns.forEach((btn) => {
-      btn.onclick = () => { state.tab = btn.dataset.tab; render(); };
-    });
-    document.getElementById("resetBtn").onclick = () => {
-      state.query = "";
-      searchInput.value = "";
-      state.answers[state.course] = {};
-      state.essaysOpen[state.course] = {};
-      render();
-    };
-
-    render();
-  </script>
-</body>
-</html>
+</script></body></html>
