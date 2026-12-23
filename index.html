@@ -3,23 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة حنان لمراجعات KG4 — مراجعات وامتحانات تفاعلية</title>
+  <title>منصة حنان KG4 — دخول الطلاب والأدمن</title>
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f3f6fb;
       --card: #ffffff;
       --text: #162033;
       --muted: #5c6b84;
       --primary: #1d5fd6;
-      --primary-dark: #1547a3;
+      --primary-dark: #14439c;
       --accent: #0f9d76;
       --danger: #d63649;
-      --warning: #c97a00;
       --border: #dce4f0;
       --radius: 14px;
-      --shadow: 0 8px 24px rgba(22, 32, 51, 0.06);
+      --shadow: 0 8px 24px rgba(22, 32, 51, 0.07);
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -28,718 +26,546 @@
       color: var(--text);
       line-height: 1.7;
     }
+    .hidden { display: none !important; }
 
-    header {
-      background: linear-gradient(135deg, #123b8a, #1d5fd6);
-      color: #fff;
-      padding: 22px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 4px 16px rgba(18, 59, 138, 0.22);
-    }
-
-    .header-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand h1 { margin: 0; font-size: 1.35rem; }
-    .brand p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.9; }
-
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tab-btn {
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      padding: 9px 15px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-
-    .tab-btn.active, .tab-btn:hover {
-      background: #fff;
-      color: var(--primary-dark);
-    }
-
-    main {
-      max-width: 1180px;
-      margin: 24px auto 60px;
-      padding: 0 16px;
-    }
-
-    .toolbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
+    /* شاشة الدخول */
+    .auth-wrap {
+      min-height: 100vh;
       display: grid;
-      grid-template-columns: 240px 1fr auto;
-      gap: 12px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      place-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #102f6b, #1d5fd6);
     }
-
-    select, input, textarea {
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+    .auth-card h1 { margin: 0 0 6px; font-size: 1.4rem; color: var(--primary-dark); }
+    .auth-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+    .role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .role-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f5f8fc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .role-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 5px; }
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-family: inherit;
       font-size: 0.95rem;
-      color: var(--text);
       background: #fff;
     }
 
-    .stats-bar {
+    /* الهيدر */
+    header {
+      background: linear-gradient(135deg, #102f6b, #1d5fd6);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
-      font-size: 0.9rem;
-      color: var(--muted);
+      justify-content: space-between;
     }
-
-    .pill {
-      background: #eef4ff;
-      color: var(--primary-dark);
-      padding: 4px 10px;
+    .user-chip {
+      background: rgba(255,255,255,0.16);
+      padding: 6px 12px;
       border-radius: 999px;
+      font-size: 0.88rem;
       font-weight: 700;
     }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 16px;
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
     }
+    .tab-btn.active, .tab-btn:hover { background: #fff; color: var(--primary-dark); }
 
+    main { max-width: 1180px; margin: 22px auto 60px; padding: 0 16px; }
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 280px 1fr auto;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
       box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
-
     .badge {
       display: inline-block;
-      width: fit-content;
       background: #e8f0fe;
       color: var(--primary-dark);
       font-size: 0.8rem;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
+      margin-bottom: 8px;
     }
-
-    .card h3 { margin: 0; font-size: 1.08rem; }
-    .card ul { margin: 0; padding-right: 18px; color: #2b374d; }
-
-    .question-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .options {
-      display: grid;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .opt-btn {
-      text-align: right;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #f9fbff;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.95rem;
-      transition: 0.15s;
-    }
-
-    .opt-btn:hover { border-color: var(--primary); }
-    .opt-btn.correct { background: #e6f7f1; border-color: var(--accent); color: #095c45; font-weight: 700; }
-    .opt-btn.wrong { background: #fdecec; border-color: var(--danger); color: #8f1d2c; }
-
-    .feedback {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      background: #f3f6fb;
-      border-right: 4px solid var(--primary);
-    }
-
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       cursor: pointer;
       font-weight: 700;
       font-family: inherit;
     }
-
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--accent); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-ghost { background: #eef2f7; color: var(--text); }
 
-    .admin-panel {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .essay-box details {
-      background: #f7f9fc;
-      border: 1px dashed var(--border);
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      padding: 10px 13px;
+      margin-top: 7px;
       border-radius: 10px;
-      padding: 10px 14px;
-      margin-top: 8px;
+      border: 1px solid var(--border);
+      background: #f8faff;
+      cursor: pointer;
+      font-family: inherit;
     }
+    .opt-btn.correct { background: #e6f7f1; border-color: var(--accent); color: #095c45; font-weight: 700; }
+    .opt-btn.wrong { background: #fdecec; border-color: var(--danger); color: #8f1d2c; }
+    .note { margin-top: 9px; padding: 9px 12px; border-radius: 9px; background: #f3f6fb; border-right: 4px solid var(--primary); font-size: 0.9rem; }
+    details { margin-top: 10px; background: #f7f9fc; padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--border); }
+    summary { cursor: pointer; font-weight: 700; color: var(--primary-dark); }
+    .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .err { color: var(--danger); font-size: 0.88rem; margin-top: 8px; font-weight: 700; }
 
-    .essay-box summary { cursor: pointer; font-weight: 700; color: var(--primary-dark); }
-
-    .hidden { display: none; }
-
-    @media (max-width: 780px) {
-      .toolbar { grid-template-columns: 1fr; }
-      .admin-panel { grid-template-columns: 1fr; }
+    @media (max-width: 800px) {
+      .toolbar, .admin-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>منصة حنان لمراجعات KG4</h1>
-        <p>ملخصات المقررات • بنوك الأسئلة الموضوعية والمقالية • وضع أدمن محلي</p>
+  <!-- شاشة الدخول -->
+  <section id="authScreen" class="auth-wrap">
+    <div class="auth-card">
+      <h1>منصة حنان — KG4</h1>
+      <p>اختر نوع الدخول للوصول إلى الملخصات والمراجعات والأسئلة والمقالي.</p>
+
+      <div class="role-switch">
+        <button type="button" class="role-btn active" id="roleStudentBtn">دخول طالب</button>
+        <button type="button" class="role-btn" id="roleAdminBtn">دخول أدمن</button>
       </div>
-      <nav class="nav-tabs">
-        <button class="tab-btn active" data-tab="reviews">المراجعات والملخصات</button>
-        <button class="tab-btn" data-tab="quiz">الامتحان التفاعلي</button>
-        <button class="tab-btn" data-tab="essays">الأسئلة المقالية</button>
-        <button class="tab-btn" data-tab="admin">الأدمن</button>
-      </nav>
+
+      <form id="loginForm">
+        <div id="studentFields" class="field">
+          <label for="studentName">اسم الطالب</label>
+          <input id="studentName" type="text" placeholder="مثال: حنان سليمان" />
+        </div>
+
+        <div id="adminFields" class="field hidden">
+          <label for="adminPass">باسورد الأدمن</label>
+          <input id="adminPass" type="password" placeholder="أدخل كلمة المرور" />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">دخول</button>
+        <div id="authError" class="err"></div>
+      </form>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section class="toolbar">
-      <select id="courseFilter">
-        <option value="all">كل المقررات</option>
-      </select>
-      <input id="searchInput" type="search" placeholder="ابحث في المراجعات أو الأسئلة..." />
-      <div class="stats-bar" id="statsBar"></div>
-    </section>
-
-    <!-- تبويب المراجعات -->
-    <section id="tab-reviews">
-      <div class="grid" id="reviewsGrid"></div>
-    </section>
-
-    <!-- تبويب الامتحان التفاعلي -->
-    <section id="tab-quiz" class="hidden">
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center;">
-        <button class="btn btn-primary" id="shuffleQuizBtn">خلط الأسئلة</button>
-        <button class="btn btn-ghost" id="resetQuizBtn">إعادة ضبط الإجابات</button>
-        <span class="pill" id="scoreBadge">النتيجة: 0 / 0</span>
+  <!-- المنصة بعد الدخول -->
+  <div id="appScreen" class="hidden">
+    <header>
+      <div class="header-inner">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <strong>منصة حنان KG4</strong>
+          <span class="user-chip" id="userBadge"></span>
+        </div>
+        <nav class="nav-tabs">
+          <button class="tab-btn active" data-tab="summaries">الملخصات</button>
+          <button class="tab-btn" data-tab="reviews">المراجعات</button>
+          <button class="tab-btn" data-tab="mcq">الأسئلة</button>
+          <button class="tab-btn" data-tab="essays">المقالي</button>
+          <button class="tab-btn hidden" id="adminTabBtn" data-tab="admin">الأدمن</button>
+          <button class="btn btn-ghost" id="logoutBtn" style="padding:7px 12px;">خروج</button>
+        </nav>
       </div>
-      <div id="quizContainer"></div>
-    </section>
+    </header>
 
-    <!-- تبويب الأسئلة المقالية -->
-    <section id="tab-essays" class="hidden">
-      <div class="grid essay-box" id="essaysGrid"></div>
-    </section>
+    <main>
+      <section class="toolbar">
+        <select id="courseSelect"></select>
+        <input id="searchBox" type="search" placeholder="ابحث داخل المادة المختارة أو كل المواد..." />
+        <div style="display:flex;align-items:center;gap:8px;font-weight:700;color:var(--primary-dark);" id="scoreBox"></div>
+      </section>
 
-    <!-- تبويب الأدمن -->
-    <section id="tab-admin" class="hidden">
-      <div class="admin-panel">
-        <div class="card">
-          <h3>إضافة ملخص / مراجعة جديدة</h3>
-          <select id="revCourse"></select>
-          <input id="revTitle" placeholder="عنوان الملخص" />
-          <textarea id="revPoints" rows="5" placeholder="اكتب كل نقطة في سطر مستقل..."></textarea>
-          <button class="btn btn-success" id="addReviewBtn">حفظ الملخص</button>
+      <section id="tab-summaries"><div class="grid" id="summariesGrid"></div></section>
+      <section id="tab-reviews" class="hidden"><div class="grid" id="reviewsGrid"></div></section>
+      <section id="tab-mcq" class="hidden"><div id="mcqList"></div></section>
+      <section id="tab-essays" class="hidden"><div class="grid" id="essaysGrid"></div></section>
+
+      <section id="tab-admin" class="hidden">
+        <div class="admin-grid">
+          <div class="card">
+            <h3>إضافة عنصر لمادة</h3>
+            <select id="admCourse" style="margin-bottom:8px;"></select>
+            <select id="admType" style="margin-bottom:8px;">
+              <option value="summaries">ملخص</option>
+              <option value="reviews">مراجعة</option>
+              <option value="essays">سؤال مقالي</option>
+            </select>
+            <input id="admTitle" placeholder="العنوان أو نص السؤال المقالي" style="margin-bottom:8px;" />
+            <textarea id="admBody" rows="4" placeholder="النقاط (كل سطر نقطة) أو الإجابة النموذجية" style="margin-bottom:8px;"></textarea>
+            <button class="btn btn-success" id="saveAdminItemBtn">حفظ في المنصة</button>
+          </div>
+
+          <div class="card">
+            <h3>إضافة سؤال اختيار من متعدد</h3>
+            <select id="mcqCourse" style="margin-bottom:8px;"></select>
+            <input id="mcqQ" placeholder="نص السؤال" style="margin-bottom:8px;" />
+            <input id="mcqO0" placeholder="الاختيار 1" style="margin-bottom:6px;" />
+            <input id="mcqO1" placeholder="الاختيار 2" style="margin-bottom:6px;" />
+            <input id="mcqO2" placeholder="الاختيار 3" style="margin-bottom:6px;" />
+            <input id="mcqO3" placeholder="الاختيار 4" style="margin-bottom:6px;" />
+            <select id="mcqCorrect" style="margin-bottom:8px;">
+              <option value="0">الصحيح: 1</option>
+              <option value="1">الصحيح: 2</option>
+              <option value="2">الصحيح: 3</option>
+              <option value="3">الصحيح: 4</option>
+            </select>
+            <input id="mcqNote" placeholder="شرح مختصر" style="margin-bottom:8px;" />
+            <button class="btn btn-primary" id="saveMcqBtn">حفظ السؤال</button>
+          </div>
         </div>
 
-        <div class="card">
-          <h3>إضافة سؤال اختيار من متعدد</h3>
-          <select id="qCourse"></select>
-          <textarea id="qText" rows="2" placeholder="نص السؤال..."></textarea>
-          <input id="qOpt0" placeholder="الاختيار الأول" />
-          <input id="qOpt1" placeholder="الاختيار الثاني" />
-          <input id="qOpt2" placeholder="الاختيار الثالث" />
-          <input id="qOpt3" placeholder="الاختيار الرابع" />
-          <select id="qCorrect">
-            <option value="0">الإجابة الصحيحة: الأول</option>
-            <option value="1">الإجابة الصحيحة: الثاني</option>
-            <option value="2">الإجابة الصحيحة: الثالث</option>
-            <option value="3">الإجابة الصحيحة: الرابع</option>
-          </select>
-          <input id="qNote" placeholder="شرح مختصر / مرجع الإجابة" />
-          <button class="btn btn-primary" id="addQuestionBtn">حفظ السؤال</button>
+        <div class="card" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-ghost" id="exportJsonBtn">تصدير JSON</button>
+          <button class="btn btn-danger" id="resetDataBtn">استعادة الافتراضي</button>
         </div>
-      </div>
-
-      <div class="card" style="margin-top:18px;">
-        <h3>إدارة البيانات والنسخ الاحتياطي</h3>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button class="btn btn-ghost" id="exportBtn">تصدير JSON</button>
-          <label class="btn btn-ghost" style="cursor:pointer;">
-            استيراد JSON
-            <input type="file" id="importFile" accept=".json" class="hidden" />
-          </label>
-          <button class="btn btn-danger" id="restoreDefaultBtn">استعادة البيانات الافتراضية</button>
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <script>
-    const COURSES = [
-      "مهارات التعبير الفني للطفل",
-      "التعبير الحركي للطفل",
-      "علم نفس الفئات الخاصة",
-      "معلمة مرحلة الطفولة المبكرة",
-      "طرق تعليم الفئات الخاصة",
-      "بحث نفسي لتعليم الأطفال",
-      "التدريب الميداني (3)"
-    ];
+    // غيّري باسورد الأدمن هنا لو حابة
+    const ADMIN_PASS = "hanan2026";
+    const STORAGE_KEY = "hanan_kg4_bank_v2";
 
-    const DEFAULT_DATA = {
-      reviews: [
-        {
-          id: "r1",
-          course: "مهارات التعبير الفني للطفل",
-          title: "معايير الفنون البصرية (تينيسي - فيرجينيا - نيوجيرسي)",
-          points: [
-            "تينيسي (4 مجالات): الإبداع، الإنتاج، الاستجابة، التواصل.",
-            "فيرجينيا (4 مجالات): التواصل المرئي والإنتاج، تاريخ الفن والسياق الثقافي، التحليل والتقييم والنقد، الجماليات.",
-            "نيوجيرسي: معيار تعبير الأطفال عن أنفسهم وتقدير الفنون البصرية وله 7 مؤشرات.",
-            "الأمن والسلامة: حظر المواد السامة حتى سن 12 عامًا، وتوفير معرض فن طوال العام."
-          ]
-        },
-        {
-          id: "r2",
-          course: "مهارات التعبير الفني للطفل",
-          title: "خصائص ودلالات رسوم الأطفال",
-          points: [
-            "الشفافية: رسم المدركات غير المرئية مثل الأسماك داخل البحر.",
-            "المبالغة في الأحجام: تعكس الانفعالات أو الهيمنة والسيطرة.",
-            "الأشكال الصغيرة جدًا في الحافة السفلية: مؤشر على النقص وعدم الأمن."
-          ]
-        },
-        {
-          id: "r3",
-          course: "التعبير الحركي للطفل",
-          title: "الأسس والحركات ومراحل التعلم الحركي",
-          points: [
-            "أسس التعبير الحركي: المكان، الزمن، الثقل، الاتجاه.",
-            "مراحل التعلم الحركي: التوافق الأولي، التوافق الجيد، التثبيت والإتقان.",
-            "أنماط وضع الجسم: الامتداد، التقلص، الانسحاب، الاقتراب."
-          ]
-        },
-        {
-          id: "r4",
-          course: "علم نفس الفئات الخاصة",
-          title: "الإعاقة السمعية والعقلية والموهبة",
-          points: [
-            "الفقد السمعي البسيط: 20–40 وحدة؛ والشديد: 70–90 وحدة.",
-            "الإعاقة العقلية البسيطة (القابلون للتعلم): 55–70؛ والمتوسطة: 40–55.",
-            "الموهبة: حد فاصل شائع للذكاء 140؛ أساليب الرعاية: الإسراع، الإثراء (أفقي/رأسي)، التجميع."
-          ]
-        },
-        {
-          id: "r5",
-          course: "طرق تعليم الفئات الخاصة",
-          title: "نموذج ويهمان والأساليب والاستراتيجيات",
-          points: [
-            "خطوات ويهمان (5): السلوك المدخلي، قياس الأداء الحالي، الخطة التربوية الفردية، الخطة التعليمية الفردية، التقويم النهائي.",
-            "تحليل المهام: الأمثل لتعليم المهارات الحياتية والرعاية الذاتية.",
-            "التدريس التشخيصي العلاجي: تشخيص أخطاء التعلم ثم تقديم وصفات علاجية تصحيحية."
-          ]
-        },
-        {
-          id: "r6",
-          course: "معلمة مرحلة الطفولة المبكرة",
-          title: "نظم الإعداد والكفايات والاستراتيجيات",
-          points: [
-            "نظما الإعداد في مصر: النظام التتابعي والنظام التكاملي.",
-            "جوانب الإعداد: الأكاديمي، الثقافي، المهني، والتدريب الميداني.",
-            "استراتيجيات معالجة المعلومات: بناء المعنى، الترميز، المزاوجة (المقابلة)."
-          ]
-        },
-        {
-          id: "r7",
-          course: "بحث نفسي لتعليم الأطفال",
-          title: "المناهج والأدوات وصياغة البحث",
-          points: [
-            "تصميمات الطولي: الاتجاه (Trend)، العصبة (Cohort)، الجزء (Panel).",
-            "قواعد الاستفتاء: الوضوح، الإيجاز، الترتيب المنطقي، تجنب الأسئلة الموحية أو المركبة.",
-            "الفرض: تفسير أو حل محتمل يحتاج تحققًا وإثباتًا."
-          ]
-        },
-        {
-          id: "r8",
-          course: "التدريب الميداني (3)",
-          title: "مراحل المتدربة وعناصر المنهج ومنهج النوافذ",
-          points: [
-            "مراحل المتدربة: المشاهدة، التخطيط، التنفيذ مع مجموعة مصغرة، قيادة الصف.",
-            "عناصر المنهج: الأهداف، المحتوى، طرق التدريس، الوسائل، التقويم.",
-            "منهج النوافذ: محاور (من أكون، العالم من حولي، كيف يعمل العالم، التواصل)."
-          ]
-        }
-      ],
-      questions: [
-        {
-          id: "q1",
-          course: "مهارات التعبير الفني للطفل",
-          text: "في المستوى الوجداني تؤدي رسوم الأطفال دورًا يتضح في:",
-          options: ["توفير طريقة للتفكير", "تنمية اللغة الكلامية", "السماح للأطفال بالتعبير عن انفعالاتهم", "تنمية اللغة البصرية"],
-          correct: 2,
-          note: "امتحان مهارات التعبير الفني للطفل 2026 - سؤال 1."
-        },
-        {
-          id: "q2",
-          course: "مهارات التعبير الفني للطفل",
-          text: "رسم الطفل للمدركات غير المرئية مثل رسم الأسماك داخل البحر يمثل خاصية:",
-          options: ["التكرار", "الجمع بين الزمان والمكان", "التسطيح", "الشفافية"],
-          correct: 3,
-          note: "امتحان مهارات التعبير الفني للطفل 2026 - سؤال 5."
-        },
-        {
-          id: "q3",
-          course: "التعبير الحركي للطفل",
-          text: "أحد أنماط وضع الجسم أثناء الحركة والذي يظهر توجيهات حركية سلبية:",
-          options: ["الامتداد", "التقلص", "الانسحاب", "التوازن"],
-          correct: 2,
-          note: "امتحان التعبير الحركي للطفل 2026 - سؤال 1."
-        },
-        {
-          id: "q4",
-          course: "التعبير الحركي للطفل",
-          text: "آخر مرحلة من مراحل تعلم المهارات الحركية:",
-          options: ["التوافق الجيد", "التوافق الأولي", "التثبيت والإتقان", "الإيقاع الحركي"],
-          correct: 2,
-          note: "امتحان التعبير الحركي للطفل 2026 - سؤال 12."
-        },
-        {
-          id: "q5",
-          course: "علم نفس الفئات الخاصة",
-          text: "تتراوح نسبة ذكاء الأفراد ذوي الإعاقة العقلية البسيطة بين:",
-          options: ["55 - 70", "40 - 55", "أقل من 40", "75 - 90"],
-          correct: 0,
-          note: "امتحان علم نفس الفئات الخاصة 2026 - سؤال 15."
-        },
-        {
-          id: "q6",
-          course: "معلمة مرحلة الطفولة المبكرة",
-          text: "في النظام ____ تتكامل المقررات التخصصية مع الإعداد المهني على مدى سنوات الإعداد الأربع:",
-          options: ["التتابعي", "التكاملي", "التفاعلي", "التعددي"],
-          correct: 1,
-          note: "امتحان معلمة مرحلة الطفولة المبكرة 2026 - سؤال 7."
-        },
-        {
-          id: "q7",
-          course: "طرق تعليم الفئات الخاصة",
-          text: "يقوم المعلم بتجزئة مهارة إعداد شنطة المدرسة إلى مهارات فرعية ثم تدريب الأطفال عليها في أسلوب:",
-          options: ["المحاولة والخطأ", "التوجيه البدني", "تعديل السلوك", "تحليل المهام"],
-          correct: 3,
-          note: "امتحان طرق تعليم الفئات الخاصة 2026 - سؤال 11."
-        },
-        {
-          id: "q8",
-          course: "بحث نفسي لتعليم الأطفال",
-          text: "تتميز دراسات ____ بأن العينة ثابتة ومشتقة من مجتمع بحث ثابت:",
-          options: ["الجزء", "الاتجاه", "العصبة", "المقارنة"],
-          correct: 0,
-          note: "امتحان بحث نفسي لتعليم الأطفال 2026 - سؤال 35."
-        }
-      ],
-      essays: [
-        {
-          course: "مهارات التعبير الفني للطفل",
-          q: "أهمية الفنون البصرية لرياض الأطفال وشروط الأمن والسلامة.",
-          a: "تنمي التفكير النقدي والإبداعي وحل المشكلات والمثابرة، وتُشترط فيها المواد الآمنة غير السامة، والمراقبة المستمرة، والتخزين السليم."
-        },
-        {
-          course: "التعبير الحركي للطفل",
-          q: "حدد الأسس التي يرتكز عليها التعبير الحركي لدى الطفل؟",
-          a: "المكان (مستويات الفراغ)، الزمن (السرعة والإيقاع)، الثقل (الطاقة المبذولة)، والاتجاه."
-        },
-        {
-          course: "علم نفس الفئات الخاصة",
-          q: "وضح مفهوم الإثراء للموهوبين مع ذكر أنواعه.",
-          a: "إغناء البرنامج التربوي بخبرات أعمق وأوسع دون حذف للمنهج؛ ويشمل: الإثراء الأفقي (في عدة مقررات) والإثراء الرأسي (تعمق في موضوع داخل مقرر واحد)."
-        },
-        {
-          course: "طرق تعليم الفئات الخاصة",
-          q: "قارن بين التوحديين ذوي الأداء المرتفع وذوي الأداء المنخفض.",
-          a: "ذوو الأداء المرتفع: تركيز أكبر على التفاعل الاجتماعي والتواصل والتعلم التعاوني. ذوو الأداء المنخفض: تعليم فردي (1:1)، تحليل مهام، حواس متعددة، وتعزيز مستمر."
-        },
-        {
-          course: "معلمة مرحلة الطفولة المبكرة",
-          q: "الأسس الواجب اتباعها تجاه أسئلة أطفال الروضة.",
-          a: "تشجيع طرح الأسئلة، استقبالها باهتمام، والإجابة عنها بإجابات صادقة، دقيقة علميًا، بسيطة، مناسبة لتفكير الطفل، مقنعة، ثابتة، ومفتوحة."
-        },
-        {
-          course: "بحث نفسي لتعليم الأطفال",
-          q: "حدد مصادر اشتقاق المشكلة وقواعد صياغة الاستفتاء.",
-          a: "المصادر: الخبرة العلمية، الدراسات المسحية للبحوث السابقة، النظرة الناقدة. القواعد: الوضوح، الإيجاز، الترتيب المنطقي، شمول البدائل، وتجنب الأسئلة الموحية."
-        }
-      ]
+    // ضيفي أي مادة جديدة هنا بنفس الشكل:
+    // "اسم المادة": { summaries: [], reviews: [], mcq: [], essays: [] }
+    const COURSE_BANK = {
+      "مهارات التعبير الفني للطفل": {
+        summaries: [
+          { title: "معايير الفنون البصرية", points: ["تينيسي: الإبداع، الإنتاج، الاستجابة، التواصل.", "فيرجينيا: التواصل المرئي، السياق الثقافي، النقد، الجماليات."] }
+        ],
+        reviews: [
+          { title: "الأمن والسلامة في الرسم", points: ["حظر المواد السامة حتى سن 12 عامًا.", "توفير معرض فن طوال العام."] }
+        ],
+        mcq: [
+          {
+            q: "رسم الأسماك داخل البحر يمثل خاصية:",
+            options: ["التكرار", "التسطيح", "الشفافية", "المبالغة"],
+            correct: 2,
+            note: "الشفافية هي إظهار ما لا يُرى بالعين المجردة."
+          }
+        ],
+        essays: [
+          { q: "ما أهمية الفنون البصرية لرياض الأطفال؟", a: "تنمي التفكير الإبداعي والنقدي وحل المشكلات والمثابرة." }
+        ]
+      },
+      "التعبير الحركي للطفل": {
+        summaries: [{ title: "أسس التعبير الحركي", points: ["المكان، الزمن، الثقل، الاتجاه."] }],
+        reviews: [{ title: "مراحل التعلم الحركي", points: ["التوافق الأولي، التوافق الجيد، التثبيت والإتقان."] }],
+        mcq: [
+          {
+            q: "آخر مرحلة من مراحل تعلم المهارات الحركية:",
+            options: ["التوافق الجيد", "التوافق الأولي", "التثبيت والإتقان", "الإيقاع"],
+            correct: 2,
+            note: "تلي التوافق الجيد."
+          }
+        ],
+        essays: [{ q: "اذكر أنماط وضع الجسم.", a: "الامتداد، التقلص، الانسحاب، الاقتراب." }]
+      },
+      "علم نفس الفئات الخاصة": {
+        summaries: [{ title: "الإعاقة العقلية البسيطة", points: ["نسبة الذكاء عادة 55–70 وتُصنف ضمن القابلين للتعلم."] }],
+        reviews: [{ title: "أساليب رعاية الموهوبين", points: ["الإسراع، الإثراء (أفقي/رأسي)، التجميع."] }],
+        mcq: [],
+        essays: []
+      },
+      "طرق تعليم الفئات الخاصة": {
+        summaries: [{ title: "نموذج ويهمان", points: ["السلوك المدخلي، قياس الأداء، الخطة التربوية، الخطة التعليمية، التقويم."] }],
+        reviews: [{ title: "تحليل المهام", points: ["تجزئة المهارة إلى خطوات صغيرة لتعليم المهارات الحياتية."] }],
+        mcq: [],
+        essays: []
+      },
+      "معلمة مرحلة الطفولة المبكرة": {
+        summaries: [{ title: "نظما الإعداد", points: ["النظام التتابعي والنظام التكاملي."] }],
+        reviews: [{ title: "الرد على أسئلة الأطفال", points: ["إجابات صادقة، بسيطة، دقيقة علميًا، ومفتوحة."] }],
+        mcq: [],
+        essays: []
+      },
+      "بحث نفسي لتعليم الأطفال": {
+        summaries: [{ title: "تصميمات البحث الطولي", points: ["الاتجاه (Trend)، العصبة (Cohort)، الجزء (Panel)."] }],
+        reviews: [{ title: "قواعد الاستفتاء", points: ["الوضوح، الإيجاز، الترتيب المنطقي، وتجنب الأسئلة الموحية."] }],
+        mcq: [],
+        essays: []
+      },
+      "التدريب الميداني (3)": {
+        summaries: [{ title: "مراحل المتدربة", points: ["المشاهدة، التخطيط، التنفيذ المصغر، قيادة الصف."] }],
+        reviews: [{ title: "منهج النوافذ", points: ["من أكون، العالم من حولي، كيف يعمل العالم، التواصل."] }],
+        mcq: [],
+        essays: []
+      }
     };
 
-    const STORAGE_KEY = "hanan_kg4_platform_v1";
-    let state = loadState();
-    let userAnswers = {};
+    let bank = loadBank();
+    let currentRole = "student";
+    let currentUser = "";
+    let answers = {};
 
-    function loadState() {
+    function loadBank() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_DATA);
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : structuredClone(COURSE_BANK);
       } catch {
-        return structuredClone(DEFAULT_DATA);
+        return structuredClone(COURSE_BANK);
       }
     }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveBank() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bank));
     }
 
-    function initFilters() {
-      const filter = document.getElementById("courseFilter");
-      const revCourse = document.getElementById("revCourse");
-      const qCourse = document.getElementById("qCourse");
+    // تسجيل الدخول
+    const roleStudentBtn = document.getElementById("roleStudentBtn");
+    const roleAdminBtn = document.getElementById("roleAdminBtn");
+    roleStudentBtn.onclick = () => {
+      currentRole = "student";
+      roleStudentBtn.classList.add("active");
+      roleAdminBtn.classList.remove("active");
+      document.getElementById("studentFields").classList.remove("hidden");
+      document.getElementById("adminFields").classList.add("hidden");
+      document.getElementById("authError").textContent = "";
+    };
+    roleAdminBtn.onclick = () => {
+      currentRole = "admin";
+      roleAdminBtn.classList.add("active");
+      roleStudentBtn.classList.remove("active");
+      document.getElementById("adminFields").classList.remove("hidden");
+      document.getElementById("studentFields").classList.add("hidden");
+      document.getElementById("authError").textContent = "";
+    };
 
-      COURSES.forEach(c => {
-        filter.add(new Option(c, c));
-        revCourse.add(new Option(c, c));
-        qCourse.add(new Option(c, c));
+    document.getElementById("loginForm").onsubmit = (e) => {
+      e.preventDefault();
+      const err = document.getElementById("authError");
+      if (currentRole === "student") {
+        const name = document.getElementById("studentName").value.trim();
+        if (!name) return (err.textContent = "اكتبي اسم الطالب أولًا.");
+        currentUser = name;
+        document.getElementById("adminTabBtn").classList.add("hidden");
+      } else {
+        const pass = document.getElementById("adminPass").value;
+        if (pass !== ADMIN_PASS) return (err.textContent = "باسورد الأدمن غير صحيح.");
+        currentUser = "الأدمن";
+        document.getElementById("adminTabBtn").classList.remove("hidden");
+      }
+      document.getElementById("userBadge").textContent = `${currentRole === "admin" ? "أدمن" : "طالب"}: ${currentUser}`;
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("appScreen").classList.remove("hidden");
+      populateCourses();
+      renderAll();
+    };
+
+    document.getElementById("logoutBtn").onclick = () => {
+      answers = {};
+      document.getElementById("appScreen").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+    };
+
+    function populateCourses() {
+      const courses = Object.keys(bank);
+      const mainSel = document.getElementById("courseSelect");
+      mainSel.innerHTML = `<option value="all">كل المواد</option>` + courses.map(c => `<option value="${c}">${c}</option>`).join("");
+      ["admCourse", "mcqCourse"].forEach(id => {
+        document.getElementById(id).innerHTML = courses.map(c => `<option value="${c}">${c}</option>`).join("");
       });
     }
 
-    function getFilteredReviews() {
-      const course = document.getElementById("courseFilter").value;
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      return state.reviews.filter(r =>
-        (course === "all" || r.course === course) &&
-        (!q || r.title.toLowerCase().includes(q) || r.points.some(p => p.toLowerCase().includes(q)))
-      );
+    function coursesToShow() {
+      const sel = document.getElementById("courseSelect").value;
+      return sel === "all" ? Object.keys(bank) : [sel];
     }
 
-    function getFilteredQuestions() {
-      const course = document.getElementById("courseFilter").value;
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      return state.questions.filter(item =>
-        (course === "all" || item.course === course) &&
-        (!q || item.text.toLowerCase().includes(q) || item.options.some(o => o.toLowerCase().includes(q)))
-      );
+    function matchesQuery(text) {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      return !q || text.toLowerCase().includes(q);
     }
 
-    function renderAll() {
-      renderReviews();
-      renderQuiz();
-      renderEssays();
-      updateStats();
-    }
-
-    function updateStats() {
-      const revs = getFilteredReviews().length;
-      const qs = getFilteredQuestions().length;
-      document.getElementById("statsBar").innerHTML = `
-        <span class="pill">${revs} ملخص</span>
-        <span class="pill">${qs} سؤال</span>
-      `;
-    }
-
-    function renderReviews() {
-      const grid = document.getElementById("reviewsGrid");
-      const list = getFilteredReviews();
-      grid.innerHTML = list.length ? list.map(r => `
-        <article class="card">
-          <span class="badge">${r.course}</span>
-          <h3>${r.title}</h3>
-          <ul>${r.points.map(p => `<li>${p}</li>`).join("")}</ul>
-        </article>
-      `).join("") : `<div class="card"><p>لا توجد ملخصات مطابقة للبحث.</p></div>`;
-    }
-
-    function renderQuiz() {
-      const container = document.getElementById("quizContainer");
-      const list = getFilteredQuestions();
-      let correctCount = 0;
-      let answeredCount = 0;
-
-      container.innerHTML = list.map((item, idx) => {
-        const chosen = userAnswers[item.id];
-        if (chosen !== undefined) {
-          answeredCount++;
-          if (chosen === item.correct) correctCount++;
+    function renderListTab(type, targetId) {
+      const el = document.getElementById(targetId);
+      const cards = [];
+      for (const c of coursesToShow()) {
+        for (const item of (bank[c]?.[type] || [])) {
+          const blob = `${c} ${item.title || item.q || ""} ${(item.points || []).join(" ")} ${item.a || ""}`;
+          if (!matchesQuery(blob)) continue;
+          if (type === "essays") {
+            cards.push(`<div class="card"><span class="badge">${c}</span><h3>${item.q}</h3><details><summary>الإجابة النموذجية</summary><p>${item.a}</p></details></div>`);
+          } else {
+            cards.push(`<div class="card"><span class="badge">${c}</span><h3>${item.title}</h3><ul>${(item.points || []).map(p => `<li>${p}</li>`).join("")}</ul></div>`);
+          }
         }
+      }
+      el.innerHTML = cards.join("") || `<div class="card">لا يوجد محتوى مضاف بعد في هذا القسم.</div>`;
+    }
 
-        return `
-          <div class="question-card">
-            <span class="badge">${item.course}</span>
-            <h3 style="margin:8px 0;">${idx + 1}. ${item.text}</h3>
-            <div class="options">
-              ${item.options.map((opt, i) => {
+    function renderMcq() {
+      const el = document.getElementById("mcqList");
+      const items = [];
+      let total = 0, correct = 0;
+
+      for (const c of coursesToShow()) {
+        (bank[c]?.mcq || []).forEach((q, idx) => {
+          const key = `${c}__${idx}`;
+          const blob = `${c} ${q.q} ${q.options.join(" ")}`;
+          if (!matchesQuery(blob)) return;
+          total++;
+          const chosen = answers[key];
+          if (chosen === q.correct) correct++;
+
+          items.push(`
+            <div class="card" style="margin-bottom:12px;">
+              <span class="badge">${c}</span>
+              <h3 style="margin:4px 0;">${q.q}</h3>
+              ${q.options.map((opt, i) => {
                 let cls = "opt-btn";
                 if (chosen !== undefined) {
-                  if (i === item.correct) cls += " correct";
+                  if (i === q.correct) cls += " correct";
                   else if (i === chosen) cls += " wrong";
                 }
-                return `<button class="${cls}" onclick="answerQuestion('${item.id}', ${i})">${opt}</button>`;
+                return `<button class="${cls}" onclick="pickAns('${key}', ${i})">${opt}</button>`;
               }).join("")}
+              ${chosen !== undefined ? `<div class="note">${q.note || "تم التصحيح."}</div>` : ""}
             </div>
-            ${chosen !== undefined ? `<div class="feedback">${item.note || "تم التصحيح."}</div>` : ""}
-          </div>
-        `;
-      }).join("") || `<div class="card"><p>لا توجد أسئلة مطابقة.</p></div>`;
-
-      document.getElementById("scoreBadge").textContent =
-        `النتيجة: ${correctCount} / ${list.length} (تمت إجابة ${answeredCount})`;
+          `);
+        });
+      }
+      el.innerHTML = items.join("") || `<div class="card">لا توجد أسئلة اختيار من متعدد مضافة بعد.</div>`;
+      document.getElementById("scoreBox").textContent = total ? `النتيجة: ${correct} / ${total}` : "";
     }
 
-    window.answerQuestion = function (id, index) {
-      userAnswers[id] = index;
-      renderQuiz();
+    window.pickAns = (key, idx) => {
+      answers[key] = idx;
+      renderMcq();
     };
 
-    function renderEssays() {
-      const course = document.getElementById("courseFilter").value;
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const list = state.essays.filter(e =>
-        (course === "all" || e.course === course) &&
-        (!q || e.q.toLowerCase().includes(q) || e.a.toLowerCase().includes(q))
-      );
-
-      document.getElementById("essaysGrid").innerHTML = list.map(e => `
-        <article class="card">
-          <span class="badge">${e.course}</span>
-          <h3>${e.q}</h3>
-          <details>
-            <summary>عرض الإجابة النموذجية</summary>
-            <p style="margin:8px 0 0;">${e.a}</p>
-          </details>
-        </article>
-      `).join("");
+    function renderAll() {
+      renderListTab("summaries", "summariesGrid");
+      renderListTab("reviews", "reviewsGrid");
+      renderMcq();
+      renderListTab("essays", "essaysGrid");
     }
 
-    // التنقل بين التبويبات
     document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
+      btn.onclick = () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const tab = btn.dataset.tab;
-        ["reviews", "quiz", "essays", "admin"].forEach(name => {
-          document.getElementById("tab-" + name).classList.toggle("hidden", name !== tab);
+        ["summaries", "reviews", "mcq", "essays", "admin"].forEach(t => {
+          document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
         });
-      });
+      };
     });
 
-    document.getElementById("courseFilter").addEventListener("change", renderAll);
-    document.getElementById("searchInput").addEventListener("input", renderAll);
+    document.getElementById("courseSelect").onchange = renderAll;
+    document.getElementById("searchBox").oninput = renderAll;
 
-    document.getElementById("shuffleQuizBtn").addEventListener("click", () => {
-      state.questions.sort(() => Math.random() - 0.5);
-      saveState();
-      renderQuiz();
-    });
-
-    document.getElementById("resetQuizBtn").addEventListener("click", () => {
-      userAnswers = {};
-      renderQuiz();
-    });
-
-    // إضافة ملخص من الأدمن
-    document.getElementById("addReviewBtn").addEventListener("click", () => {
-      const course = document.getElementById("revCourse").value;
-      const title = document.getElementById("revTitle").value.trim();
-      const points = document.getElementById("revPoints").value.split("\n").map(s => s.trim()).filter(Boolean);
-      if (!title || !points.length) return alert("أدخل العنوان والنقاط.");
-      state.reviews.unshift({ id: "r_" + Date.now(), course, title, points });
-      saveState();
-      document.getElementById("revTitle").value = "";
-      document.getElementById("revPoints").value = "";
+    document.getElementById("saveAdminItemBtn").onclick = () => {
+      const c = document.getElementById("admCourse").value;
+      const type = document.getElementById("admType").value;
+      const title = document.getElementById("admTitle").value.trim();
+      const body = document.getElementById("admBody").value.trim();
+      if (!title || !body) return alert("كمّلي البيانات.");
+      bank[c] ||= { summaries: [], reviews: [], mcq: [], essays: [] };
+      if (type === "essays") {
+        bank[c].essays.unshift({ q: title, a: body });
+      } else {
+        bank[c][type].unshift({ title, points: body.split("\n").map(s => s.trim()).filter(Boolean) });
+      }
+      saveBank();
+      document.getElementById("admTitle").value = "";
+      document.getElementById("admBody").value = "";
       renderAll();
-      alert("تمت إضافة الملخص.");
-    });
+      alert("تم الحفظ.");
+    };
 
-    // إضافة سؤال من الأدمن
-    document.getElementById("addQuestionBtn").addEventListener("click", () => {
-      const course = document.getElementById("qCourse").value;
-      const text = document.getElementById("qText").value.trim();
-      const options = [0, 1, 2, 3].map(i => document.getElementById("qOpt" + i).value.trim());
-      const correct = Number(document.getElementById("qCorrect").value);
-      const note = document.getElementById("qNote").value.trim();
-      if (!text || options.some(o => !o)) return alert("أكمل نص السؤال والاختيارات الأربعة.");
-      state.questions.unshift({ id: "q_" + Date.now(), course, text, options, correct, note });
-      saveState();
-      ["qText", "qOpt0", "qOpt1", "qOpt2", "qOpt3", "qNote"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("saveMcqBtn").onclick = () => {
+      const c = document.getElementById("mcqCourse").value;
+      const q = document.getElementById("mcqQ").value.trim();
+      const options = [0, 1, 2, 3].map(i => document.getElementById("mcqO" + i).value.trim());
+      const correct = Number(document.getElementById("mcqCorrect").value);
+      const note = document.getElementById("mcqNote").value.trim();
+      if (!q || options.some(o => !o)) return alert("كمّلي السؤال والاختيارات.");
+      bank[c] ||= { summaries: [], reviews: [], mcq: [], essays: [] };
+      bank[c].mcq.unshift({ q, options, correct, note });
+      saveBank();
+      ["mcqQ", "mcqO0", "mcqO1", "mcqO2", "mcqO3", "mcqNote"].forEach(id => document.getElementById(id).value = "");
       renderAll();
-      alert("تمت إضافة السؤال.");
-    });
+      alert("تم حفظ السؤال.");
+    };
 
-    // تصدير واستيراد واستعادة
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    document.getElementById("exportJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(bank, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "kg4-reviews-backup.json";
+      a.download = "hanan-kg4-bank.json";
       a.click();
-    });
+    };
 
-    document.getElementById("importFile").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      try {
-        const parsed = JSON.parse(await file.text());
-        if (parsed.reviews && parsed.questions) {
-          state = parsed;
-          saveState();
-          renderAll();
-          alert("تم الاستيراد بنجاح.");
-        }
-      } catch {
-        alert("ملف JSON غير صالح.");
-      }
-    });
-
-    document.getElementById("restoreDefaultBtn").addEventListener("click", () => {
-      if (confirm("هل تريد استعادة البيانات الافتراضية وحذف الإضافات المحلية؟")) {
-        state = structuredClone(DEFAULT_DATA);
-        userAnswers = {};
-        saveState();
+    document.getElementById("resetDataBtn").onclick = () => {
+      if (confirm("استعادة البيانات الافتراضية؟")) {
+        bank = structuredClone(COURSE_BANK);
+        answers = {};
+        saveBank();
         renderAll();
       }
-    });
-
-    initFilters();
-    renderAll();
+    };
   </script>
 </body>
 </html>
