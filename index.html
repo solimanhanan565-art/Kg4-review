@@ -3,243 +3,287 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة مراجعة رياض الأطفال - المستوى الرابع</title>
+  <title>منصة حنان لمراجعات KG4</title>
   <style>
-    :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #162033;
-      --muted: #5a6982;
-      --primary: #1d4ed8;
-      --primary-soft: #e8efff;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --bad: #b91c1c;
-      --bad-bg: #fee2e2;
-      --border: #dce4f0;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    header {
-      background: linear-gradient(135deg, #0f172a, #1d4ed8);
-      color: #fff;
-      padding: 18px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 4px 16px rgba(15,23,42,.15);
-    }
-    .header-inner {
-      max-width: 1100px;
-      margin: auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    h1 { margin: 0; font-size: 1.2rem; }
-    .sub { font-size: .85rem; opacity: .9; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    button, select, input, textarea {
-      font-family: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      font-size: .92rem;
-    }
-    button {
-      cursor: pointer;
-      background: var(--card);
-      color: var(--text);
-      font-weight: 600;
-    }
-    button.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
-    button.ghost { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.3); }
-    main { max-width: 1100px; margin: 20px auto; padding: 0 16px 48px; }
-    .notice {
-      background: #fef9c3;
-      border: 1px solid #facc15;
-      color: #713f12;
-      padding: 12px 14px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      display: none;
-    }
-    .courses {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .course-btn {
-      text-align: right;
-      padding: 12px;
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-    }
-    .course-btn.active { border-color: var(--primary); background: var(--primary-soft); }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 10px rgba(15,23,42,.04);
-    }
-    .option {
-      display: block;
-      width: 100%;
-      text-align: right;
-      margin: 6px 0;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #f8fafc;
-    }
-    .option.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
-    .option.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
-    .flashcard {
-      min-height: 170px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      background: linear-gradient(180deg, #eff6ff, #ffffff);
-      border: 2px dashed #93c5fd;
-      border-radius: 16px;
-      padding: 20px;
-      cursor: pointer;
-    }
-    .admin-panel {
-      display: none;
-      border: 2px solid #0f172a;
-      background: #f8fafc;
-    }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
-    .muted { color: var(--muted); font-size: .9rem; }
-    .score-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; font-weight: 700; }
+    :root { --bg:#f6f7fb; --card:#fff; --primary:#2563eb; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; }
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+    body{margin:0;background:var(--bg);color:var(--text)}
+    header{background:var(--card);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+    h1{margin:0;font-size:1.15rem}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    button{cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px 14px;border-radius:10px;font-weight:600}
+    button.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+    button.danger{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+    main{max-width:1000px;margin:22px auto;padding:0 16px 40px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+    .badge{display:inline-block;font-size:.78rem;padding:3px 9px;border-radius:999px;background:#eff6ff;color:var(--primary);margin-bottom:8px}
+    input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;font-size:.95rem}
+    textarea{min-height:95px;resize:vertical}
+    .quiz-option{display:block;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+    .ok{background:#dcfce7;border-color:#86efac}
+    .no{background:#fee2e2;border-color:#fca5a5}
+    .muted{color:var(--muted);font-size:.9rem}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .hidden{display:none}
   </style>
 </head>
 <body>
   <header>
-    <div class="header-inner">
-      <div>
-        <h1>منصة مراجعة رياض الأطفال — المستوى الرابع</h1>
-        <div class="sub">جامعة عين شمس • ملخصات + اختبارات تفاعلية + بطاقات + أسئلة مقالية</div>
-      </div>
-      <div class="actions">
-        <button class="ghost" id="toggleAdminBtn">دخول الأدمن</button>
-        <button class="ghost" id="resetProgressBtn">تصفير تقدمي</button>
-      </div>
+    <div>
+      <h1>منصة حنان — مراجعات وملخصات وامتحانات KG4</h1>
+      <div class="muted">الطلاب: تصفح واختبارات • الأدمن: إضافة وتعديل وحذف</div>
+    </div>
+    <div class="tabs">
+      <button id="tab-student" class="primary" onclick="switchTab('student')">الطلاب</button>
+      <button id="tab-quiz" onclick="switchTab('quiz')">امتحان تفاعلي</button>
+      <button id="tab-admin" onclick="openAdmin()">الأدمن</button>
     </div>
   </header>
 
   <main>
-    <div class="notice" id="announcementBox"></div>
+    <section id="view-student">
+      <div class="row" style="margin-bottom:14px">
+        <select id="filter-course" onchange="renderMaterials()" style="max-width:280px;margin:0">
+          <option value="all">كل المقررات</option>
+        </select>
+        <input id="search-input" oninput="renderMaterials()" placeholder="ابحث في الملخصات أو المراجعات..." style="max-width:360px;margin:0" />
+      </div>
+      <div id="materials-list" class="grid"></div>
+    </section>
 
-    <section class="card admin-panel" id="adminPanel">
-      <h2 style="margin-top:0">لوحة الأدمن</h2>
-      <div class="row">
-        <input id="announcementInput" placeholder="اكتب إعلان للطلاب..." style="flex:1;min-width:220px" />
-        <button class="primary" id="saveAnnouncementBtn">نشر الإعلان</button>
-      </div>
-      <hr style="margin:14px 0;border:0;border-top:1px solid var(--border)" />
-      <strong>إظهار / إخفاء المواد:</strong>
-      <div class="row" id="visibilityToggles"></div>
-      <hr style="margin:14px 0;border:0;border-top:1px solid var(--border)" />
-      <strong>إضافة سؤال موضوعي للمادة الحالية:</strong>
-      <div class="row">
-        <input id="newQText" placeholder="نص السؤال" style="flex:2;min-width:240px" />
-        <input id="newQOpts" placeholder="الخيارات مفصولة بـ | (مثال: أ | ب | ج | د)" style="flex:2;min-width:240px" />
-        <input id="newQAns" type="number" min="0" max="3" value="0" style="width:90px" title="رقم الإجابة الصحيحة (0-3)" />
-        <button class="primary" id="addQBtn">إضافة</button>
-      </div>
-      <div class="row">
-        <button id="exportJsonBtn">تصدير JSON</button>
-        <label style="cursor:pointer;background:#fff;border:1px solid var(--border);padding:8px 12px;border-radius:10px;font-weight:600">
-          استيراد JSON
-          <input type="file" id="importJsonInput" accept="application/json" style="display:none" />
-        </label>
-        <button id="logoutAdminBtn">خروج من الأدمن</button>
+    <section id="view-quiz" class="hidden">
+      <div id="quiz-container"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="primary" onclick="gradeQuiz()">تصحيح الامتحان</button>
+        <span id="quiz-result" class="muted"></span>
       </div>
     </section>
 
-    <div class="courses" id="coursesList"></div>
+    <section id="view-admin" class="hidden">
+      <div id="admin-login" class="card" style="max-width:420px;margin:20px auto">
+        <h3>دخول الأدمن</h3>
+        <input id="admin-pass" type="password" placeholder="أدخل كلمة سر الأدمن" />
+        <button class="primary" style="width:100%" onclick="loginAdmin()">دخول</button>
+        <div class="muted" style="margin-top:8px">كلمة السر الافتراضية: <code>hanan123</code></div>
+      </div>
 
-    <div class="tabs">
-      <button class="tab active" data-tab="quiz">الاختبار التفاعلي</button>
-      <button class="tab" data-tab="summary">الملخص</button>
-      <button class="tab" data-tab="flashcards">البطاقات</button>
-      <button class="tab" data-tab="essay">الأسئلة المقالية</button>
-    </div>
+      <div id="admin-panel" class="hidden">
+        <div class="grid">
+          <div class="card">
+            <h3>إضافة ملخص / مراجعة</h3>
+            <input id="m-course" placeholder="اسم المقرر" />
+            <input id="m-title" placeholder="عنوان الملخص أو المراجعة" />
+            <select id="m-type">
+              <option value="ملخص">ملخص</option>
+              <option value="مراجعة">مراجعة</option>
+              <option value="نموذج امتحان">نموذج امتحان</option>
+            </select>
+            <textarea id="m-body" placeholder="اكتبي النقاط المهمة أو الشرح..."></textarea>
+            <button class="primary" onclick="addMaterial()">نشر للطلاب</button>
+          </div>
 
-    <section class="card" id="viewArea"></section>
+          <div class="card">
+            <h3>إضافة سؤال امتحان</h3>
+            <input id="q-text" placeholder="نص السؤال" />
+            <input id="q-o0" placeholder="الاختيار 1" />
+            <input id="q-o1" placeholder="الاختيار 2" />
+            <input id="q-o2" placeholder="الاختيار 3" />
+            <select id="q-correct">
+              <option value="0">الإجابة الصحيحة: الاختيار 1</option>
+              <option value="1">الإجابة الصحيحة: الاختيار 2</option>
+              <option value="2">الإجابة الصحيحة: الاختيار 3</option>
+            </select>
+            <button class="primary" onclick="addQuestion()">إضافة السؤال</button>
+          </div>
+        </div>
+
+        <h3 style="margin-top:24px">إدارة المحتوى الحالي</h3>
+        <div id="admin-materials" class="grid"></div>
+        <div class="row" style="margin-top:18px">
+          <button onclick="exportJson()">تصدير نسخة احتياطية JSON</button>
+          <button class="danger" onclick="resetDemo()">استعادة البيانات الافتراضية</button>
+          <button onclick="logoutAdmin()">خروج من الأدمن</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
-    const ADMIN_PIN = "2026";
-    const STORAGE_KEY = "kg4_platform_state_v1";
+    const ADMIN_PASS = "hanan123";
+    const STORAGE_KEY = "kg4_platform_full_v1";
 
     const DEFAULT_DATA = {
-      announcement: "",
-      hiddenCourses: [],
-      courses: [
-        {
-          id: "art",
-          title: "مهارات التعبير الفني للطفل",
-          code: "ع أ 4153",
-          summary: [
-            "دوافع التعبير الفني: اللعب، التنفيس، التقليد، والتكيف.",
-            "خصائص رسوم الأطفال: الشفافية، التسطيح، المبالغة في الأحجام، والجمع بين الزمان والمكان.",
-            "المعايير الفنية (تينيسي، فيرجينيا، نيوجرسي) تركز على الإبداع والإنتاج والاستجابة والتواصل."
-          ],
-          questions: [
-            { q: "في المستوى الوجداني تؤدي رسوم الأطفال دوراً يتضح في:", opts: ["توفير طريقة للتفكير", "تنمية اللغة الكلامية", "السماح بالتعبير عن انفعالاتهم", "تنمية اللغة البصرية"], ans: 2 },
-            { q: "يعد ... أحد دوافع التعبير الفني عند الأطفال وهو نشاط تلقائي مثل الفك والتركيب:", opts: ["التكيف", "التقليد", "التنفيس", "اللعب"], ans: 3 },
-            { q: "رسم الطفل للأسماك داخل البحر يمثل خاصية:", opts: ["الانتاج", "الجمع بين الزمان والمكان", "التسطيح", "الشفافية"], ans: 3 }
-          ],
-          essays: [
-            "أهمية الفنون البصرية لرياض الأطفال.",
-            "شروط الأمن والسلامة في فصول رياض الأطفال.",
-            "العوامل الداخلية التي تؤثر في التعبير الفني للطفل.",
-            "اثنان من خصائص فن الطفل."
-          ]
-        },
-        {
-          id: "movement",
-          title: "التعبير الحركي للطفل",
-          code: "ع أ 4163",
-          summary: [
-            "الأسس الحركية: الزمن، المكان، الثقل، والاتجاه.",
-            "مراحل تعلم المهارات: التوافق الأولي، التوافق الجيد، التثبيت والإتقان.",
-            "أنواع الحركات في الرقص الحديث: انتقالية (الحجل، الزحلقة) وثابتة."
-          ],
-          questions: [
-            { q: "يصنف الحجل في الرقص الحديث من أنواع الحركات:", opts: ["الثابتة", "الانتقالية", "الأولية", "العشوائية"], ans: 1 },
-            { q: "أحد الأسس التي يرتكز عليها التعبير الحركي ويعتمد على تحريك الجسم في الفراغ:", opts: ["الزمن", "المكان", "الثقل", "الاتجاه"], ans: 1 },
-            { q: "آخر مرحلة من مراحل تعلم المهارات الحركية هي:", opts: ["التوافق الجيد", "التوافق الأولي", "التثبيت والإتقان", "الإيقاع الحركي"], ans: 2 }
-          ],
-          essays: [
-            "حدد الأسس التي يرتكز عليها التعبير الحركي لدى الطفل.",
-            "صف طبيعة وسمات التعبير الحركي عند القدماء المصريين.",
-            "صف أهم جوانب الحركة وأبعادها لدى الطفل.",
-            "حدد مفهوم الرقص الشعبي وأهم أنواعه."
-          ]
-        },
-        {
-          id: "special_psych",
-          title: "علم نفس الفئات الخاصة",
-          code: "ع ن 4142",
-          summary: [
-            "البدائل التربوية: الدمج، غرف المصادر، الصفوف الخاصة، المدارس النهارية.",
-            "الإثراء للموهوبين: أفقي ورأسي/عمودي، والإ
+      materials: [
+        { id:1, course:"طرق تعليم الفئات الخاصة", type:"ملخص", title:"استراتيجية القصة لـ KG2", body:"تنمية اللغة والانتباه والدمج الحسي مع أنشطة مصورة قصيرة." },
+        { id:2, course:"مهارات التعبير الفني", type:"مراجعة", title:"عناصر التكوين الفني", body:"الخط، اللون، الشكل، الملمس، والاتزان البصري في رسوم الأطفال." },
+        { id:3, course:"التعبير الحركي", type:"نموذج امتحان", title:"أهداف النشاط الحركي", body:"التآزر العضلي، التفريغ الانفعالي، والوعي المكاني للطفل." },
+        { id:4, course:"معلمة مرحلة الطفولة المبكرة", type:"ملخص", title:"أدوار المعلمة داخل الروضة", body:"الميسّر، الملاحظ، والمصمم لبيئة تعلم آمنة ومحفزة." },
+        { id:5, course:"علم نفس الفئات الخاصة", type:"مراجعة", title:"أسس التشخيص والتدخل المبكر", body:"الملاحظة المنظمة، التعاون الأسري، وبناء خطط فردية مناسبة." }
+      ],
+      questions: [
+        { id:1, text:"أي أسلوب يُعد الأنسب لتمهيد مفهوم جديد لطفل الروضة؟", options:["القصة واللعب الموجّه","الحفظ الكتابي الطويل","الاختبار التحريري"], correct:0 },
+        { id:2, text:"من أبرز أهداف التعبير الحركي في مرحلة الطفولة المبكرة:", options:["التآزر العضلي والتفريغ الانفعالي","حفظ المصطلحات الأكاديمية","الجلوس الثابت لفترات طويلة"], correct:0 },
+        { id:3, text:"عند الدمج التعليمي للأطفال ذوي الاحتياجات الخاصة يُفضّل:", options:["تكييف الأنشطة حسب قدرات كل طفل","تطبيق نفس المهمة الصعبة للجميع","عزل الطفل طوال اليوم الدراسي"], correct:0 }
+      ]
+    };
+
+    let state = loadState();
+    let isAdmin = false;
+
+    function loadState(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }catch{
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+    function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function switchTab(tab){
+      ["student","quiz","admin"].forEach(t=>{
+        document.getElementById("view-"+t).classList.toggle("hidden", t!==tab);
+        document.getElementById("tab-"+t).classList.toggle("primary", t===tab);
+      });
+      if(tab==="student") renderMaterials();
+      if(tab==="quiz") renderQuiz();
+      if(tab==="admin" && isAdmin) renderAdminMaterials();
+    }
+    function openAdmin(){ switchTab("admin"); }
+
+    function loginAdmin(){
+      const pass = document.getElementById("admin-pass").value;
+      if(pass===ADMIN_PASS){
+        isAdmin = true;
+        document.getElementById("admin-login").classList.add("hidden");
+        document.getElementById("admin-panel").classList.remove("hidden");
+        renderAdminMaterials();
+      }else{
+        alert("كلمة السر غير صحيحة");
+      }
+    }
+    function logoutAdmin(){
+      isAdmin = false;
+      document.getElementById("admin-pass").value = "";
+      document.getElementById("admin-panel").classList.add("hidden");
+      document.getElementById("admin-login").classList.remove("hidden");
+    }
+
+    function renderMaterials(){
+      const select = document.getElementById("filter-course");
+      const current = select.value;
+      const courses = [...new Set(state.materials.map(m=>m.course))];
+      select.innerHTML = '<option value="all">كل المقررات</option>' + courses.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      if(courses.includes(current)) select.value = current;
+
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const filtered = state.materials.filter(m =>
+        (select.value==="all" || m.course===select.value) &&
+        (!q || (m.title+" "+m.body+" "+m.course).toLowerCase().includes(q))
+      );
+
+      document.getElementById("materials-list").innerHTML = filtered.length
+        ? filtered.map(m=>`
+            <article class="card">
+              <span class="badge">${esc(m.type)} • ${esc(m.course)}</span>
+              <h3 style="margin:0 0 8px">${esc(m.title)}</h3>
+              <p style="margin:0;line-height:1.6">${esc(m.body)}</p>
+            </article>
+          `).join("")
+        : '<p class="muted">لا توجد نتائج مطابقة.</p>';
+    }
+
+    function addMaterial(){
+      const course = document.getElementById("m-course").value.trim();
+      const title = document.getElementById("m-title").value.trim();
+      const type = document.getElementById("m-type").value;
+      const body = document.getElementById("m-body").value.trim();
+      if(!course || !title || !body) return alert("كمّلي بيانات الملخص أولاً");
+      state.materials.unshift({ id:Date.now(), course, type, title, body });
+      saveState();
+      document.getElementById("m-title").value = "";
+      document.getElementById("m-body").value = "";
+      renderAdminMaterials();
+      alert("تمت الإضافة");
+    }
+
+    function deleteMaterial(id){
+      state.materials = state.materials.filter(m=>m.id!==id);
+      saveState();
+      renderAdminMaterials();
+    }
+
+    function renderAdminMaterials(){
+      document.getElementById("admin-materials").innerHTML = state.materials.map(m=>`
+        <div class="card">
+          <span class="badge">${esc(m.course)}</span>
+          <h4 style="margin:0 0 6px">${esc(m.title)}</h4>
+          <button class="danger" onclick="deleteMaterial(${m.id})">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    function addQuestion(){
+      const text = document.getElementById("q-text").value.trim();
+      const options = [0,1,2].map(i=>document.getElementById("q-o"+i).value.trim());
+      const correct = Number(document.getElementById("q-correct").value);
+      if(!text || options.some(o=>!o)) return alert("اكتبي السؤال والاختيارات الثلاثة");
+      state.questions.push({ id:Date.now(), text, options, correct });
+      saveState();
+      document.getElementById("q-text").value = "";
+      [0,1,2].forEach(i=>document.getElementById("q-o"+i).value="");
+      alert("تمت إضافة السؤال");
+    }
+
+    function renderQuiz(){
+      document.getElementById("quiz-result").textContent = "";
+      document.getElementById("quiz-container").innerHTML = state.questions.map((q,qi)=>`
+        <div class="card" style="margin-bottom:12px">
+          <strong>${qi+1}. ${esc(q.text)}</strong>
+          ${q.options.map((opt,oi)=>`
+            <label class="quiz-option" id="opt-${qi}-${oi}">
+              <input type="radio" name="q${qi}" value="${oi}" /> ${esc(opt)}
+            </label>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function gradeQuiz(){
+      let score = 0;
+      state.questions.forEach((q,qi)=>{
+        const chosen = document.querySelector(`input[name="q${qi}"]:checked`);
+        q.options.forEach((_,oi)=>{
+          const el = document.getElementById(`opt-${qi}-${oi}`);
+          el.classList.remove("ok","no");
+          if(oi===q.correct) el.classList.add("ok");
+          if(chosen && Number(chosen.value)===oi && oi!==q.correct) el.classList.add("no");
+        });
+        if(chosen && Number(chosen.value)===q.correct) score++;
+      });
+      document.getElementById("quiz-result").textContent = `درجتك: ${score} من ${state.questions.length}`;
+    }
+
+    function exportJson(){
+      const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "kg4-backup.json";
+      a.click();
+    }
+
+    function resetDemo(){
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveState();
+      renderAdminMaterials();
+    }
+
+    function esc(s){
+      return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+
+    renderMaterials();
+  </script>
+</body>
+</html>
